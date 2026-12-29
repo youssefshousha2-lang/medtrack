@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Golden Citadel Sunset + Animus Dusk Sky -->
+    <linearGradient id="acSky" x1="0%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#0B111C"/>
+      <stop offset="34%" stop-color="#172233"/>
+      <stop offset="66%" stop-color="#3B2524"/>
+      <stop offset="88%" stop-color="#7C3A22"/>
+      <stop offset="100%" stop-color="#B4622B"/>
+    </linearGradient>
+
+    <radialGradient id="acSunGlow" cx="76%" cy="52%" r="44%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.46"/>
+      <stop offset="34%" stop-color="#EA580C" stop-opacity="0.24"/>
+      <stop offset="68%" stop-color="#7F1D1D" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0B111C" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="acAnimusGlow" cx="22%" cy="22%" r="40%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#0284C7" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0B111C" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="acCityFar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#332224"/>
+      <stop offset="100%" stop-color="#171115"/>
+    </linearGradient>
+
+    <linearGradient id="acCityNear" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1C1518"/>
+      <stop offset="100%" stop-color="#0B090C"/>
+    </linearGradient>
+
+    <linearGradient id="acMist" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#D97706" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B090C" stop-opacity="0.52"/>
+    </linearGradient>
+
+    <!-- Subtle Animus Hexagonal Grid Pattern -->
+    <pattern id="animusHex" width="72" height="62" patternUnits="userSpaceOnUse">
+      <path d="M 18 0 L 54 0 L 72 31 L 54 62 L 18 62 L 0 31 Z" fill="none" stroke="#38BDF8" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+
+    <filter id="acGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="acSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <!-- Base Sky & Sunset -->
+  <rect width="1920" height="1080" fill="url(#acSky)"/>
+  <rect width="1920" height="1080" fill="url(#acSunGlow)"/>
+  <rect width="1920" height="1080" fill="url(#acAnimusGlow)"/>
+
+  <!-- Subtle Animus Geometric Simulation Weave in Upper Sky -->
+  <rect x="0" y="0" width="1280" height="540" fill="url(#animusHex)" opacity="0.65"/>
+  <g stroke="#7DD3FC" stroke-opacity="0.16" stroke-width="1.2" fill="none">
+    <polygon points="180,120 260,80 340,120 340,210 260,250 180,210"/>
+    <polygon points="340,120 420,80 500,120 500,210 420,250 340,210"/>
+    <line x1="260" y1="80" x2="260" y2="250"/>
+  </g>
+
+  <!-- Glowing Desert Sun Halo behind Citadel -->
+  <circle cx="1445" cy="545" r="140" fill="#FDE68A" opacity="0.22" filter="url(#acSoft)"/>
+  <circle cx="1445" cy="545" r="68" fill="#FEF3C7" opacity="0.32" filter="url(#acGlow)"/>
+
+  <!-- Distant Desert Ridge & Mountains -->
+  <path d="M 0 700 L 210 615 L 430 660 L 660 575 L 910 640 L 1180 560 L 1510 590 L 1760 535 L 1920 580 L 1920 1080 L 0 1080 Z" fill="#24191D" opacity="0.9"/>
+
+  <!-- Ancient Citadel, Domes & Minarets Skyline (Right & Center-Right) -->
+  <g fill="url(#acCityFar)">
+    <!-- Grand Central Cathedral / Mosque Ribbed Dome -->
+    <rect x="1310" y="545" width="215" height="230"/>
+    <path d="M 1325 545 C 1330 430 1375 385 1417 372 C 1460 385 1505 430 1510 545 Z"/>
+    <rect x="1405" y="346" width="24" height="32"/>
+    <polygon points="1402,346 1417,310 1432,346"/>
+    <line x1="1417" y1="286" x2="1417" y2="314" stroke="#F59E0B" stroke-width="2.5"/>
+
+    <!-- Slender Twin Minarets Flanking Grand Dome -->
+    <rect x="1252" y="420" width="28" height="350"/>
+    <polygon points="1247,420 1266,358 1285,420"/>
+    <rect x="1245" y="458" width="42" height="10" rx="2"/>
+    <line x1="1266" y1="335" x2="1266" y2="362" stroke="#F59E0B" stroke-width="2"/>
+
+    <rect x="1552" y="405" width="30" height="365"/>
+    <polygon points="1546,405 1567,340 1588,405"/>
+    <rect x="1544" y="446" width="46" height="10" rx="2"/>
+    <line x1="1567" y1="316" x2="1567" y2="344" stroke="#F59E0B" stroke-width="2"/>
+
+    <!-- Secondary Citadel Domes & Fortified Ramparts -->
+    <path d="M 1090 670 C 1095 605 1130 580 1165 580 C 1200 580 1235 605 1240 670 Z"/>
+    <rect x="1075" y="665" width="180" height="145"/>
+    <path d="M 1615 655 C 1620 595 1655 572 1690 572 C 1725 572 1760 595 1765 655 Z"/>
+    <rect x="1600" y="650" width="190" height="165"/>
+    <!-- Left Mid-Distance City Rooftops -->
+    <rect x="560" y="705" width="140" height="180"/>
+    <rect x="720" y="665" width="110" height="220"/>
+    <path d="M 850 715 C 855 668 885 652 915 652 C 945 652 975 668 980 715 Z"/>
+    <rect x="845" y="710" width="145" height="175"/>
+  </g>
+
+  <!-- Warm Torchlit Citadel Windows -->
+  <g fill="#FDE68A" filter="url(#acGlow)" opacity="0.86">
+    <rect x="1352" y="582" width="10" height="22" rx="5"/>
+    <rect x="1384" y="582" width="10" height="22" rx="5"/>
+    <rect x="1412" y="578" width="12" height="26" rx="6"/>
+    <rect x="1442" y="582" width="10" height="22" rx="5"/>
+    <rect x="1474" y="582" width="10" height="22" rx="5"/>
+    <rect x="1261" y="482" width="10" height="16" rx="5"/>
+    <rect x="1562" y="472" width="10" height="16" rx="5"/>
+    <rect x="1135" y="705" width="9" height="18" rx="4"/>
+    <rect x="1172" y="705" width="9" height="18" rx="4"/>
+    <rect x="1665" y="692" width="9" height="18" rx="4"/>
+    <rect x="1700" y="692" width="9" height="18" rx="4"/>
+  </g>
+
+  <!-- Golden Valley Haze -->
+  <rect x="0" y="620" width="1920" height="460" fill="url(#acMist)"/>
+
+  <!-- Soaring Golden Eagle over the Citadel (Synchronization Viewpoint) -->
+  <g transform="translate(1155, 290) scale(1.15)" fill="#181216" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1">
+    <path d="M 0 0 C -22 -24 -64 -28 -96 -10 C -68 -6 -44 2 -24 14 L -8 24 L 8 24 L 24 14 C 44 2 68 -6 96 -10 C 64 -28 22 -24 0 0 Z"/>
+    <polygon points="-10,22 0,40 10,22"/>
+  </g>
+
+  <!-- Foreground Stone Synchronization Spire & Hooded Assassin Silhouette (Lower Right) -->
+  <g>
+    <!-- Foreground Rooftop Battlements (Left & Right Framing) -->
+    <path d="M 0 1080 L 0 845 L 180 875 L 340 945 L 490 1080 Z" fill="url(#acCityNear)"/>
+    <!-- Right Synchronization Wooden Beam & Stone Spire -->
+    <path d="M 1590 1080 L 1650 755 L 1785 725 L 1920 770 L 1920 1080 Z" fill="#0B090C"/>
+    <!-- Extending Wooden Perch Beam -->
+    <polygon points="1540,756 1700,746 1700,762 1540,766" fill="#171113"/>
+    <!-- Iconic Hooded Assassin Silhouette crouched on the Eagle Perch -->
+    <g transform="translate(1612, 660)">
+      <!-- Flowing Crimson Sash -->
+      <path d="M -8 58 C -28 74 -48 84 -74 92 C -46 94 -20 88 -2 72 Z" fill="#B91C1C" opacity="0.92"/>
+      <!-- Hooded Robe & Pointed Beak Hood -->
+      <path d="M 14 2 C 2 8 -4 20 -2 32 L -14 52 C -24 68 -30 88 -34 102 L 18 96 L 28 72 C 34 56 32 40 24 28 C 28 18 24 8 14 2 Z" fill="#0D0B10"/>
+      <!-- Crisp Sunset Rim Highlight on Hood -->
+      <path d="M 14 2 C 22 8 27 18 24 28 C 31 38 33 52 28 66" fill="none" stroke="#FBBF24" stroke-width="1.6" opacity="0.72"/>
+    </g>
+  </g>
+
+  <!-- Subtle Floating Animus Cyan & Golden Dust Sparks -->
+  <g filter="url(#acGlow)">
+    <circle cx="980" cy="390" r="2.2" fill="#7DD3FC" opacity="0.65"/>
+    <circle cx="1090" cy="460" r="1.9" fill="#FDE68A" opacity="0.70"/>
+    <circle cx="1290" cy="340" r="2.1" fill="#FDE68A" opacity="0.74"/>
+    <circle cx="1490" cy="445" r="2.3" fill="#FBBF24" opacity="0.68"/>
+    <circle cx="710" cy="320" r="1.8" fill="#38BDF8" opacity="0.55"/>
+    <circle cx="1635" cy="595" r="2.1" fill="#F59E0B" opacity="0.75"/>
+  </g>
+</svg>

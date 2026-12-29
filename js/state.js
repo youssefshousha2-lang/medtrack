@@ -31,6 +31,12 @@
       colorPreset: 'teal_navy',
       customAccent: '#0D9488',
       customSidebar: '#0F2544',
+      liquidBackdrop: 'aurora',
+      liquidTint: '#38BDF8',
+      liquidTint2: '#A855F7',
+      liquidBlur: 22,
+      liquidOpacity: 42,
+      liquidSpecular: true,
       aiProvider: 'none',
       aiApiKey: '',
       aiModel: 'gemini-2.5-flash',
@@ -44,12 +50,60 @@
     { id: 'avatar_airbender', name: 'Avatar: Airbender',    accent: '#0EA5E9', sidebar: '#0D2235', darkSidebar: '#081523', swatch: 'linear-gradient(135deg, #0284C7 0%, #22D3EE 36%, #10B981 64%, #F59E0B 100%)' },
     { id: 'winter_frost',     name: 'Winter Frost',         accent: '#38BDF8', sidebar: '#0C1C2E', darkSidebar: '#071320', swatch: 'linear-gradient(135deg, #0F172A 0%, #0284C7 42%, #38BDF8 74%, #A7F3D0 100%)' },
     { id: 'harry_potter',     name: 'Harry Potter',         accent: '#D4AF37', sidebar: '#1A0F19', darkSidebar: '#100912', swatch: 'linear-gradient(135deg, #1E1B4B 0%, #7F1D1D 45%, #B91C1C 72%, #D4AF37 100%)' },
+    { id: 'cyberpunk',        name: 'Cyberpunk',            accent: '#FACC15', sidebar: '#0B0E22', darkSidebar: '#060814', swatch: 'linear-gradient(135deg, #06B6D4 0%, #1E1B4B 35%, #EC4899 70%, #FACC15 100%)' },
+    { id: 'assassins_creed',  name: "Assassin's Creed",     accent: '#DC2626', sidebar: '#1B1416', darkSidebar: '#110D10', swatch: 'linear-gradient(135deg, #0F172A 0%, #38BDF8 34%, #B91C1C 68%, #F59E0B 100%)' },
+    { id: 'liquid_glass',     name: 'Liquid Glass',         accent: '#38BDF8', sidebar: '#111827', darkSidebar: '#0B1120', swatch: 'linear-gradient(135deg, rgba(255,255,255,0.92) 0%, #7DD3FC 36%, #C084FC 70%, #38BDF8 100%)' },
     { id: 'royal_blue',     name: 'Royal Blue & Slate',   accent: '#2563EB', sidebar: '#0F1E3D', darkSidebar: '#091224' },
     { id: 'emerald_scrubs', name: 'Emerald Scrubs',       accent: '#059669', sidebar: '#0A2520', darkSidebar: '#071714' },
     { id: 'violet_neuro',   name: 'Violet Neurology',     accent: '#7C3AED', sidebar: '#1C1433', darkSidebar: '#100B20' },
     { id: 'crimson_cardio', name: 'Crimson Cardiology',   accent: '#E11D48', sidebar: '#29111B', darkSidebar: '#170A10' },
     { id: 'amber_focus',    name: 'Warm Amber Focus',     accent: '#D97706', sidebar: '#24190C', darkSidebar: '#140E07' },
     { id: 'midnight_mono',  name: 'Obsidian Cyan',        accent: '#06B6D4', sidebar: '#111827', darkSidebar: '#090D16' },
+  ];
+
+  const LIQUID_BACKDROPS = [
+    {
+      id: 'aurora',
+      name: 'Aurora Prism',
+      preview: 'linear-gradient(135deg, #0EA5E9, #8B5CF6, #EC4899)',
+      dark: 'radial-gradient(ellipse 68% 58% at 15% 18%, rgba(14, 165, 233, 0.56), transparent 60%), radial-gradient(ellipse 60% 54% at 84% 16%, rgba(168, 85, 247, 0.52), transparent 58%), radial-gradient(ellipse 58% 52% at 72% 84%, rgba(236, 72, 153, 0.38), transparent 62%), radial-gradient(ellipse 62% 55% at 24% 86%, rgba(20, 184, 166, 0.42), transparent 62%), linear-gradient(145deg, #070D1D 0%, #0F132A 50%, #110E24 100%)',
+      light: 'radial-gradient(ellipse 65% 55% at 15% 18%, rgba(56, 189, 248, 0.42), transparent 60%), radial-gradient(ellipse 58% 52% at 85% 18%, rgba(192, 132, 252, 0.40), transparent 58%), radial-gradient(ellipse 58% 50% at 72% 85%, rgba(244, 114, 182, 0.30), transparent 62%), radial-gradient(ellipse 60% 52% at 24% 86%, rgba(45, 212, 191, 0.34), transparent 62%), linear-gradient(145deg, #E8F3FF 0%, #F3ECFF 52%, #EBF8FF 100%)',
+    },
+    {
+      id: 'glacier',
+      name: 'Glacier Mist',
+      preview: 'linear-gradient(135deg, #0284C7, #38BDF8, #E0F2FE)',
+      dark: 'radial-gradient(ellipse 70% 56% at 18% 20%, rgba(56, 189, 248, 0.52), transparent 62%), radial-gradient(ellipse 58% 52% at 82% 24%, rgba(186, 230, 253, 0.34), transparent 58%), radial-gradient(ellipse 64% 55% at 52% 88%, rgba(2, 132, 199, 0.48), transparent 62%), linear-gradient(155deg, #061325 0%, #0B2038 52%, #071728 100%)',
+      light: 'radial-gradient(ellipse 68% 56% at 18% 20%, rgba(56, 189, 248, 0.38), transparent 62%), radial-gradient(ellipse 58% 52% at 82% 24%, rgba(125, 211, 252, 0.40), transparent 58%), radial-gradient(ellipse 64% 55% at 52% 88%, rgba(14, 165, 233, 0.28), transparent 62%), linear-gradient(155deg, #E2F2FE 0%, #F2F9FF 52%, #E0F2FE 100%)',
+    },
+    {
+      id: 'opal',
+      name: 'Sunset Opal',
+      preview: 'linear-gradient(135deg, #FB7185, #F59E0B, #C084FC)',
+      dark: 'radial-gradient(ellipse 68% 56% at 20% 22%, rgba(244, 63, 94, 0.46), transparent 60%), radial-gradient(ellipse 58% 54% at 82% 20%, rgba(245, 158, 11, 0.42), transparent 60%), radial-gradient(ellipse 62% 54% at 62% 86%, rgba(168, 85, 247, 0.46), transparent 62%), linear-gradient(145deg, #170B18 0%, #241222 52%, #130E22 100%)',
+      light: 'radial-gradient(ellipse 68% 56% at 20% 22%, rgba(251, 113, 133, 0.34), transparent 60%), radial-gradient(ellipse 58% 54% at 82% 20%, rgba(251, 191, 36, 0.34), transparent 60%), radial-gradient(ellipse 62% 54% at 62% 86%, rgba(192, 132, 252, 0.34), transparent 62%), linear-gradient(145deg, #FFF0F3 0%, #FFF7E8 52%, #F6EEFF 100%)',
+    },
+    {
+      id: 'emerald',
+      name: 'Emerald Dew',
+      preview: 'linear-gradient(135deg, #059669, #2DD4BF, #38BDF8)',
+      dark: 'radial-gradient(ellipse 68% 58% at 18% 20%, rgba(16, 185, 129, 0.48), transparent 62%), radial-gradient(ellipse 58% 52% at 82% 22%, rgba(45, 212, 191, 0.40), transparent 58%), radial-gradient(ellipse 64% 55% at 50% 88%, rgba(14, 165, 233, 0.38), transparent 62%), linear-gradient(150deg, #051A17 0%, #092624 52%, #071923 100%)',
+      light: 'radial-gradient(ellipse 68% 58% at 18% 20%, rgba(52, 211, 153, 0.36), transparent 62%), radial-gradient(ellipse 58% 52% at 82% 22%, rgba(45, 212, 191, 0.34), transparent 58%), radial-gradient(ellipse 64% 55% at 50% 88%, rgba(56, 189, 248, 0.30), transparent 62%), linear-gradient(150deg, #E5FCF5 0%, #ECFEFF 52%, #E6F8FF 100%)',
+    },
+    {
+      id: 'obsidian',
+      name: 'Midnight Chrome',
+      preview: 'linear-gradient(135deg, #111827, #64748B, #E2E8F0)',
+      dark: 'radial-gradient(ellipse 66% 54% at 22% 18%, rgba(148, 163, 184, 0.34), transparent 60%), radial-gradient(ellipse 56% 50% at 80% 24%, rgba(226, 232, 240, 0.22), transparent 58%), radial-gradient(ellipse 64% 56% at 48% 88%, rgba(56, 189, 248, 0.24), transparent 62%), linear-gradient(150deg, #05070B 0%, #0F141E 52%, #090D14 100%)',
+      light: 'radial-gradient(ellipse 66% 54% at 22% 18%, rgba(148, 163, 184, 0.32), transparent 60%), radial-gradient(ellipse 56% 50% at 80% 24%, rgba(203, 213, 225, 0.38), transparent 58%), radial-gradient(ellipse 64% 56% at 48% 88%, rgba(125, 211, 252, 0.26), transparent 62%), linear-gradient(150deg, #EAEEF5 0%, #F8FAFC 52%, #E6EDF6 100%)',
+    },
+    {
+      id: 'custom_mesh',
+      name: 'Custom Mesh',
+      preview: 'conic-gradient(from 0deg, #38BDF8, #A855F7, #EC4899, #F59E0B, #38BDF8)',
+      dark: '',
+      light: '',
+    },
   ];
 
   const listeners = new Set();
@@ -171,10 +225,55 @@
     if (presetId === 'custom') {
       accent = (settings && settings.customAccent) || '#0D9488';
       sidebar = (settings && settings.customSidebar) || (isDark ? '#09101D' : '#0F2544');
+    } else if (presetId === 'liquid_glass') {
+      accent = (settings && settings.liquidTint) || '#38BDF8';
+      sidebar = isDark ? '#0B1120' : '#111827';
     } else {
       const found = COLOR_PRESETS.find((p) => p.id === presetId) || COLOR_PRESETS[0];
       accent = found.accent;
       sidebar = isDark ? found.darkSidebar : found.sidebar;
+    }
+
+    // Apply live Liquid Glass customization variables
+    if (presetId === 'liquid_glass') {
+      const lgTint = (settings && settings.liquidTint) || '#38BDF8';
+      const lgTint2 = (settings && settings.liquidTint2) || '#A855F7';
+      const lgBlur = Math.max(8, Math.min(36, Number((settings && settings.liquidBlur) ?? 22)));
+      const lgOpPct = Math.max(14, Math.min(82, Number((settings && settings.liquidOpacity) ?? 42)));
+      const lgOp = lgOpPct / 100;
+      const lgSpec = (settings && settings.liquidSpecular) !== false;
+      const lgBackdropId = (settings && settings.liquidBackdrop) || 'aurora';
+      const c1 = hexToRgb(lgTint);
+      const c2 = hexToRgb(lgTint2);
+
+      let meshBg = '';
+      if (lgBackdropId === 'custom_mesh') {
+        meshBg = isDark
+          ? `radial-gradient(ellipse 68% 56% at 16% 20%, rgba(${c1.r}, ${c1.g}, ${c1.b}, 0.56), transparent 60%), radial-gradient(ellipse 62% 54% at 84% 20%, rgba(${c2.r}, ${c2.g}, ${c2.b}, 0.52), transparent 60%), radial-gradient(ellipse 64% 56% at 50% 88%, rgba(${c1.r}, ${c1.g}, ${c1.b}, 0.36), transparent 64%), linear-gradient(145deg, #070C18 0%, #101628 52%, #0A0E1B 100%)`
+          : `radial-gradient(ellipse 68% 56% at 16% 20%, rgba(${c1.r}, ${c1.g}, ${c1.b}, 0.38), transparent 60%), radial-gradient(ellipse 62% 54% at 84% 20%, rgba(${c2.r}, ${c2.g}, ${c2.b}, 0.36), transparent 60%), radial-gradient(ellipse 64% 56% at 50% 88%, rgba(${c1.r}, ${c1.g}, ${c1.b}, 0.28), transparent 64%), linear-gradient(145deg, #EDF4FC 0%, #F7F2FF 52%, #EEF7FC 100%)`;
+      } else {
+        const bObj = LIQUID_BACKDROPS.find((b) => b.id === lgBackdropId) || LIQUID_BACKDROPS[0];
+        meshBg = isDark ? bObj.dark : bObj.light;
+      }
+
+      root.setAttribute('data-liquid-specular', lgSpec ? 'on' : 'off');
+      root.style.setProperty('--lg-blur', `${lgBlur}px`);
+      root.style.setProperty('--lg-tint-rgb', `${c1.r}, ${c1.g}, ${c1.b}`);
+      root.style.setProperty('--lg-tint2-rgb', `${c2.r}, ${c2.g}, ${c2.b}`);
+      root.style.setProperty('--lg-backdrop', meshBg);
+      if (isDark) {
+        root.style.setProperty('--lg-surface', `rgba(15, 22, 36, ${lgOp.toFixed(2)})`);
+        root.style.setProperty('--lg-surface-2', `rgba(24, 34, 54, ${Math.min(0.88, lgOp + 0.08).toFixed(2)})`);
+        root.style.setProperty('--lg-surface-3', `rgba(36, 49, 74, ${Math.min(0.92, lgOp + 0.14).toFixed(2)})`);
+        root.style.setProperty('--lg-sidebar', `rgba(11, 17, 30, ${Math.min(0.86, lgOp + 0.18).toFixed(2)})`);
+      } else {
+        root.style.setProperty('--lg-surface', `rgba(255, 255, 255, ${Math.min(0.88, lgOp + 0.12).toFixed(2)})`);
+        root.style.setProperty('--lg-surface-2', `rgba(255, 255, 255, ${Math.min(0.92, lgOp + 0.22).toFixed(2)})`);
+        root.style.setProperty('--lg-surface-3', `rgba(241, 246, 253, ${Math.min(0.94, lgOp + 0.26).toFixed(2)})`);
+        root.style.setProperty('--lg-sidebar', `rgba(15, 23, 42, ${Math.min(0.86, lgOp + 0.30).toFixed(2)})`);
+      }
+    } else {
+      root.removeAttribute('data-liquid-specular');
     }
 
     const { r, g, b } = hexToRgb(accent);
@@ -688,6 +787,7 @@
     data,
     timer,
     COLOR_PRESETS,
+    LIQUID_BACKDROPS,
     subscribe,
     emit,
     loadAll,

@@ -497,11 +497,19 @@
     const currentPreset = settings.colorPreset || 'teal_navy';
     const currentAccent = settings.customAccent || '#0D9488';
     const currentSidebar = settings.customSidebar || '#0F2544';
+    const lgBackdrop = settings.liquidBackdrop || 'aurora';
+    const lgTint = settings.liquidTint || '#38BDF8';
+    const lgTint2 = settings.liquidTint2 || '#A855F7';
+    const lgBlur = Number(settings.liquidBlur ?? 22);
+    const lgOpacity = Number(settings.liquidOpacity ?? 42);
+    const lgSpecular = settings.liquidSpecular !== false;
+    const liquidBackdrops = state.LIQUID_BACKDROPS || [];
+    const liquidSwatches = ['#38BDF8', '#A855F7', '#EC4899', '#10B981', '#F59E0B', '#E2E8F0'];
 
     const html = `
       <div style="display:flex;flex-direction:column;gap:16px;">
         <div>
-          <div style="font-size:12.5px;font-weight:600;color:var(--text-primary);margin-bottom:8px;">Curated Color Palettes</div>
+          <div style="font-size:12.5px;font-weight:600;color:var(--text-primary);margin-bottom:8px;">Curated Themes & Color Palettes</div>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
             ${presets.map((p) => {
               const active = currentPreset === p.id;
@@ -520,6 +528,70 @@
             }).join('')}
           </div>
         </div>
+
+        ${currentPreset === 'liquid_glass' ? `
+        <div style="padding:14px;border-radius:14px;background:var(--bg-surface-2);border:1px solid var(--border-default);display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="font-size:13px;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:6px;">
+              ${icon('sparkles', 15)} Liquid Glass Studio (Customize Live)
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="lg-reset-btn" style="padding:3px 8px;font-size:11.5px;">Reset Glass</button>
+          </div>
+
+          <div>
+            <div style="font-size:11.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">Liquid Mesh Backdrop</div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+              ${liquidBackdrops.map((b) => {
+                const isSel = lgBackdrop === b.id;
+                return `
+                  <button type="button" data-lg-backdrop="${b.id}" style="padding:7px 8px;border-radius:10px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11.5px;font-weight:600;color:var(--text-primary);background:${isSel ? 'var(--accent-primary-soft)' : 'var(--bg-surface)'};border:1px solid ${isSel ? 'var(--accent-primary)' : 'var(--border-subtle)'};">
+                    <span style="width:16px;height:16px;border-radius:99px;flex-shrink:0;background:${b.preview};border:1px solid rgba(255,255,255,0.35);"></span>
+                    <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(b.name)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="form-grid" style="gap:10px;">
+            <div class="form-group">
+              <label class="form-label" style="display:flex;justify-content:space-between;">
+                <span>Glass Blur</span>
+                <span id="lg-blur-val" class="tabular-nums" style="color:var(--accent-primary);font-weight:700;">${lgBlur}px</span>
+              </label>
+              <input type="range" id="lg-blur-range" min="8" max="36" step="1" value="${lgBlur}" style="width:100%;accent-color:var(--accent-primary);cursor:pointer;"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="display:flex;justify-content:space-between;">
+                <span>Glass Frost / Opacity</span>
+                <span id="lg-opacity-val" class="tabular-nums" style="color:var(--accent-primary);font-weight:700;">${lgOpacity}%</span>
+              </label>
+              <input type="range" id="lg-opacity-range" min="14" max="82" step="2" value="${lgOpacity}" style="width:100%;accent-color:var(--accent-primary);cursor:pointer;"/>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-size:11.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">Liquid Refraction Tint</div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                ${liquidSwatches.map((hex) => `
+                  <button type="button" data-lg-swatch="${hex}" title="${hex}" style="width:24px;height:24px;border-radius:99px;background:${hex};border:2px solid ${lgTint.toUpperCase() === hex ? '#FFFFFF' : 'rgba(255,255,255,0.22)'};box-shadow:${lgTint.toUpperCase() === hex ? '0 0 0 2px var(--accent-primary)' : 'none'};cursor:pointer;padding:0;"></button>
+                `).join('')}
+                <input type="color" id="lg-tint-picker" value="${escapeHtml(lgTint)}" title="Pick Any Tint Color" style="width:30px;height:26px;padding:1px;border:1px solid var(--border-default);border-radius:6px;background:var(--bg-surface);cursor:pointer;"/>
+                ${lgBackdrop === 'custom_mesh' ? `
+                  <span style="font-size:11px;color:var(--text-muted);margin-left:4px;">Mesh 2:</span>
+                  <input type="color" id="lg-tint2-picker" value="${escapeHtml(lgTint2)}" title="Pick Secondary Mesh Color" style="width:30px;height:26px;padding:1px;border:1px solid var(--border-default);border-radius:6px;background:var(--bg-surface);cursor:pointer;"/>
+                ` : ''}
+              </div>
+            </div>
+
+            <label style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--text-primary);cursor:pointer;user-select:none;">
+              <input type="checkbox" id="lg-specular-chk" ${lgSpecular ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--accent-primary);cursor:pointer;"/>
+              Specular Edge Sheen
+            </label>
+          </div>
+        </div>
+        ` : ''}
 
         <div style="padding-top:12px;border-top:1px solid var(--border-subtle);">
           <div style="font-size:12.5px;font-weight:600;color:var(--text-primary);margin-bottom:8px;">Custom Colors (Pick Any Color)</div>
@@ -551,7 +623,7 @@
     `;
 
     const dlg = openModal({
-      title: 'Customize MEDTRACK Colors',
+      title: 'Customize MEDTRACK Themes & Colors',
       body: html,
       hideConfirm: true,
       cancelText: 'Done',
@@ -576,6 +648,87 @@
         openColorThemeModal();
       });
     });
+
+    // Liquid Glass Studio Live Controls
+    if (currentPreset === 'liquid_glass') {
+      const previewLiquid = (patch) => {
+        state.applyColorPalette(Object.assign({}, state.data.settings, { colorPreset: 'liquid_glass' }, patch));
+      };
+
+      dlg.querySelectorAll('[data-lg-backdrop]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const bid = btn.getAttribute('data-lg-backdrop');
+          await saveColors({ colorPreset: 'liquid_glass', liquidBackdrop: bid });
+          dlg.remove();
+          openColorThemeModal();
+        });
+      });
+
+      const blurInp = dlg.querySelector('#lg-blur-range');
+      const blurVal = dlg.querySelector('#lg-blur-val');
+      if (blurInp) {
+        blurInp.addEventListener('input', () => {
+          const v = Number(blurInp.value);
+          blurVal.textContent = `${v}px`;
+          previewLiquid({ liquidBlur: v });
+        });
+        blurInp.addEventListener('change', () => saveColors({ colorPreset: 'liquid_glass', liquidBlur: Number(blurInp.value) }));
+      }
+
+      const opInp = dlg.querySelector('#lg-opacity-range');
+      const opVal = dlg.querySelector('#lg-opacity-val');
+      if (opInp) {
+        opInp.addEventListener('input', () => {
+          const v = Number(opInp.value);
+          opVal.textContent = `${v}%`;
+          previewLiquid({ liquidOpacity: v });
+        });
+        opInp.addEventListener('change', () => saveColors({ colorPreset: 'liquid_glass', liquidOpacity: Number(opInp.value) }));
+      }
+
+      dlg.querySelectorAll('[data-lg-swatch]').forEach((sw) => {
+        sw.addEventListener('click', async () => {
+          const hex = sw.getAttribute('data-lg-swatch');
+          await saveColors({ colorPreset: 'liquid_glass', liquidTint: hex });
+          dlg.remove();
+          openColorThemeModal();
+        });
+      });
+
+      const tintInp = dlg.querySelector('#lg-tint-picker');
+      if (tintInp) {
+        tintInp.addEventListener('input', () => previewLiquid({ liquidTint: tintInp.value }));
+        tintInp.addEventListener('change', () => saveColors({ colorPreset: 'liquid_glass', liquidTint: tintInp.value }));
+      }
+
+      const tint2Inp = dlg.querySelector('#lg-tint2-picker');
+      if (tint2Inp) {
+        tint2Inp.addEventListener('input', () => previewLiquid({ liquidTint2: tint2Inp.value }));
+        tint2Inp.addEventListener('change', () => saveColors({ colorPreset: 'liquid_glass', liquidTint2: tint2Inp.value }));
+      }
+
+      const specChk = dlg.querySelector('#lg-specular-chk');
+      if (specChk) {
+        specChk.addEventListener('change', () => saveColors({ colorPreset: 'liquid_glass', liquidSpecular: !!specChk.checked }));
+      }
+
+      const lgReset = dlg.querySelector('#lg-reset-btn');
+      if (lgReset) {
+        lgReset.addEventListener('click', async () => {
+          await saveColors({
+            colorPreset: 'liquid_glass',
+            liquidBackdrop: 'aurora',
+            liquidTint: '#38BDF8',
+            liquidTint2: '#A855F7',
+            liquidBlur: 22,
+            liquidOpacity: 42,
+            liquidSpecular: true,
+          });
+          dlg.remove();
+          openColorThemeModal();
+        });
+      }
+    }
 
     const accInp = dlg.querySelector('#ct-custom-accent');
     const sideInp = dlg.querySelector('#ct-custom-sidebar');
