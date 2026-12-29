@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>MEDTRACK – My Medical Study Hub</title>
+  <meta name="description" content="Personal clinical-year medical student study management platform: planner, spaced repetition flashcards, medical quiz center, OSCE portfolio, notes, and analytics."/>
+  <meta name="theme-color" content="#0F2544"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="MEDTRACK"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="format-detection" content="telephone=no"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230F2544'/%3E%3Cpath d='M6 19h5l3-8 4 14 3-6h9' fill='none' stroke='%2314B8A6' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/tokens.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Desktop & Drawer Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" id="brand-home-btn" title="Go to Dashboard">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">MEDTRACK</span>
+            <span class="brand-subtitle">My Medical Study Hub</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-user" id="sidebar-user-btn" title="Manage Account & Profile"></button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Wrapper -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn-icon mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <button class="btn-icon ghost desktop-collapse-btn" id="desktop-collapse-btn" title="Collapse / Expand Sidebar" aria-label="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-title-group">
+            <span class="topbar-title" id="topbar-title">Dashboard</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="global-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="global-search-input" id="global-search-input" placeholder="Search MEDTRACK..." autocomplete="off"/>
+            <div class="global-search-results" id="global-search-results" style="display:none;"></div>
+          </div>
+
+          <button class="timer-pill" id="study-timer-pill" title="Open Pomodoro & Study Timer">
+            <span class="timer-dot"></span>
+            <span>Pomodoro 25:00</span>
+          </button>
+
+          <button class="sync-pill" id="sync-status-pill" title="Storage & Sync Status">
+            <span class="sync-dot local"></span>
+            <span class="sync-label">Local DB</span>
+          </button>
+
+          <button class="btn-icon" id="color-theme-btn" title="Customize Colors & Palette" aria-label="Customize Colors"></button>
+
+          <button class="btn-icon" id="theme-toggle-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme"></button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Navigation"></nav>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Core Modules -->
+  <script src="js/utils.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/srs.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/state.js"></script>
+
+  <!-- Feature Views -->
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/planner.js"></script>
+  <script src="js/views/flashcards.js"></script>
+  <script src="js/views/quizzes.js"></script>
+  <script src="js/views/revision.js"></script>
+  <script src="js/views/clinical.js"></script>
+  <script src="js/views/notes.js"></script>
+  <script src="js/views/analytics.js"></script>
+  <script src="js/views/settings.js"></script>
+
+  <!-- App Shell & Router -->
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

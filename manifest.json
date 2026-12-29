@@ -1,0 +1,25 @@
+{
+  "name": "MEDTRACK – My Medical Study Hub",
+  "short_name": "MEDTRACK",
+  "description": "Personal clinical-year medical student study management platform: planner, SM-2 flashcards, quizzes, OSCE portfolio, notes, and analytics.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09101D",
+  "theme_color": "#0F2544",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

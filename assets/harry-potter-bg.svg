@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Magical Starlit Twilight Sky -->
+    <linearGradient id="hpSky" x1="0%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#070814"/>
+      <stop offset="32%" stop-color="#0F1126"/>
+      <stop offset="65%" stop-color="#1C1530"/>
+      <stop offset="88%" stop-color="#351C2F"/>
+      <stop offset="100%" stop-color="#532B2E"/>
+    </linearGradient>
+
+    <!-- Golden Moon & Magical Horizon Glow -->
+    <radialGradient id="moonGlow" cx="76%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.34"/>
+      <stop offset="35%" stop-color="#D97706" stop-opacity="0.14"/>
+      <stop offset="72%" stop-color="#7C2D12" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#070814" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="castleAura" cx="73%" cy="46%" r="32%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#B45309" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#070814" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Lake Water Gradient -->
+    <linearGradient id="hpLake" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#151326"/>
+      <stop offset="35%" stop-color="#0D1020"/>
+      <stop offset="100%" stop-color="#060812"/>
+    </linearGradient>
+
+    <!-- Castle Stone Gradients -->
+    <linearGradient id="stoneDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#221F32"/>
+      <stop offset="55%" stop-color="#151322"/>
+      <stop offset="100%" stop-color="#0C0B15"/>
+    </linearGradient>
+    <linearGradient id="stoneMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D283E"/>
+      <stop offset="100%" stop-color="#151322"/>
+    </linearGradient>
+    <linearGradient id="roofSlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1C2236"/>
+      <stop offset="100%" stop-color="#0B0D18"/>
+    </linearGradient>
+    <linearGradient id="mistGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#94A3B8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Warm Candle & Window Glows -->
+    <radialGradient id="winGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#FBBF24" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="candleHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.95"/>
+      <stop offset="30%" stop-color="#F59E0B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="glowTiny" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="mistBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <!-- Sky & Magical Glow -->
+  <rect width="1920" height="1080" fill="url(#hpSky)"/>
+  <rect width="1920" height="1080" fill="url(#moonGlow)"/>
+  <rect width="1920" height="1080" fill="url(#castleAura)"/>
+
+  <!-- Starlit Sky Field -->
+  <g fill="#FEF3C7" opacity="0.72">
+    <circle cx="120" cy="95" r="1.4"/><circle cx="265" cy="145" r="1.1"/><circle cx="380" cy="70" r="1.8"/>
+    <circle cx="515" cy="130" r="1.2"/><circle cx="640" cy="82" r="1.5"/><circle cx="775" cy="165" r="1.0"/>
+    <circle cx="890" cy="90" r="1.6"/><circle cx="1010" cy="120" r="1.2"/><circle cx="1140" cy="68" r="1.9"/>
+    <circle cx="1260" cy="135" r="1.1"/><circle cx="1410" cy="84" r="1.5"/><circle cx="1580" cy="112" r="1.3"/>
+    <circle cx="1710" cy="75" r="1.8"/><circle cx="1835" cy="140" r="1.2"/><circle cx="195" cy="235" r="1.2"/>
+    <circle cx="340" cy="210" r="1.5"/><circle cx="485" cy="255" r="1.0"/><circle cx="695" cy="220" r="1.4"/>
+    <circle cx="835" cy="275" r="1.1"/><circle cx="965" cy="195" r="1.7"/><circle cx="1090" cy="240" r="1.1"/>
+    <circle cx="1645" cy="210" r="1.5"/><circle cx="1795" cy="255" r="1.3"/><circle cx="90" cy="320" r="1.1"/>
+    <circle cx="570" cy="335" r="1.3"/><circle cx="920" cy="340" r="1.0"/><circle cx="1870" cy="315" r="1.4"/>
+  </g>
+  <g fill="#BAE6FD" opacity="0.55">
+    <circle cx="430" cy="175" r="1.3"/><circle cx="745" cy="110" r="1.2"/><circle cx="1210" cy="185" r="1.4"/>
+    <circle cx="1520" cy="62" r="1.6"/><circle cx="290" cy="310" r="1.1"/><circle cx="1040" cy="310" r="1.2"/>
+  </g>
+
+  <!-- Crescent Moon -->
+  <g transform="translate(1545, 195)">
+    <circle cx="0" cy="0" r="72" fill="#FDE68A" opacity="0.16" filter="url(#softBlur)"/>
+    <path d="M 10 -42 A 44 44 0 1 0 38 28 A 34 34 0 1 1 10 -42 Z" fill="#FEF3C7" opacity="0.92" filter="url(#glowTiny)"/>
+  </g>
+
+  <!-- Soft Twilight Clouds -->
+  <g opacity="0.22" filter="url(#mistBlur)">
+    <ellipse cx="420" cy="270" rx="340" ry="44" fill="#312E81"/>
+    <ellipse cx="1060" cy="215" rx="380" ry="52" fill="#4C1D95"/>
+    <ellipse cx="1560" cy="320" rx="360" ry="58" fill="#9A3412"/>
+    <ellipse cx="860" cy="435" rx="460" ry="46" fill="#7C2D12"/>
+  </g>
+
+  <!-- Distant Scottish Highland Mountains -->
+  <path d="M 0 640 L 180 510 L 360 565 L 545 470 L 760 555 L 980 480 L 1180 545 L 1460 445 L 1710 515 L 1920 455 L 1920 740 L 0 740 Z" fill="#131224" opacity="0.88"/>
+  <path d="M 0 680 L 140 585 L 320 620 L 490 540 L 710 615 L 920 560 L 1120 605 L 1360 520 L 1660 550 L 1920 510 L 1920 760 L 0 760 Z" fill="#0D0D1A" opacity="0.94"/>
+
+  <!-- Rocky Castle Cliff (Right Third) -->
+  <path d="M 1030 745 L 1120 635 L 1215 565 L 1300 545 L 1475 535 L 1645 555 L 1755 615 L 1845 745 Z" fill="#0B0B14"/>
+  <path d="M 1180 745 L 1245 580 L 1385 550 L 1545 555 L 1685 605 L 1765 745 Z" fill="#13121F"/>
+
+  <!-- Iconic Stone Viaduct Bridge leading to Castle -->
+  <g fill="#12111E" stroke="#28233B" stroke-width="1.2">
+    <path d="M 960 665 L 1225 608 L 1225 628 L 960 682 Z"/>
+    <!-- Bridge Arches -->
+    <path d="M 1015 670 L 1015 745 L 1035 745 L 1035 692 A 22 22 0 0 1 1079 685 L 1079 745 L 1099 745 L 1099 676 A 24 24 0 0 1 1147 667 L 1147 745 L 1168 745 L 1168 655 A 22 22 0 0 1 1210 645 L 1210 745 L 1230 745 L 1230 622 L 1015 668 Z"/>
+  </g>
+
+  <!-- GRAND GOTHIC WIZARDING CASTLE (Right Third) -->
+  <g id="hogwarts-castle">
+    <!-- Left Courtyard & Clock Tower -->
+    <rect x="1175" y="455" width="76" height="142" fill="url(#stoneDark)"/>
+    <polygon points="1170,455 1213,372 1256,455" fill="url(#roofSlate)"/>
+    <line x1="1213" y1="340" x2="1213" y2="375" stroke="#3F3A56" stroke-width="2.5"/>
+    <circle cx="1213" cy="492" r="16" fill="#1F1B2E" stroke="#D4AF37" stroke-width="2" opacity="0.85"/>
+    <line x1="1213" y1="492" x2="1213" y2="482" stroke="#FDE68A" stroke-width="1.8"/>
+    <line x1="1213" y1="492" x2="1221" y2="495" stroke="#FDE68A" stroke-width="1.6"/>
+
+    <!-- Great Hall Wing (Vaulted Roof & Tall Arched Windows) -->
+    <rect x="1248" y="468" width="168" height="118" fill="url(#stoneMid)"/>
+    <polygon points="1240,468 1332,410 1424,468" fill="url(#roofSlate)"/>
+    <!-- Great Hall Central Spire -->
+    <rect x="1323" y="365" width="18" height="54" fill="url(#stoneDark)"/>
+    <polygon points="1319,365 1332,315 1345,365" fill="url(#roofSlate)"/>
+    <line x1="1332" y1="292" x2="1332" y2="318" stroke="#475569" stroke-width="2"/>
+
+    <!-- Main Central Astronomy / Grand Staircase Keep (Tallest Spire) -->
+    <rect x="1405" y="318" width="112" height="258" fill="url(#stoneDark)"/>
+    <!-- Battlements -->
+    <path d="M 1400 318 L 1400 306 L 1418 306 L 1418 314 L 1434 314 L 1434 306 L 1452 306 L 1452 314 L 1470 314 L 1470 306 L 1488 306 L 1488 314 L 1506 314 L 1506 306 L 1522 306 L 1522 318 Z" fill="#1C192C"/>
+    <!-- Soaring Conical Roof -->
+    <polygon points="1402,312 1461,158 1520,312" fill="url(#roofSlate)"/>
+    <line x1="1461" y1="124" x2="1461" y2="164" stroke="#64748B" stroke-width="2.6"/>
+
+    <!-- Flanking Slender Turrets around Main Keep -->
+    <rect x="1372" y="346" width="38" height="218" fill="url(#stoneMid)"/>
+    <polygon points="1367,346 1391,246 1415,346" fill="url(#roofSlate)"/>
+    <line x1="1391" y1="222" x2="1391" y2="250" stroke="#64748B" stroke-width="2"/>
+
+    <rect x="1512" y="352" width="46" height="220" fill="url(#stoneMid)"/>
+    <polygon points="1506,352 1535,236 1564,352" fill="url(#roofSlate)"/>
+    <line x1="1535" y1="210" x2="1535" y2="240" stroke="#64748B" stroke-width="2"/>
+
+    <!-- Astronomy Observatory Tower (Right Wing) -->
+    <rect x="1560" y="405" width="72" height="175" fill="url(#stoneDark)"/>
+    <polygon points="1554,405 1596,292 1638,405" fill="url(#roofSlate)"/>
+    <line x1="1596" y1="262" x2="1596" y2="296" stroke="#64748B" stroke-width="2"/>
+
+    <!-- Far Right Owlery / Ravenclaw Turret -->
+    <rect x="1635" y="458" width="54" height="132" fill="url(#stoneMid)"/>
+    <polygon points="1630,458 1662,374 1694,458" fill="url(#roofSlate)"/>
+
+    <!-- Lower Curtain Wall & Gatehouse -->
+    <rect x="1205" y="542" width="460" height="58" fill="#100F1B"/>
+    <path d="M 1295 598 L 1295 562 A 18 18 0 0 1 1331 562 L 1331 598 Z" fill="#F59E0B" opacity="0.45" filter="url(#glowTiny)"/>
+
+    <!-- Warm Golden Candlelit Gothic Windows (Great Hall + Towers) -->
+    <g fill="#FDE68A" filter="url(#glowTiny)">
+      <!-- Great Hall Tall Arched Windows -->
+      <path d="M 1268 534 L 1268 494 A 7 7 0 0 1 1282 494 L 1282 534 Z"/>
+      <path d="M 1294 534 L 1294 494 A 7 7 0 0 1 1308 494 L 1308 534 Z"/>
+      <path d="M 1320 534 L 1320 490 A 8 8 0 0 1 1336 490 L 1336 534 Z"/>
+      <path d="M 1348 534 L 1348 494 A 7 7 0 0 1 1362 494 L 1362 534 Z"/>
+      <path d="M 1374 534 L 1374 494 A 7 7 0 0 1 1388 494 L 1388 534 Z"/>
+      <!-- Main Keep Windows -->
+      <rect x="1430" y="352" width="10" height="22" rx="5"/>
+      <rect x="1456" y="346" width="12" height="26" rx="6"/>
+      <rect x="1484" y="352" width="10" height="22" rx="5"/>
+      <rect x="1428" y="408" width="11" height="26" rx="5"/>
+      <rect x="1456" y="402" width="12" height="30" rx="6"/>
+      <rect x="1484" y="408" width="11" height="26" rx="5"/>
+      <rect x="1442" y="468" width="11" height="24" rx="5"/>
+      <rect x="1474" y="468" width="11" height="24" rx="5"/>
+      <!-- Turret & Observatory Windows -->
+      <rect x="1386" y="388" width="8" height="18" rx="4"/>
+      <rect x="1386" y="438" width="8" height="18" rx="4"/>
+      <rect x="1531" y="392" width="8" height="20" rx="4"/>
+      <rect x="1531" y="446" width="8" height="20" rx="4"/>
+      <rect x="1584" y="438" width="10" height="24" rx="5"/>
+      <rect x="1604" y="438" width="10" height="24" rx="5"/>
+      <rect x="1592" y="492" width="12" height="24" rx="6"/>
+      <rect x="1656" y="492" width="9" height="18" rx="4"/>
+      <rect x="1208" y="530" width="9" height="18" rx="4"/>
+    </g>
+
+    <!-- Warm Halo Behind Great Hall & Towers -->
+    <ellipse cx="1330" cy="512" rx="95" ry="42" fill="url(#winGlow)" opacity="0.34" filter="url(#softBlur)"/>
+    <ellipse cx="1462" cy="410" rx="80" ry="62" fill="url(#winGlow)" opacity="0.26" filter="url(#softBlur)"/>
+  </g>
+
+  <!-- Tranquil Black Lake -->
+  <rect x="0" y="736" width="1920" height="344" fill="url(#hpLake)"/>
+
+  <!-- Shimmering Castle & Moon Reflections on the Lake -->
+  <g opacity="0.38" filter="url(#softBlur)">
+    <ellipse cx="1330" cy="805" rx="86" ry="18" fill="#F59E0B"/>
+    <ellipse cx="1460" cy="835" rx="72" ry="16" fill="#D97706"/>
+    <ellipse cx="1555" cy="790" rx="55" ry="12" fill="#FDE68A"/>
+    <ellipse cx="1340" cy="885" rx="110" ry="14" fill="#B45309"/>
+    <ellipse cx="1455" cy="940" rx="85" ry="11" fill="#F59E0B"/>
+  </g>
+  <!-- Crisp Water Ripples -->
+  <g stroke="#FCD34D" stroke-linecap="round" opacity="0.28">
+    <line x1="1265" y1="774" x2="1395" y2="774" stroke-width="2.2"/>
+    <line x1="1290" y1="796" x2="1370" y2="796" stroke-width="1.8"/>
+    <line x1="1415" y1="812" x2="1505" y2="812" stroke-width="2"/>
+    <line x1="1275" y1="836" x2="1420" y2="836" stroke-width="1.6"/>
+    <line x1="1430" y1="864" x2="1540" y2="864" stroke-width="1.5"/>
+    <line x1="1310" y1="902" x2="1475" y2="902" stroke-width="1.3"/>
+  </g>
+
+  <!-- Lakeside Boathouse (Beneath Castle) -->
+  <g transform="translate(1162, 712)">
+    <rect x="0" y="10" width="54" height="24" fill="#0B0B14"/>
+    <polygon points="-6,10 27,-8 60,10" fill="#171526"/>
+    <rect x="18" y="16" width="14" height="14" rx="2" fill="#FBBF24" filter="url(#glowTiny)"/>
+    <ellipse cx="25" cy="40" rx="24" ry="6" fill="#F59E0B" opacity="0.35" filter="url(#softBlur)"/>
+  </g>
+
+  <!-- Swirling Mist Over the Lake & Cliffs -->
+  <rect x="0" y="650" width="1920" height="165" fill="url(#mistGrad)" filter="url(#mistBlur)"/>
+
+  <!-- Dark Scottish Pine Forest Framing Left & Right Foreground -->
+  <g fill="#070812">
+    <!-- Left Pine Ridge -->
+    <path d="M 0 1080 L 0 650 L 95 695 L 220 755 L 365 820 L 520 930 L 620 1080 Z"/>
+    <!-- Detailed Left Pines -->
+    <path d="M 45 760 L 82 545 L 118 760 Z"/>
+    <path d="M 110 785 L 154 510 L 198 785 Z"/>
+    <path d="M 185 815 L 222 595 L 260 815 Z"/>
+    <path d="M 255 860 L 295 635 L 336 860 Z"/>
+    <path d="M 335 900 L 368 715 L 402 900 Z"/>
+    <path d="M -15 840 L 38 485 L 92 840 Z"/>
+    <!-- Right Foreground Pines -->
+    <path d="M 1680 1080 L 1765 835 L 1845 760 L 1920 700 L 1920 1080 Z"/>
+    <path d="M 1760 895 L 1802 640 L 1845 895 Z"/>
+    <path d="M 1825 870 L 1875 565 L 1925 870 Z"/>
+  </g>
+
+  <!-- Magical Floating Golden Candles & Enchanted Sparks -->
+  <g>
+    <!-- Floating Candle 1 (Upper Mid-Right) -->
+    <g transform="translate(1065, 295)">
+      <circle cx="0" cy="-10" r="24" fill="url(#candleHalo)"/>
+      <rect x="-2.5" y="0" width="5" height="22" rx="1.5" fill="#FDE68A" opacity="0.82"/>
+      <ellipse cx="0" cy="-5" rx="2.8" ry="5.5" fill="#FFFBEB" filter="url(#glowTiny)"/>
+    </g>
+    <!-- Floating Candle 2 (Mid-Left Softly Ambient) -->
+    <g transform="translate(650, 235)" opacity="0.82">
+      <circle cx="0" cy="-9" r="22" fill="url(#candleHalo)"/>
+      <rect x="-2.2" y="0" width="4.4" height="19" rx="1.5" fill="#FDE68A" opacity="0.78"/>
+      <ellipse cx="0" cy="-4.5" rx="2.4" ry="4.8" fill="#FFFBEB" filter="url(#glowTiny)"/>
+    </g>
+    <!-- Floating Candle 3 -->
+    <g transform="translate(910, 395)" opacity="0.78">
+      <circle cx="0" cy="-8" r="19" fill="url(#candleHalo)"/>
+      <rect x="-2" y="0" width="4" height="17" rx="1.2" fill="#FDE68A" opacity="0.75"/>
+      <ellipse cx="0" cy="-4" rx="2.2" ry="4.4" fill="#FFFBEB" filter="url(#glowTiny)"/>
+    </g>
+    <!-- Floating Candle 4 -->
+    <g transform="translate(1150, 215)" opacity="0.86">
+      <circle cx="0" cy="-9" r="21" fill="url(#candleHalo)"/>
+      <rect x="-2.2" y="0" width="4.4" height="18" rx="1.5" fill="#FDE68A" opacity="0.8"/>
+      <ellipse cx="0" cy="-4.5" rx="2.4" ry="4.8" fill="#FFFBEB" filter="url(#glowTiny)"/>
+    </g>
+    <!-- Floating Candle 5 (Over Lake Mist) -->
+    <g transform="translate(825, 625)" opacity="0.72">
+      <circle cx="0" cy="-8" r="20" fill="url(#candleHalo)"/>
+      <rect x="-2" y="0" width="4" height="16" rx="1.2" fill="#FDE68A" opacity="0.72"/>
+      <ellipse cx="0" cy="-4" rx="2" ry="4.2" fill="#FFFBEB" filter="url(#glowTiny)"/>
+    </g>
+    <!-- Floating Candle 6 (Near Right Edge) -->
+    <g transform="translate(1735, 365)" opacity="0.84">
+      <circle cx="0" cy="-9" r="22" fill="url(#candleHalo)"/>
+      <rect x="-2.2" y="0" width="4.4" height="20" rx="1.5" fill="#FDE68A" opacity="0.78"/>
+      <ellipse cx="0" cy="-4.5" rx="2.4" ry="4.8" fill="#FFFBEB" filter="url(#glowTiny)"/>
+    </g>
+    <!-- Magical Golden Embers / Lumos Motes -->
+    <g fill="#FCD34D" filter="url(#glowTiny)" opacity="0.72">
+      <circle cx="760" cy="480" r="2.2"/><circle cx="1010" cy="520" r="1.9"/><circle cx="1225" cy="315" r="2.1"/>
+      <circle cx="1690" cy="520" r="2.4"/><circle cx="520" cy="610" r="1.8"/><circle cx="980" cy="690" r="2.0"/>
+      <circle cx="1365" cy="245" r="1.8"/><circle cx="1510" cy="665" r="2.2"/><circle cx="620" cy="845" r="1.9"/>
+    </g>
+  </g>
+</svg>

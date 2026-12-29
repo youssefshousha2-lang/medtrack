@@ -1,0 +1,713 @@
+/* ==========================================================================
+   MEDTRACK – Reactive Application State, Computed Metrics & Study Timer
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const MedTrack = (global.MedTrack = global.MedTrack || {});
+
+  const data = {
+    subjects: [],
+    topics: [],
+    tasks: [],
+    flashcards: [],
+    questions: [],
+    quizSessions: [],
+    clinicalCases: [],
+    clinicalSkills: [],
+    osceStations: [],
+    clinicalLogs: [],
+    notes: [],
+    attachments: [],
+    studyLogs: [],
+    settings: {
+      id: 'app_settings',
+      studentName: 'Maya Lin',
+      clinicalYear: 'MS4 – Clinical Clerkship',
+      currentRotation: 'Internal Medicine & Cardiology',
+      dailyGoalHours: 3.5,
+      weeklyGoalHours: 24,
+      theme: 'light',
+      colorPreset: 'teal_navy',
+      customAccent: '#0D9488',
+      customSidebar: '#0F2544',
+      aiProvider: 'none',
+      aiApiKey: '',
+      aiModel: 'gemini-2.5-flash',
+    },
+  };
+
+  const COLOR_PRESETS = [
+    { id: 'teal_navy',      name: 'Clinical Teal & Navy', accent: '#0D9488', sidebar: '#0F2544', darkSidebar: '#09101D' },
+    { id: 'gta',            name: 'GTA',                  accent: '#EC4899', sidebar: '#151026', darkSidebar: '#0E0B1A', swatch: 'linear-gradient(135deg, #254EDB 0%, #7C3AED 36%, #EC4899 70%, #F97316 100%)' },
+    { id: 'crimson_desert',   name: 'Crimson Desert',       accent: '#C84B31', sidebar: '#1C1410', darkSidebar: '#120D0A', swatch: 'linear-gradient(135deg, #1F262E 0%, #7F1D1D 38%, #C84B31 72%, #D4A152 100%)' },
+    { id: 'avatar_airbender', name: 'Avatar: Airbender',    accent: '#0EA5E9', sidebar: '#0D2235', darkSidebar: '#081523', swatch: 'linear-gradient(135deg, #0284C7 0%, #22D3EE 36%, #10B981 64%, #F59E0B 100%)' },
+    { id: 'winter_frost',     name: 'Winter Frost',         accent: '#38BDF8', sidebar: '#0C1C2E', darkSidebar: '#071320', swatch: 'linear-gradient(135deg, #0F172A 0%, #0284C7 42%, #38BDF8 74%, #A7F3D0 100%)' },
+    { id: 'harry_potter',     name: 'Harry Potter',         accent: '#D4AF37', sidebar: '#1A0F19', darkSidebar: '#100912', swatch: 'linear-gradient(135deg, #1E1B4B 0%, #7F1D1D 45%, #B91C1C 72%, #D4AF37 100%)' },
+    { id: 'royal_blue',     name: 'Royal Blue & Slate',   accent: '#2563EB', sidebar: '#0F1E3D', darkSidebar: '#091224' },
+    { id: 'emerald_scrubs', name: 'Emerald Scrubs',       accent: '#059669', sidebar: '#0A2520', darkSidebar: '#071714' },
+    { id: 'violet_neuro',   name: 'Violet Neurology',     accent: '#7C3AED', sidebar: '#1C1433', darkSidebar: '#100B20' },
+    { id: 'crimson_cardio', name: 'Crimson Cardiology',   accent: '#E11D48', sidebar: '#29111B', darkSidebar: '#170A10' },
+    { id: 'amber_focus',    name: 'Warm Amber Focus',     accent: '#D97706', sidebar: '#24190C', darkSidebar: '#140E07' },
+    { id: 'midnight_mono',  name: 'Obsidian Cyan',        accent: '#06B6D4', sidebar: '#111827', darkSidebar: '#090D16' },
+  ];
+
+  const listeners = new Set();
+
+  // Live Pomodoro & Stopwatch Study Timer State
+  const timer = {
+    mode: 'pomodoro',         // 'pomodoro' | 'stopwatch'
+    phase: 'focus',           // 'focus' | 'short_break' | 'long_break'
+    focusMinutes: 25,
+    shortBreakMinutes: 5,
+    longBreakMinutes: 15,
+    remainingSeconds: 25 * 60,
+    totalPhaseSeconds: 25 * 60,
+    elapsedFocusSeconds: 0,
+    completedPomodoros: 0,
+    soundEnabled: true,
+    running: false,
+    seconds: 0,               // used in stopwatch mode
+    subjectId: '',
+    activity: 'Pomodoro Focus Session',
+    intervalId: null,
+  };
+
+  function hexToRgb(hex) {
+    const clean = String(hex || '').replace('#', '').trim();
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 13, g: 148, b: 136 };
+    return {
+      r: parseInt(clean.slice(0, 2), 16),
+      g: parseInt(clean.slice(2, 4), 16),
+      b: parseInt(clean.slice(4, 6), 16),
+    };
+  }
+
+  function shiftHex(hex, delta) {
+    const { r, g, b } = hexToRgb(hex);
+    const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+    const toHex = (v) => clamp(v).toString(16).padStart(2, '0');
+    return `#${toHex(r + delta)}${toHex(g + delta)}${toHex(b + delta)}`;
+  }
+
+  function playChime() {
+    if (!timer.soundEnabled) return;
+    try {
+      const AudioCtx = global.AudioContext || global.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [523.25, 659.25, 783.99]; // C5 - E5 - G5 pleasant triad chime
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.14);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.14 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.14);
+        osc.stop(ctx.currentTime + i * 0.14 + 0.48);
+      });
+    } catch (_) {}
+  }
+
+  function subscribe(fn) {
+    listeners.add(fn);
+    return () => listeners.delete(fn);
+  }
+
+  function emit(changeType = 'data') {
+    for (const fn of listeners) {
+      try { fn(changeType); } catch (e) { console.error(e); }
+    }
+  }
+
+  async function loadAll() {
+    const stores = MedTrack.DB.STORES;
+    for (const s of stores) {
+      const rows = await MedTrack.DB.getAll(s);
+      if (s === 'settings') {
+        const found = rows.find((r) => r.id === 'app_settings');
+        if (found) data.settings = Object.assign({}, data.settings, found);
+      } else {
+        data[s] = rows;
+      }
+    }
+    data.subjects.sort((a, b) => {
+      const aArch = a.archived ? 1 : 0;
+      const bArch = b.archived ? 1 : 0;
+      if (aArch !== bArch) return aArch - bArch;
+      const ao = a.priorityOrder != null ? Number(a.priorityOrder) : 500;
+      const bo = b.priorityOrder != null ? Number(b.priorityOrder) : 500;
+      if (ao !== bo) return ao - bo;
+      return String(a.name || '').localeCompare(String(b.name || ''));
+    });
+    data.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
+    data.quizSessions.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    data.clinicalCases.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    data.clinicalLogs.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    data.notes.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+    applyTheme(data.settings.theme || 'light');
+    emit('load');
+  }
+
+  function applyTheme(theme) {
+    const t = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    applyColorPalette(data.settings, t);
+  }
+
+  function applyColorPalette(settings, themeOverride) {
+    const root = document.documentElement;
+    const isDark = (themeOverride || (settings && settings.theme)) === 'dark';
+    const presetId = (settings && settings.colorPreset) || 'teal_navy';
+    root.setAttribute('data-palette', presetId);
+
+    let accent = '#0D9488';
+    let sidebar = isDark ? '#09101D' : '#0F2544';
+
+    if (presetId === 'custom') {
+      accent = (settings && settings.customAccent) || '#0D9488';
+      sidebar = (settings && settings.customSidebar) || (isDark ? '#09101D' : '#0F2544');
+    } else {
+      const found = COLOR_PRESETS.find((p) => p.id === presetId) || COLOR_PRESETS[0];
+      accent = found.accent;
+      sidebar = isDark ? found.darkSidebar : found.sidebar;
+    }
+
+    const { r, g, b } = hexToRgb(accent);
+    const accentMain = isDark ? shiftHex(accent, 14) : accent;
+    const accentHover = shiftHex(accent, isDark ? -6 : -18);
+    const accentLight = shiftHex(accent, 36);
+    const sidebarHover = shiftHex(sidebar, 16);
+    const sidebarActive = shiftHex(sidebar, 28);
+
+    root.style.setProperty('--accent-primary', accentMain);
+    root.style.setProperty('--accent-primary-hover', accentHover);
+    root.style.setProperty('--accent-primary-soft', `rgba(${r}, ${g}, ${b}, ${isDark ? 0.16 : 0.11})`);
+    root.style.setProperty('--border-focus', accentMain);
+    root.style.setProperty('--teal-400', accentLight);
+    root.style.setProperty('--teal-500', accentMain);
+    root.style.setProperty('--teal-600', accent);
+    root.style.setProperty('--teal-700', shiftHex(accent, -22));
+    root.style.setProperty('--teal-50', `rgba(${r}, ${g}, ${b}, ${isDark ? 0.13 : 0.08})`);
+    root.style.setProperty('--teal-100', `rgba(${r}, ${g}, ${b}, ${isDark ? 0.24 : 0.18})`);
+
+    root.style.setProperty('--bg-sidebar', sidebar);
+    root.style.setProperty('--bg-sidebar-hover', sidebarHover);
+    root.style.setProperty('--bg-sidebar-active', sidebarActive);
+    root.style.setProperty('--navy-900', sidebar);
+  }
+
+  async function saveItem(store, item) {
+    await MedTrack.DB.put(store, item);
+    if (store === 'settings') {
+      data.settings = Object.assign({}, data.settings, item);
+      applyTheme(data.settings.theme);
+    } else {
+      const idx = data[store].findIndex((x) => x.id === item.id);
+      if (idx >= 0) data[store][idx] = item;
+      else data[store].push(item);
+      if (store === 'subjects') {
+        data.subjects.sort((a, b) => {
+          const aArch = a.archived ? 1 : 0;
+          const bArch = b.archived ? 1 : 0;
+          if (aArch !== bArch) return aArch - bArch;
+          const ao = a.priorityOrder != null ? Number(a.priorityOrder) : 500;
+          const bo = b.priorityOrder != null ? Number(b.priorityOrder) : 500;
+          if (ao !== bo) return ao - bo;
+          return String(a.name || '').localeCompare(String(b.name || ''));
+        });
+      }
+      if (store === 'tasks') data.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
+      if (store === 'quizSessions') data.quizSessions.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      if (store === 'clinicalCases') data.clinicalCases.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      if (store === 'clinicalLogs') data.clinicalLogs.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      if (store === 'notes') data.notes.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+    }
+    MedTrack.Sync.schedulePush();
+    emit(store);
+    return item;
+  }
+
+  async function bulkSave(store, items) {
+    await MedTrack.DB.bulkPut(store, items);
+    for (const item of items) {
+      const idx = data[store].findIndex((x) => x.id === item.id);
+      if (idx >= 0) data[store][idx] = item;
+      else data[store].push(item);
+    }
+    if (store === 'tasks') data.tasks.sort((a, b) => (a.order || 0) - (b.order || 0));
+    MedTrack.Sync.schedulePush();
+    emit(store);
+  }
+
+  async function deleteItem(store, id) {
+    await MedTrack.DB.remove(store, id);
+    if (Array.isArray(data[store])) {
+      data[store] = data[store].filter((x) => x.id !== id);
+    }
+    MedTrack.Sync.schedulePush();
+    emit(store);
+  }
+
+  async function deleteSubjectCascade(subjectId) {
+    await deleteItem('subjects', subjectId);
+    const topicIds = data.topics.filter((t) => t.subjectId === subjectId).map((t) => t.id);
+    for (const tId of topicIds) await deleteTopicCascade(tId);
+    const orphanTasks = data.tasks.filter((t) => t.subjectId === subjectId);
+    for (const tk of orphanTasks) await deleteItem('tasks', tk.id);
+    const orphanCards = data.flashcards.filter((c) => c.subjectId === subjectId);
+    for (const c of orphanCards) await deleteItem('flashcards', c.id);
+    const orphanQs = data.questions.filter((q) => q.subjectId === subjectId);
+    for (const q of orphanQs) await deleteItem('questions', q.id);
+  }
+
+  async function deleteTopicCascade(topicId) {
+    await deleteItem('topics', topicId);
+    const tTasks = data.tasks.filter((t) => t.topicId === topicId);
+    for (const tk of tTasks) await deleteItem('tasks', tk.id);
+  }
+
+  async function logStudySession({ minutes, subjectId = '', activity = 'Study Session', date = null }) {
+    const mins = Math.max(1, Math.round(Number(minutes) || 0));
+    const entry = {
+      id: MedTrack.Utils.uid('log'),
+      date: date || MedTrack.Utils.toISODate(),
+      minutes: mins,
+      subjectId,
+      activity: activity.trim() || 'Study Session',
+      createdAt: new Date().toISOString(),
+    };
+    return saveItem('studyLogs', entry);
+  }
+
+  // Pomodoro & Stopwatch Timer Controls
+  function getPhaseDurationSeconds(phase) {
+    if (phase === 'short_break') return Math.max(1, Number(timer.shortBreakMinutes || 5)) * 60;
+    if (phase === 'long_break') return Math.max(1, Number(timer.longBreakMinutes || 15)) * 60;
+    return Math.max(1, Number(timer.focusMinutes || 25)) * 60;
+  }
+
+  function setTimerMode(mode) {
+    pauseTimer();
+    timer.mode = mode === 'stopwatch' ? 'stopwatch' : 'pomodoro';
+    if (timer.mode === 'pomodoro') {
+      timer.totalPhaseSeconds = getPhaseDurationSeconds(timer.phase);
+      if (timer.remainingSeconds <= 0 || timer.remainingSeconds > timer.totalPhaseSeconds) {
+        timer.remainingSeconds = timer.totalPhaseSeconds;
+      }
+    }
+    emit('timer');
+  }
+
+  function setPomodoroPreset(focusMins, shortMins, longMins) {
+    pauseTimer();
+    timer.mode = 'pomodoro';
+    timer.focusMinutes = Math.max(1, Math.min(180, Number(focusMins) || 25));
+    timer.shortBreakMinutes = Math.max(1, Math.min(60, Number(shortMins) || 5));
+    if (longMins != null) timer.longBreakMinutes = Math.max(1, Math.min(60, Number(longMins) || 15));
+    timer.phase = 'focus';
+    timer.totalPhaseSeconds = getPhaseDurationSeconds('focus');
+    timer.remainingSeconds = timer.totalPhaseSeconds;
+    timer.elapsedFocusSeconds = 0;
+    emit('timer');
+  }
+
+  function switchPomodoroPhase(phase) {
+    pauseTimer();
+    timer.mode = 'pomodoro';
+    timer.phase = phase;
+    timer.totalPhaseSeconds = getPhaseDurationSeconds(phase);
+    timer.remainingSeconds = timer.totalPhaseSeconds;
+    if (phase === 'focus') timer.elapsedFocusSeconds = 0;
+    emit('timer');
+  }
+
+  async function handlePomodoroComplete() {
+    pauseTimer();
+    playChime();
+    if (timer.phase === 'focus') {
+      const minsLogged = Math.max(1, Math.round(timer.totalPhaseSeconds / 60));
+      timer.completedPomodoros += 1;
+      timer.elapsedFocusSeconds = 0;
+      await logStudySession({
+        minutes: minsLogged,
+        subjectId: timer.subjectId,
+        activity: `${timer.activity || 'Pomodoro Focus'} (${minsLogged}m)`,
+      });
+      const nextPhase = timer.completedPomodoros % 4 === 0 ? 'long_break' : 'short_break';
+      timer.phase = nextPhase;
+      timer.totalPhaseSeconds = getPhaseDurationSeconds(nextPhase);
+      timer.remainingSeconds = timer.totalPhaseSeconds;
+      MedTrack.Utils.toast(`Pomodoro #${timer.completedPomodoros} complete! Logged ${minsLogged}m — time for a ${nextPhase === 'long_break' ? 'Long Break' : 'Short Break'}!`, 'success', 5000);
+    } else {
+      timer.phase = 'focus';
+      timer.totalPhaseSeconds = getPhaseDurationSeconds('focus');
+      timer.remainingSeconds = timer.totalPhaseSeconds;
+      MedTrack.Utils.toast('Break finished! Ready for your next Pomodoro focus block.', 'info', 4500);
+    }
+    emit('timer');
+  }
+
+  function startTimer(subjectId) {
+    if (subjectId !== undefined) timer.subjectId = subjectId;
+    if (timer.running) return;
+    if (timer.mode === 'pomodoro' && timer.remainingSeconds <= 0) {
+      timer.totalPhaseSeconds = getPhaseDurationSeconds(timer.phase);
+      timer.remainingSeconds = timer.totalPhaseSeconds;
+    }
+    timer.running = true;
+    timer.intervalId = setInterval(() => {
+      if (timer.mode === 'pomodoro') {
+        timer.remainingSeconds = Math.max(0, timer.remainingSeconds - 1);
+        if (timer.phase === 'focus') timer.elapsedFocusSeconds += 1;
+        emit('timer');
+        if (timer.remainingSeconds <= 0) {
+          handlePomodoroComplete();
+        }
+      } else {
+        timer.seconds += 1;
+        emit('timer');
+      }
+    }, 1000);
+    emit('timer');
+  }
+
+  function pauseTimer() {
+    timer.running = false;
+    if (timer.intervalId) {
+      clearInterval(timer.intervalId);
+      timer.intervalId = null;
+    }
+    emit('timer');
+  }
+
+  async function stopAndSaveTimer(activity = 'Focused Study Session') {
+    pauseTimer();
+    const rawSecs = timer.mode === 'pomodoro' ? timer.elapsedFocusSeconds : timer.seconds;
+    const mins = Math.max(1, Math.round(rawSecs / 60));
+    const hadSeconds = rawSecs >= 10;
+    timer.seconds = 0;
+    timer.elapsedFocusSeconds = 0;
+    if (timer.mode === 'pomodoro') {
+      timer.totalPhaseSeconds = getPhaseDurationSeconds(timer.phase);
+      timer.remainingSeconds = timer.totalPhaseSeconds;
+    }
+    emit('timer');
+    if (hadSeconds) {
+      await logStudySession({ minutes: mins, subjectId: timer.subjectId, activity });
+      return mins;
+    }
+    return 0;
+  }
+
+  function resetTimer() {
+    pauseTimer();
+    timer.seconds = 0;
+    timer.elapsedFocusSeconds = 0;
+    if (timer.mode === 'pomodoro') {
+      timer.totalPhaseSeconds = getPhaseDurationSeconds(timer.phase);
+      timer.remainingSeconds = timer.totalPhaseSeconds;
+    }
+    emit('timer');
+  }
+
+  // Lookup Helpers
+  function getSubject(id) {
+    return data.subjects.find((s) => s.id === id) || null;
+  }
+
+  function getTopic(id) {
+    return data.topics.find((t) => t.id === id) || null;
+  }
+
+  // Live Computed Analytics & Dashboard Metrics
+  function getMetrics() {
+    const { toISODate, addDays } = MedTrack.Utils;
+    const today = toISODate();
+    const tomorrow = addDays(today, 1);
+    const weekStart = addDays(today, -6);
+
+    const archivedSubIds = new Set(data.subjects.filter((s) => !!s.archived).map((s) => s.id));
+    const isTaskActive = (t) => !archivedSubIds.has(t.subjectId);
+
+    const topicsTotal = data.topics.length;
+    const completedTopics = data.topics.filter((t) => t.status === 'completed');
+    const inProgressTopics = data.topics.filter((t) => t.status === 'in_progress');
+    const notStartedTopics = data.topics.filter((t) => t.status === 'not_started');
+    const pendingTopics = data.topics.filter((t) => t.status !== 'completed');
+
+    const tasksTotal = data.tasks.length;
+    const completedTasks = data.tasks.filter((t) => t.status === 'completed');
+    const inProgressTasks = data.tasks.filter((t) => t.status === 'in_progress');
+    const notStartedTasks = data.tasks.filter((t) => t.status === 'not_started');
+    const overdueTasks = data.tasks.filter((t) => t.status !== 'completed' && t.deadline && t.deadline < today);
+
+    // Focused daily lists (ONLY active/non-archived rotations, unfinished first, completed sunk to bottom)
+    const sortDoneBottom = (a, b) => {
+      const ad = a.status === 'completed' ? 1 : 0;
+      const bd = b.status === 'completed' ? 1 : 0;
+      if (ad !== bd) return ad - bd;
+      return (a.order || 0) - (b.order || 0);
+    };
+
+    const todayTasks = data.tasks
+      .filter((t) => isTaskActive(t) && t.deadline === today)
+      .sort(sortDoneBottom);
+
+    const overdueActiveTasks = data.tasks
+      .filter((t) => isTaskActive(t) && t.status !== 'completed' && t.deadline && t.deadline < today)
+      .sort((a, b) => String(b.deadline).localeCompare(String(a.deadline)) || (a.order || 0) - (b.order || 0));
+
+    const tomorrowTasks = data.tasks
+      .filter((t) => isTaskActive(t) && t.deadline === tomorrow)
+      .sort(sortDoneBottom);
+
+    // Overall completion combines topics and tasks
+    let overallCompletionPct = 0;
+    if (tasksTotal > 0 && topicsTotal > 0) {
+      const taskPct = (completedTasks.length / tasksTotal) * 100;
+      const topicPct = (completedTopics.length / topicsTotal) * 100;
+      overallCompletionPct = Math.round((taskPct * 0.55) + (topicPct * 0.45));
+    } else if (topicsTotal > 0) {
+      overallCompletionPct = Math.round((completedTopics.length / topicsTotal) * 100);
+    } else if (tasksTotal > 0) {
+      overallCompletionPct = Math.round((completedTasks.length / tasksTotal) * 100);
+    }
+
+    // Study Hours (Today & Last 7 days)
+    const dailyStudyMinutes = data.studyLogs
+      .filter((l) => l.date === today)
+      .reduce((sum, l) => sum + (Number(l.minutes) || 0), 0);
+    const weeklyStudyMinutes = data.studyLogs
+      .filter((l) => l.date >= weekStart && l.date <= today)
+      .reduce((sum, l) => sum + (Number(l.minutes) || 0), 0);
+
+    // Study Streak (consecutive days with logged study or completed task or quiz)
+    const activeDates = new Set();
+    data.studyLogs.forEach((l) => { if (l.date && l.minutes > 0) activeDates.add(l.date); });
+    data.tasks.forEach((t) => { if (t.completedAt) activeDates.add(String(t.completedAt).slice(0, 10)); });
+    data.quizSessions.forEach((q) => { if (q.date) activeDates.add(String(q.date).slice(0, 10)); });
+
+    let studyStreak = 0;
+    let cursor = today;
+    if (!activeDates.has(today) && activeDates.has(addDays(today, -1))) {
+      cursor = addDays(today, -1);
+    }
+    while (activeDates.has(cursor)) {
+      studyStreak += 1;
+      cursor = addDays(cursor, -1);
+    }
+
+    // Flashcard Stats
+    const dueFlashcards = data.flashcards.filter((c) => MedTrack.SRS.isCardDue(c, today));
+    const flaggedFlashcards = data.flashcards.filter((c) => !!c.flagged);
+    const masteredFlashcards = data.flashcards.filter((c) => MedTrack.SRS.getCardMastery(c) === 'mastered');
+    const difficultFlashcards = data.flashcards.filter((c) => MedTrack.SRS.getCardMastery(c) === 'difficult');
+    const learningFlashcards = data.flashcards.filter((c) => MedTrack.SRS.getCardMastery(c) === 'learning');
+    const newFlashcards = data.flashcards.filter((c) => MedTrack.SRS.getCardMastery(c) === 'new');
+
+    const totalCardReviews = data.flashcards.reduce((s, c) => s + (Number(c.totalReviews) || 0), 0);
+    const totalCardCorrect = data.flashcards.reduce((s, c) => s + (Number(c.correctReviews) || 0), 0);
+    const flashcardRetentionPct = totalCardReviews > 0 ? Math.round((totalCardCorrect / totalCardReviews) * 100) : 0;
+
+    // Quiz Performance by Subject and Topic
+    const subjectQuizStats = {};
+    const topicQuizStats = {};
+
+    for (const session of data.quizSessions) {
+      for (const ans of session.answers || []) {
+        if (ans.subjectId) {
+          subjectQuizStats[ans.subjectId] = subjectQuizStats[ans.subjectId] || { attempts: 0, correct: 0 };
+          subjectQuizStats[ans.subjectId].attempts += 1;
+          if (ans.correct) subjectQuizStats[ans.subjectId].correct += 1;
+        }
+        if (ans.topicId) {
+          topicQuizStats[ans.topicId] = topicQuizStats[ans.topicId] || { attempts: 0, correct: 0 };
+          topicQuizStats[ans.topicId].attempts += 1;
+          if (ans.correct) topicQuizStats[ans.topicId].correct += 1;
+        }
+      }
+    }
+    Object.values(subjectQuizStats).forEach((s) => {
+      s.accuracy = s.attempts ? Math.round((s.correct / s.attempts) * 100) : 0;
+    });
+    Object.values(topicQuizStats).forEach((s) => {
+      s.accuracy = s.attempts ? Math.round((s.correct / s.attempts) * 100) : 0;
+    });
+
+    // Flashcard Difficulty per Topic
+    const topicCardStats = {};
+    for (const c of data.flashcards) {
+      if (!c.topicId) continue;
+      topicCardStats[c.topicId] = topicCardStats[c.topicId] || { total: 0, difficult: 0, mastered: 0 };
+      topicCardStats[c.topicId].total += 1;
+      const m = MedTrack.SRS.getCardMastery(c);
+      if (m === 'difficult') topicCardStats[c.topicId].difficult += 1;
+      if (m === 'mastered') topicCardStats[c.topicId].mastered += 1;
+    }
+
+    // Subject Breakdown
+    const subjectStats = data.subjects.map((sub) => {
+      const subTopics = data.topics.filter((t) => t.subjectId === sub.id);
+      const subCompletedTopics = subTopics.filter((t) => t.status === 'completed');
+      const subTasks = data.tasks.filter((t) => t.subjectId === sub.id);
+      const subCompletedTasks = subTasks.filter((t) => t.status === 'completed');
+      const subCards = data.flashcards.filter((c) => c.subjectId === sub.id);
+      const subReviews = subCards.reduce((s, c) => s + (c.totalReviews || 0), 0);
+      const subCorrect = subCards.reduce((s, c) => s + (c.correctReviews || 0), 0);
+      const cardRetention = subReviews ? Math.round((subCorrect / subReviews) * 100) : null;
+      const quizAcc = subjectQuizStats[sub.id] ? subjectQuizStats[sub.id].accuracy : null;
+
+      let completionPct = 0;
+      if (subTopics.length && subTasks.length) {
+        completionPct = Math.round(((subCompletedTopics.length / subTopics.length) * 50) + ((subCompletedTasks.length / subTasks.length) * 50));
+      } else if (subTopics.length) {
+        completionPct = Math.round((subCompletedTopics.length / subTopics.length) * 100);
+      } else if (subTasks.length) {
+        completionPct = Math.round((subCompletedTasks.length / subTasks.length) * 100);
+      }
+
+      // Composite strength score
+      const parts = [completionPct];
+      if (quizAcc !== null) parts.push(quizAcc);
+      if (cardRetention !== null) parts.push(cardRetention);
+      const strengthScore = Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
+
+      const isFinishedOrArchived = !!sub.archived || (subTasks.length > 0 && subCompletedTasks.length === subTasks.length);
+
+      return {
+        subject: sub,
+        topicsTotal: subTopics.length,
+        topicsCompleted: subCompletedTopics.length,
+        tasksTotal: subTasks.length,
+        tasksCompleted: subCompletedTasks.length,
+        completionPct,
+        quizAccuracy: quizAcc,
+        quizAttempts: subjectQuizStats[sub.id] ? subjectQuizStats[sub.id].attempts : 0,
+        cardCount: subCards.length,
+        cardRetention,
+        strengthScore,
+        isCompletedOrArchived: isFinishedOrArchived,
+      };
+    }).sort((a, b) => {
+      const ad = a.isCompletedOrArchived ? 1 : 0;
+      const bd = b.isCompletedOrArchived ? 1 : 0;
+      if (ad !== bd) return ad - bd;
+      const ao = a.subject.priorityOrder != null ? Number(a.subject.priorityOrder) : 500;
+      const bo = b.subject.priorityOrder != null ? Number(b.subject.priorityOrder) : 500;
+      if (ao !== bo) return ao - bo;
+      return String(a.subject.name || '').localeCompare(String(b.subject.name || ''));
+    });
+
+    // Intelligent Revision Queue (active rotations prioritized first; archived rotations pushed to bottom)
+    const revisionItems = data.topics.map((topic) => {
+      const sub = getSubject(topic.subjectId);
+      const evalRes = MedTrack.SRS.evaluateTopicRevisionStatus(topic, {
+        topicQuizStats,
+        topicCardStats,
+      });
+      return Object.assign({ topic, subject: sub, isArchived: !!(sub && sub.archived) }, evalRes);
+    });
+
+    revisionItems.sort((a, b) => {
+      if (a.isArchived !== b.isArchived) return a.isArchived ? 1 : -1;
+      if (b.urgency !== a.urgency) return b.urgency - a.urgency;
+      return String(a.topic.nextRevisionDate || '9999').localeCompare(String(b.topic.nextRevisionDate || '9999'));
+    });
+
+    const activeRevisions = revisionItems.filter((r) => !r.isArchived);
+
+    const upcomingRevisions = activeRevisions
+      .filter((r) => r.topic.nextRevisionDate || r.needsRevision)
+      .sort((a, b) => String(a.topic.nextRevisionDate || today).localeCompare(String(b.topic.nextRevisionDate || today)));
+
+    const dueRevisions = activeRevisions.filter(
+      (r) => (r.topic.nextRevisionDate && r.topic.nextRevisionDate <= today) || r.urgency >= 40
+    );
+
+    const weakTopics = activeRevisions.filter((r) => r.isWeak);
+
+    // Clinical Skills Summary
+    const skillsSummary = {
+      total: data.clinicalSkills.length,
+      competent: data.clinicalSkills.filter((s) => s.status === 'competent').length,
+      practiced: data.clinicalSkills.filter((s) => s.status === 'practiced').length,
+      notPracticed: data.clinicalSkills.filter((s) => s.status === 'not_practiced').length,
+    };
+
+    const avgQuizScore = data.quizSessions.length
+      ? Math.round(data.quizSessions.reduce((s, q) => s + (q.scorePct || 0), 0) / data.quizSessions.length)
+      : 0;
+
+    return {
+      today,
+      topicsTotal,
+      completedTopics,
+      inProgressTopics,
+      notStartedTopics,
+      pendingTopics,
+      tasksTotal,
+      completedTasks,
+      inProgressTasks,
+      notStartedTasks,
+      overdueTasks,
+      todayTasks,
+      overdueActiveTasks,
+      tomorrowTasks,
+      overallCompletionPct,
+      dailyStudyMinutes,
+      weeklyStudyMinutes,
+      dailyStudyHours: Number((dailyStudyMinutes / 60).toFixed(1)),
+      weeklyStudyHours: Number((weeklyStudyMinutes / 60).toFixed(1)),
+      studyStreak,
+      dueFlashcards,
+      flaggedFlashcards,
+      masteredFlashcards,
+      difficultFlashcards,
+      learningFlashcards,
+      newFlashcards,
+      flashcardRetentionPct,
+      subjectQuizStats,
+      topicQuizStats,
+      topicCardStats,
+      subjectStats,
+      revisionItems,
+      upcomingRevisions,
+      dueRevisions,
+      weakTopics,
+      skillsSummary,
+      avgQuizScore,
+    };
+  }
+
+  MedTrack.State = {
+    data,
+    timer,
+    COLOR_PRESETS,
+    subscribe,
+    emit,
+    loadAll,
+    applyTheme,
+    applyColorPalette,
+    saveItem,
+    bulkSave,
+    deleteItem,
+    deleteSubjectCascade,
+    deleteTopicCascade,
+    logStudySession,
+    setTimerMode,
+    setPomodoroPreset,
+    switchPomodoroPhase,
+    startTimer,
+    pauseTimer,
+    stopAndSaveTimer,
+    resetTimer,
+    getSubject,
+    getTopic,
+    getMetrics,
+  };
+})(window);
