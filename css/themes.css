@@ -81,22 +81,7 @@
     url('../assets/harry-potter-bg.jpg') center center / cover no-repeat;
 }
 
-/* Soft floating enchanted golden candle sparks */
-[data-palette="harry_potter"][data-theme="dark"] .app-shell::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 12% 76%, rgba(253, 224, 71, 0.65), transparent),
-    radial-gradient(2.5px 2.5px at 28% 42%, rgba(251, 191, 36, 0.52), transparent),
-    radial-gradient(2px 2px at 54% 84%, rgba(254, 240, 138, 0.60), transparent),
-    radial-gradient(2.5px 2.5px at 72% 30%, rgba(245, 158, 11, 0.58), transparent),
-    radial-gradient(2px 2px at 88% 66%, rgba(253, 224, 71, 0.55), transparent);
-  background-size: 460px 420px, 380px 320px;
-  animation: mt-embers-rise 22s linear infinite;
-}
+/* Soft background CSS particles removed per user preference (kept clean wallpapers & shapes) */
 
 /* Marauder's Map / Illuminated Wizarding Parchment Light Mode */
 [data-palette="harry_potter"][data-theme="light"] {
@@ -655,15 +640,15 @@
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.54), inset 0 0 0 1px rgba(251, 191, 36, 0.24) !important;
 }
 
-/* Subtle Animus synchronization light beam sweep */
-[data-palette="assassins_creed"] .welcome-banner::after {
+/* Subtle Animus horizontal synchronization light beam sweep across welcome banner */
+[data-palette="assassins_creed"]:not([data-ambient-fx="off"]) .welcome-banner::after {
   content: '';
   position: absolute;
   inset: 0;
   width: 34%;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent 0%, rgba(56, 189, 248, 0.14) 50%, transparent 100%);
-  animation: mt-animus-scan 9s ease-in-out infinite;
+  background: linear-gradient(105deg, transparent 0%, rgba(56, 189, 248, 0.16) 50%, transparent 100%);
+  animation: mt-animus-scan 7.5s ease-in-out infinite;
 }
 
 [data-palette="assassins_creed"] .welcome-banner h1 {
@@ -773,21 +758,7 @@
     url('../assets/crimson-desert-bg.jpg') center center / cover no-repeat;
 }
 
-/* Glowing hearth embers floating across medieval twilight */
-[data-palette="crimson_desert"][data-theme="dark"] .app-shell::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 16% 80%, rgba(251, 146, 60, 0.72), transparent),
-    radial-gradient(2.5px 2.5px at 42% 62%, rgba(234, 88, 12, 0.62), transparent),
-    radial-gradient(2px 2px at 68% 88%, rgba(253, 186, 116, 0.65), transparent),
-    radial-gradient(2px 2px at 84% 46%, rgba(249, 115, 22, 0.60), transparent);
-  background-size: 420px 380px, 340px 300px;
-  animation: mt-embers-rise 18s linear infinite;
-}
+/* Clean medieval backdrop without floating foreground orbs */
 
 [data-palette="crimson_desert"][data-theme="light"] {
   --bg-app:            #F3E8D7;
@@ -975,23 +946,7 @@
     url('../assets/winter-frost-bg.jpg') center center / cover no-repeat;
 }
 
-/* Gently falling animated snowflakes across the viewport */
-[data-palette="winter_frost"] .app-shell::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(2.5px 2.5px at 8% 12%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(2px 2px at 26% 38%, rgba(224, 242, 254, 0.72), transparent),
-    radial-gradient(3px 3px at 48% 18%, rgba(255, 255, 255, 0.78), transparent),
-    radial-gradient(2px 2px at 66% 52%, rgba(186, 230, 253, 0.74), transparent),
-    radial-gradient(2.5px 2.5px at 86% 26%, rgba(255, 255, 255, 0.82), transparent),
-    radial-gradient(1.8px 1.8px at 92% 74%, rgba(224, 242, 254, 0.68), transparent);
-  background-size: 360px 320px, 440px 420px, 280px 260px;
-  animation: mt-snowfall 16s linear infinite;
-}
+/* Snowfall is rendered cleanly via crisp pure-white snow crystals in js/ambient.js */
 
 [data-palette="winter_frost"][data-theme="light"] {
   --bg-app:            #EAF5FD;

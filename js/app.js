@@ -888,7 +888,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-subtle);flex-wrap:wrap;gap:10px;">
           <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--text-primary);cursor:pointer;user-select:none;">
             <input type="checkbox" id="ct-ambient-fx" ${settings.ambientFx !== false ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--accent-primary);cursor:pointer;"/>
-            Live Theme Effects (Snow, Magic, Animus Scan & Rain)
+            Live Theme Effects (Winter Snow & Animus Banner Scan)
           </label>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-secondary btn-sm" id="ct-toggle-mode">
