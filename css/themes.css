@@ -1,0 +1,1556 @@
+/* ==========================================================================
+   MEDTRACK – Immersive Signature Theme Worlds (8 Distinct Design Systems)
+   Loaded AFTER components.css so every world transforms typography, geometry,
+   borders, buttons, ambient animations, and surfaces cleanly & reliably.
+   ========================================================================== */
+
+@keyframes mt-snowfall {
+  0%   { background-position: 0px 0px, 0px 0px, 0px 0px; }
+  100% { background-position: 140px 640px, -90px 520px, 60px 380px; }
+}
+
+@keyframes mt-embers-rise {
+  0%   { background-position: 0px 420px, 120px 320px; opacity: 0.55; }
+  50%  { opacity: 0.92; }
+  100% { background-position: 90px 0px, -40px 0px; opacity: 0.55; }
+}
+
+@keyframes mt-aurora-shift {
+  0%   { filter: hue-rotate(0deg); }
+  50%  { filter: hue-rotate(18deg); }
+  100% { filter: hue-rotate(0deg); }
+}
+
+@keyframes mt-animus-scan {
+  0%   { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-palette] .app-shell::after,
+  [data-palette] .welcome-banner::after {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   1. HARRY POTTER – Hogwarts Grand Library, Spellbook & Candlelight World
+   Ornate serif book typography, four-corner brass filigree frames, velvet
+   wax-seal buttons, floating candlelight stardust & Marauder's Map Light Mode
+   ========================================================================== */
+[data-palette="harry_potter"] {
+  --font-sans: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+[data-palette="harry_potter"] body {
+  font-size: 15.5px;
+  line-height: 1.52;
+}
+
+[data-palette="harry_potter"][data-theme="dark"] {
+  --bg-app:            #090812;
+  --bg-surface:        rgba(17, 13, 24, 0.80);
+  --bg-surface-2:      rgba(26, 19, 36, 0.78);
+  --bg-surface-3:      rgba(38, 28, 52, 0.80);
+  --bg-sidebar:        rgba(14, 10, 20, 0.90);
+  --bg-sidebar-hover:  rgba(212, 175, 55, 0.14);
+  --bg-sidebar-active: rgba(139, 29, 36, 0.42);
+  --border-subtle:     rgba(212, 175, 55, 0.30);
+  --border-default:    rgba(212, 175, 55, 0.48);
+  --border-strong:     rgba(245, 197, 66, 0.72);
+  --text-primary:      #FBF4E4;
+  --text-secondary:    #DFD1B5;
+  --text-muted:        #AC9B7F;
+  --text-sidebar:      #DFD2B8;
+  --text-sidebar-active:#FFFBEB;
+  --shadow-sm:         0 6px 18px rgba(4, 3, 10, 0.54);
+  --shadow-md:         0 12px 32px rgba(4, 3, 10, 0.64);
+}
+
+[data-palette="harry_potter"][data-theme="dark"] body,
+[data-palette="harry_potter"][data-theme="dark"] .app-shell {
+  background-color: #090812;
+}
+
+[data-palette="harry_potter"][data-theme="dark"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 78% 28%, rgba(245, 158, 11, 0.14), transparent 64%),
+    linear-gradient(135deg, rgba(9, 8, 18, 0.54) 0%, rgba(16, 12, 26, 0.24) 48%, rgba(24, 14, 24, 0.36) 100%),
+    url('../assets/harry-potter-bg.jpg') center center / cover no-repeat;
+}
+
+/* Soft floating enchanted golden candle sparks */
+[data-palette="harry_potter"][data-theme="dark"] .app-shell::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 12% 76%, rgba(253, 224, 71, 0.65), transparent),
+    radial-gradient(2.5px 2.5px at 28% 42%, rgba(251, 191, 36, 0.52), transparent),
+    radial-gradient(2px 2px at 54% 84%, rgba(254, 240, 138, 0.60), transparent),
+    radial-gradient(2.5px 2.5px at 72% 30%, rgba(245, 158, 11, 0.58), transparent),
+    radial-gradient(2px 2px at 88% 66%, rgba(253, 224, 71, 0.55), transparent);
+  background-size: 460px 420px, 380px 320px;
+  animation: mt-embers-rise 22s linear infinite;
+}
+
+/* Marauder's Map / Illuminated Wizarding Parchment Light Mode */
+[data-palette="harry_potter"][data-theme="light"] {
+  --bg-app:            #EFE2C6;
+  --bg-surface:        rgba(250, 241, 220, 0.90);
+  --bg-surface-2:      rgba(242, 229, 200, 0.88);
+  --bg-surface-3:      rgba(232, 214, 179, 0.88);
+  --bg-sidebar:        rgba(29, 17, 22, 0.94);
+  --bg-sidebar-hover:  rgba(212, 175, 55, 0.18);
+  --bg-sidebar-active: rgba(139, 29, 36, 0.44);
+  --border-subtle:     rgba(148, 106, 36, 0.34);
+  --border-default:    rgba(148, 106, 36, 0.54);
+  --border-strong:     rgba(139, 29, 36, 0.68);
+  --text-primary:      #261812;
+  --text-secondary:    #51382B;
+  --text-muted:        #7A5B47;
+  --text-sidebar:      #E5D6BA;
+  --text-sidebar-active:#FFFBEB;
+}
+
+[data-palette="harry_potter"][data-theme="light"] body,
+[data-palette="harry_potter"][data-theme="light"] .app-shell {
+  background-color: #EFE2C6;
+}
+
+[data-palette="harry_potter"][data-theme="light"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(244, 232, 206, 0.84) 0%, rgba(238, 223, 192, 0.70) 52%, rgba(232, 214, 178, 0.76) 100%),
+    url('../assets/harry-potter-bg.jpg') center center / cover no-repeat;
+}
+
+[data-palette="harry_potter"] .brand-title,
+[data-palette="harry_potter"] .welcome-banner h1,
+[data-palette="harry_potter"] .page-header h1,
+[data-palette="harry_potter"] .topbar-title {
+  font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  letter-spacing: 0.04em;
+}
+
+[data-palette="harry_potter"] .card-title,
+[data-palette="harry_potter"] .kpi-value,
+[data-palette="harry_potter"] .modal-title,
+[data-palette="harry_potter"] .nav-section-title {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+[data-palette="harry_potter"] .sidebar {
+  background:
+    linear-gradient(180deg, rgba(22, 13, 27, 0.93) 0%, rgba(13, 10, 20, 0.90) 100%) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right: 2px solid rgba(212, 175, 55, 0.40);
+  box-shadow: 6px 0 32px rgba(4, 3, 12, 0.56), inset -4px 0 0 rgba(139, 29, 36, 0.28);
+}
+
+/* Ornate four-corner brass filigree spellbook framing */
+[data-palette="harry_potter"] .card,
+[data-palette="harry_potter"] .kpi-card,
+[data-palette="harry_potter"] .quick-tile,
+[data-palette="harry_potter"] .modal-dialog {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background-image:
+    linear-gradient(135deg, rgba(212, 175, 55, 0.34) 0px, rgba(212, 175, 55, 0.34) 10px, transparent 10px),
+    linear-gradient(225deg, rgba(212, 175, 55, 0.34) 0px, rgba(212, 175, 55, 0.34) 10px, transparent 10px),
+    linear-gradient(45deg,  rgba(212, 175, 55, 0.26) 0px, rgba(212, 175, 55, 0.26) 8px, transparent 8px),
+    linear-gradient(315deg, rgba(212, 175, 55, 0.26) 0px, rgba(212, 175, 55, 0.26) 8px, transparent 8px);
+  box-shadow:
+    0 12px 30px rgba(4, 3, 12, 0.38),
+    inset 0 0 0 4px rgba(14, 10, 22, 0.34),
+    inset 0 0 0 5px rgba(212, 175, 55, 0.20),
+    inset 0 1px 0 rgba(254, 240, 138, 0.32);
+}
+
+[data-palette="harry_potter"][data-theme="light"] .card,
+[data-palette="harry_potter"][data-theme="light"] .kpi-card,
+[data-palette="harry_potter"][data-theme="light"] .modal-dialog {
+  box-shadow:
+    0 10px 26px rgba(68, 42, 16, 0.14),
+    inset 0 0 0 4px rgba(244, 232, 206, 0.65),
+    inset 0 0 0 5px rgba(161, 120, 42, 0.30);
+}
+
+[data-palette="harry_potter"] .card:hover,
+[data-palette="harry_potter"] .kpi-card:hover,
+[data-palette="harry_potter"] .quick-tile:hover {
+  border-color: rgba(253, 224, 71, 0.72);
+  box-shadow:
+    0 14px 36px rgba(212, 175, 55, 0.20),
+    inset 0 0 0 4px rgba(14, 10, 22, 0.30),
+    inset 0 0 0 5px rgba(253, 224, 71, 0.32);
+}
+
+[data-palette="harry_potter"] .topbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.38);
+  box-shadow: 0 6px 24px rgba(4, 3, 12, 0.36);
+}
+
+[data-palette="harry_potter"] .welcome-banner {
+  background:
+    linear-gradient(102deg, rgba(14, 10, 24, 0.90) 0%, rgba(56, 16, 26, 0.60) 44%, rgba(22, 15, 34, 0.16) 76%, rgba(12, 9, 22, 0.32) 100%),
+    url('../assets/harry-potter-bg.jpg') right 32% / cover no-repeat !important;
+  border: 2px solid rgba(212, 175, 55, 0.68) !important;
+  border-radius: 14px;
+  box-shadow:
+    0 18px 44px rgba(6, 4, 16, 0.58),
+    0 0 28px rgba(212, 175, 55, 0.16),
+    inset 0 0 0 5px rgba(14, 10, 24, 0.44),
+    inset 0 0 0 6.5px rgba(253, 224, 71, 0.36) !important;
+}
+
+[data-palette="harry_potter"] .welcome-banner h1 {
+  color: #FEF7DC;
+  font-size: 23px;
+  text-shadow: 0 2px 14px rgba(8, 5, 18, 0.86), 0 0 26px rgba(245, 158, 11, 0.48);
+}
+
+[data-palette="harry_potter"] .welcome-banner p {
+  color: #F2E7CF;
+  font-style: italic;
+  font-size: 15px;
+  text-shadow: 0 1px 10px rgba(8, 5, 18, 0.72);
+}
+
+/* Wax-seal crimson & gilded gold buttons */
+[data-palette="harry_potter"] .btn-primary {
+  background: linear-gradient(135deg, #5C0F14 0%, #8E1820 48%, #B98723 100%);
+  border: 1.5px solid rgba(253, 224, 71, 0.68);
+  border-radius: 999px;
+  color: #FFFBEB;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 18px rgba(142, 24, 32, 0.48), inset 0 1px 0 rgba(254, 243, 199, 0.42);
+}
+
+[data-palette="harry_potter"] .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.12);
+  box-shadow: 0 6px 24px rgba(212, 175, 55, 0.52);
+}
+
+[data-palette="harry_potter"] .btn-secondary {
+  border-color: rgba(212, 175, 55, 0.42);
+  border-radius: 999px;
+}
+
+[data-palette="harry_potter"] .brand-icon,
+[data-palette="harry_potter"] .user-avatar {
+  background: linear-gradient(135deg, #6E141A 0%, #9E1B24 46%, #D4AF37 100%);
+  border: 1.5px solid rgba(253, 224, 71, 0.68);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.46);
+}
+
+/* Four Hogwarts Houses gradient progress bar */
+[data-palette="harry_potter"] .progress-fill {
+  background: linear-gradient(90deg, #991B1B 0%, #D4AF37 35%, #047857 68%, #1D4ED8 100%) !important;
+}
+
+[data-palette="harry_potter"] .nav-item {
+  border-radius: 6px;
+}
+
+[data-palette="harry_potter"] .nav-item.active {
+  background: linear-gradient(90deg, rgba(139, 29, 36, 0.48) 0%, rgba(212, 175, 55, 0.14) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+}
+
+[data-palette="harry_potter"] .nav-item.active::before {
+  background: linear-gradient(180deg, #FDE047, #991B1B);
+}
+
+[data-palette="harry_potter"] .nav-badge {
+  background: rgba(212, 175, 55, 0.22);
+  color: #FDE68A;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  font-family: 'Cinzel', serif;
+}
+
+[data-palette="harry_potter"] ::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.48);
+}
+
+/* ==========================================================================
+   2. CYBERPUNK – Night City Edgerunner HUD Terminal World
+   Angular chamfered cyber-bevels, Orbitron + Rajdhani fonts, CRT scanlines,
+   glitch chromatic hero titles & electric yellow / cyan neon geometry
+   ========================================================================== */
+[data-palette="cyberpunk"] {
+  --font-sans: 'Rajdhani', 'Inter', sans-serif;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 5px;
+}
+
+[data-palette="cyberpunk"] body {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+[data-palette="cyberpunk"][data-theme="dark"] {
+  --bg-app:            #050711;
+  --bg-surface:        rgba(8, 12, 26, 0.80);
+  --bg-surface-2:      rgba(13, 19, 40, 0.78);
+  --bg-surface-3:      rgba(21, 30, 60, 0.82);
+  --bg-sidebar:        rgba(5, 8, 18, 0.90);
+  --bg-sidebar-hover:  rgba(0, 240, 255, 0.14);
+  --bg-sidebar-active: rgba(255, 30, 122, 0.24);
+  --border-subtle:     rgba(0, 240, 255, 0.30);
+  --border-default:    rgba(0, 240, 255, 0.48);
+  --border-strong:     rgba(252, 238, 9, 0.82);
+  --text-primary:      #F2FAFF;
+  --text-secondary:    #C4D7EC;
+  --text-muted:        #85A0BE;
+  --text-sidebar:      #B9D2EA;
+  --text-sidebar-active:#FCEE09;
+  --shadow-sm:         0 4px 18px rgba(0, 0, 0, 0.54);
+  --shadow-md:         0 8px 28px rgba(0, 240, 255, 0.12);
+}
+
+[data-palette="cyberpunk"][data-theme="dark"] body,
+[data-palette="cyberpunk"][data-theme="dark"] .app-shell {
+  background-color: #050711;
+}
+
+[data-palette="cyberpunk"][data-theme="dark"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(125deg, rgba(4, 7, 16, 0.62) 0%, rgba(8, 13, 28, 0.28) 48%, rgba(22, 8, 28, 0.36) 100%),
+    url('../assets/cyberpunk-bg.jpg') center center / cover no-repeat;
+}
+
+[data-palette="cyberpunk"][data-theme="light"] {
+  --bg-app:            #ECF4FC;
+  --bg-surface:        rgba(246, 250, 255, 0.88);
+  --bg-surface-2:      rgba(235, 244, 254, 0.86);
+  --bg-surface-3:      rgba(222, 236, 252, 0.86);
+  --bg-sidebar:        rgba(8, 11, 24, 0.94);
+  --bg-sidebar-hover:  rgba(0, 240, 255, 0.16);
+  --bg-sidebar-active: rgba(255, 30, 122, 0.28);
+  --border-subtle:     rgba(6, 182, 212, 0.36);
+  --border-default:    rgba(236, 72, 153, 0.48);
+  --border-strong:     rgba(202, 138, 4, 0.72);
+  --text-primary:      #090E1E;
+  --text-secondary:    #2B3B54;
+  --text-muted:        #586B86;
+}
+
+[data-palette="cyberpunk"][data-theme="light"] body,
+[data-palette="cyberpunk"][data-theme="light"] .app-shell {
+  background-color: #ECF4FC;
+}
+
+[data-palette="cyberpunk"][data-theme="light"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(240, 246, 255, 0.86) 0%, rgba(245, 238, 255, 0.76) 52%, rgba(232, 248, 255, 0.80) 100%),
+    url('../assets/cyberpunk-bg.jpg') center center / cover no-repeat;
+}
+
+[data-palette="cyberpunk"] .brand-title,
+[data-palette="cyberpunk"] .welcome-banner h1,
+[data-palette="cyberpunk"] .page-header h1,
+[data-palette="cyberpunk"] .topbar-title,
+[data-palette="cyberpunk"] .kpi-value,
+[data-palette="cyberpunk"] .modal-title {
+  font-family: 'Orbitron', 'Rajdhani', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-palette="cyberpunk"] .sidebar {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 240, 255, 0.025) 0px, rgba(0, 240, 255, 0.025) 1px, transparent 1px, transparent 4px),
+    rgba(6, 9, 22, 0.92) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right: 2px solid rgba(0, 240, 255, 0.45);
+  box-shadow: 4px 0 30px rgba(0, 240, 255, 0.16);
+}
+
+[data-palette="cyberpunk"] .card,
+[data-palette="cyberpunk"] .kpi-card,
+[data-palette="cyberpunk"] .quick-tile,
+[data-palette="cyberpunk"] .modal-dialog {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 2px solid rgba(0, 240, 255, 0.56);
+  border-left: 2px solid rgba(255, 30, 122, 0.34);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.46), inset 0 0 20px rgba(0, 240, 255, 0.06);
+}
+
+[data-palette="cyberpunk"] .topbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 2px solid rgba(252, 238, 9, 0.52);
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.50);
+}
+
+[data-palette="cyberpunk"] .card:hover,
+[data-palette="cyberpunk"] .kpi-card:hover,
+[data-palette="cyberpunk"] .quick-tile:hover {
+  border-color: rgba(252, 238, 9, 0.85);
+  border-top-color: #FCEE09;
+  box-shadow: 0 10px 30px rgba(255, 30, 122, 0.22), 0 0 16px rgba(0, 240, 255, 0.20);
+}
+
+[data-palette="cyberpunk"] .welcome-banner {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 240, 255, 0.035) 0px, rgba(0, 240, 255, 0.035) 1px, transparent 1px, transparent 4px),
+    linear-gradient(105deg, rgba(5, 8, 20, 0.90) 0%, rgba(16, 12, 34, 0.64) 45%, rgba(14, 18, 38, 0.18) 76%, rgba(8, 10, 24, 0.36) 100%),
+    url('../assets/cyberpunk-bg.jpg') right 38% / cover no-repeat !important;
+  border: 1.5px solid rgba(252, 238, 9, 0.78) !important;
+  border-left: 5px solid #00F0FF !important;
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  box-shadow: 0 16px 40px rgba(0, 240, 255, 0.18), 0 0 28px rgba(255, 30, 122, 0.20) !important;
+}
+
+[data-palette="cyberpunk"] .welcome-banner h1 {
+  color: #FCEE09;
+  text-shadow: 0 0 20px rgba(252, 238, 9, 0.48), 2px 0 0 rgba(255, 30, 122, 0.68), -2px 0 0 rgba(0, 240, 255, 0.56);
+}
+
+[data-palette="cyberpunk"] .welcome-banner p {
+  color: #D8F5FF;
+  font-size: 15.5px;
+  letter-spacing: 0.03em;
+}
+
+[data-palette="cyberpunk"] .btn-primary {
+  background: linear-gradient(135deg, #FCEE09 0%, #FACC15 62%, #FF1E7A 145%);
+  border: 1px solid #FCEE09;
+  color: #050814;
+  font-family: 'Orbitron', 'Rajdhani', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  box-shadow: 0 0 20px rgba(252, 238, 9, 0.36);
+}
+
+[data-palette="cyberpunk"] .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #00F0FF 0%, #38BDF8 100%);
+  border-color: #00F0FF;
+  color: #050814;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.58);
+}
+
+[data-palette="cyberpunk"] .btn-secondary {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  border-color: rgba(0, 240, 255, 0.44);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+[data-palette="cyberpunk"] .timer-pill {
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  border-radius: 2px;
+  border-color: rgba(252, 238, 9, 0.55);
+  font-family: 'Orbitron', monospace;
+  font-size: 11.5px;
+}
+
+[data-palette="cyberpunk"] .brand-icon,
+[data-palette="cyberpunk"] .user-avatar {
+  background: linear-gradient(135deg, #00F0FF 0%, #FF1E7A 56%, #FCEE09 100%);
+  color: #050814;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.55);
+}
+
+[data-palette="cyberpunk"] .progress-fill {
+  background: linear-gradient(90deg, #00F0FF 0%, #FF1E7A 54%, #FCEE09 100%) !important;
+}
+
+[data-palette="cyberpunk"] .nav-item.active {
+  border-left: 3px solid #FCEE09;
+  background: linear-gradient(90deg, rgba(252, 238, 9, 0.18) 0%, rgba(255, 30, 122, 0.16) 100%);
+}
+
+[data-palette="cyberpunk"] .nav-item.active::before {
+  background: linear-gradient(180deg, #FCEE09, #FF1E7A, #00F0FF);
+}
+
+[data-palette="cyberpunk"] .nav-badge {
+  background: rgba(0, 240, 255, 0.16);
+  color: #00F0FF;
+  border: 1px solid rgba(0, 240, 255, 0.52);
+  font-family: 'Orbitron', monospace;
+}
+
+[data-palette="cyberpunk"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00F0FF, #FF1E7A);
+}
+
+/* ==========================================================================
+   3. ASSASSIN'S CREED – Brotherhood & Animus 4.0 Synchronization World
+   Sculpted 45° Animus diamond bevels, Exo 2 + Cinzel telemetry fonts,
+   hexagonal Animus crystal lattice, light-sweep synchronization sheen
+   ========================================================================== */
+[data-palette="assassins_creed"] {
+  --font-sans: 'Exo 2', 'Inter', sans-serif;
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+}
+
+[data-palette="assassins_creed"][data-theme="dark"] {
+  --bg-app:            #0B0A0E;
+  --bg-surface:        rgba(18, 15, 20, 0.79);
+  --bg-surface-2:      rgba(28, 22, 28, 0.78);
+  --bg-surface-3:      rgba(42, 32, 38, 0.80);
+  --bg-sidebar:        rgba(12, 12, 18, 0.90);
+  --bg-sidebar-hover:  rgba(56, 189, 248, 0.15);
+  --bg-sidebar-active: rgba(185, 28, 28, 0.38);
+  --border-subtle:     rgba(217, 165, 92, 0.24);
+  --border-default:    rgba(185, 28, 28, 0.48);
+  --border-strong:     rgba(56, 189, 248, 0.68);
+  --text-primary:      #FAF6F0;
+  --text-secondary:    #DDD2C6;
+  --text-muted:        #A6978A;
+  --text-sidebar:      #DCD0C4;
+  --text-sidebar-active:#FFFFFF;
+}
+
+[data-palette="assassins_creed"][data-theme="dark"] body,
+[data-palette="assassins_creed"][data-theme="dark"] .app-shell {
+  background-color: #0B0A0E;
+}
+
+[data-palette="assassins_creed"][data-theme="dark"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(125deg, rgba(10, 14, 24, 0.60) 0%, rgba(20, 16, 20, 0.26) 48%, rgba(30, 18, 15, 0.32) 100%),
+    url('../assets/assassins-creed-bg.jpg') center center / cover no-repeat;
+}
+
+/* Iconic Animus White Simulation Room Light Mode */
+[data-palette="assassins_creed"][data-theme="light"] {
+  --bg-app:            #EEF2F6;
+  --bg-surface:        rgba(252, 253, 255, 0.90);
+  --bg-surface-2:      rgba(241, 245, 249, 0.88);
+  --bg-surface-3:      rgba(226, 232, 240, 0.88);
+  --bg-sidebar:        rgba(18, 18, 24, 0.94);
+  --bg-sidebar-hover:  rgba(56, 189, 248, 0.16);
+  --bg-sidebar-active: rgba(185, 28, 28, 0.38);
+  --border-subtle:     rgba(148, 163, 184, 0.40);
+  --border-default:    rgba(185, 28, 28, 0.42);
+  --border-strong:     rgba(2, 132, 199, 0.60);
+  --text-primary:      #14151C;
+  --text-secondary:    #444652;
+  --text-muted:        #6B6E7D;
+}
+
+[data-palette="assassins_creed"][data-theme="light"] body,
+[data-palette="assassins_creed"][data-theme="light"] .app-shell {
+  background-color: #EEF2F6;
+}
+
+[data-palette="assassins_creed"][data-theme="light"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(60deg, rgba(56, 189, 248, 0.045) 0px, rgba(56, 189, 248, 0.045) 1px, transparent 1px, transparent 28px),
+    linear-gradient(135deg, rgba(244, 248, 252, 0.88) 0%, rgba(246, 243, 238, 0.74) 52%, rgba(242, 236, 228, 0.76) 100%),
+    url('../assets/assassins-creed-bg.jpg') center center / cover no-repeat;
+}
+
+[data-palette="assassins_creed"] .brand-title,
+[data-palette="assassins_creed"] .welcome-banner h1,
+[data-palette="assassins_creed"] .page-header h1,
+[data-palette="assassins_creed"] .topbar-title,
+[data-palette="assassins_creed"] .modal-title {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[data-palette="assassins_creed"] .sidebar {
+  background:
+    repeating-linear-gradient(60deg, rgba(56, 189, 248, 0.045) 0px, rgba(56, 189, 248, 0.045) 1px, transparent 1px, transparent 22px),
+    repeating-linear-gradient(-60deg, rgba(56, 189, 248, 0.045) 0px, rgba(56, 189, 248, 0.045) 1px, transparent 1px, transparent 22px),
+    rgba(12, 12, 18, 0.90) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right: 2px solid rgba(185, 28, 28, 0.50);
+  box-shadow: 4px 0 28px rgba(0, 0, 0, 0.48);
+}
+
+/* Sculpted Animus memory-sequence angled cards */
+[data-palette="assassins_creed"] .card,
+[data-palette="assassins_creed"] .kpi-card,
+[data-palette="assassins_creed"] .quick-tile,
+[data-palette="assassins_creed"] .modal-dialog {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-left: 3px solid #B91C1C;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.22);
+}
+
+[data-palette="assassins_creed"] .topbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid rgba(56, 189, 248, 0.32);
+}
+
+[data-palette="assassins_creed"] .card:hover,
+[data-palette="assassins_creed"] .kpi-card:hover,
+[data-palette="assassins_creed"] .quick-tile:hover {
+  border-color: rgba(56, 189, 248, 0.66);
+  border-left-color: #38BDF8;
+  box-shadow: 0 12px 32px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(186, 230, 253, 0.34);
+}
+
+[data-palette="assassins_creed"] .welcome-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(60deg, rgba(56, 189, 248, 0.05) 0px, rgba(56, 189, 248, 0.05) 1px, transparent 1px, transparent 24px),
+    linear-gradient(105deg, rgba(11, 14, 24, 0.88) 0%, rgba(46, 17, 20, 0.56) 44%, rgba(28, 20, 22, 0.12) 74%, rgba(14, 11, 14, 0.30) 100%),
+    url('../assets/assassins-creed-bg.jpg') right 26% / cover no-repeat !important;
+  border: 1.5px solid rgba(185, 28, 28, 0.64) !important;
+  border-right: 4px solid #38BDF8 !important;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.54), inset 0 0 0 1px rgba(251, 191, 36, 0.24) !important;
+}
+
+/* Subtle Animus synchronization light beam sweep */
+[data-palette="assassins_creed"] .welcome-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgba(56, 189, 248, 0.14) 50%, transparent 100%);
+  animation: mt-animus-scan 9s ease-in-out infinite;
+}
+
+[data-palette="assassins_creed"] .welcome-banner h1 {
+  color: #FFF9F0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.84), 0 0 20px rgba(56, 189, 248, 0.28);
+}
+
+[data-palette="assassins_creed"] .welcome-banner p {
+  color: #EFE2D2;
+}
+
+[data-palette="assassins_creed"] .btn-primary {
+  background: linear-gradient(135deg, #8A1616 0%, #C81E1E 54%, #DC2626 100%);
+  border: 1px solid rgba(254, 243, 199, 0.56);
+  color: #FFFFFF;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 12.5px;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  box-shadow: 0 4px 18px rgba(185, 28, 28, 0.46);
+}
+
+[data-palette="assassins_creed"] .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.12);
+  box-shadow: 0 6px 22px rgba(56, 189, 248, 0.48);
+}
+
+[data-palette="assassins_creed"] .btn-secondary {
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+[data-palette="assassins_creed"] .brand-icon,
+[data-palette="assassins_creed"] .user-avatar {
+  background: linear-gradient(135deg, #991B1B 0%, #DC2626 56%, #F59E0B 100%);
+  clip-path: polygon(50% 0%, 100% 24%, 100% 76%, 50% 100%, 0% 76%, 0% 24%);
+  box-shadow: 0 2px 18px rgba(220, 38, 38, 0.54);
+}
+
+[data-palette="assassins_creed"] .progress-fill {
+  background: linear-gradient(90deg, #991B1B 0%, #DC2626 42%, #F59E0B 72%, #38BDF8 100%) !important;
+}
+
+[data-palette="assassins_creed"] .nav-item.active {
+  background: linear-gradient(90deg, rgba(185, 28, 28, 0.40) 0%, rgba(56, 189, 248, 0.14) 100%);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+}
+
+[data-palette="assassins_creed"] .nav-item.active::before {
+  background: linear-gradient(180deg, #38BDF8, #DC2626);
+}
+
+[data-palette="assassins_creed"] .nav-badge {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7DD3FC;
+  border: 1px solid rgba(56, 189, 248, 0.44);
+}
+
+/* ==========================================================================
+   4. CRIMSON DESERT – Forged Iron, Stone Citadel & Knight Banner World
+   Hammered bronze bevels, carved obsidian stone cards, Philosopher + Cinzel
+   knight typography, notched shield banners & drifting battle hearth embers
+   ========================================================================== */
+[data-palette="crimson_desert"] {
+  --font-sans: 'Philosopher', Georgia, serif;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+[data-palette="crimson_desert"] body {
+  font-size: 14.5px;
+}
+
+[data-palette="crimson_desert"][data-theme="dark"] {
+  --bg-app:            #120D0B;
+  --bg-surface:        rgba(20, 15, 13, 0.80);
+  --bg-surface-2:      rgba(31, 22, 18, 0.78);
+  --bg-surface-3:      rgba(46, 33, 26, 0.80);
+  --bg-sidebar:        rgba(14, 10, 9, 0.90);
+  --bg-sidebar-hover:  rgba(212, 161, 82, 0.14);
+  --bg-sidebar-active: rgba(185, 56, 34, 0.34);
+  --border-subtle:     rgba(212, 161, 82, 0.28);
+  --border-default:    rgba(212, 161, 82, 0.44);
+  --border-strong:     rgba(200, 75, 49, 0.68);
+  --text-primary:      #F7F1E5;
+  --text-secondary:    #DACBB4;
+  --text-muted:        #A6947C;
+  --text-sidebar:      #D8C8B0;
+  --text-sidebar-active:#FFF8EC;
+}
+
+[data-palette="crimson_desert"][data-theme="dark"] body,
+[data-palette="crimson_desert"][data-theme="dark"] .app-shell {
+  background-color: #120D0B;
+}
+
+[data-palette="crimson_desert"][data-theme="dark"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(14, 10, 9, 0.58) 0%, rgba(18, 13, 11, 0.30) 48%, rgba(28, 14, 12, 0.42) 100%),
+    url('../assets/crimson-desert-bg.jpg') center center / cover no-repeat;
+}
+
+/* Glowing hearth embers floating across medieval twilight */
+[data-palette="crimson_desert"][data-theme="dark"] .app-shell::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 16% 80%, rgba(251, 146, 60, 0.72), transparent),
+    radial-gradient(2.5px 2.5px at 42% 62%, rgba(234, 88, 12, 0.62), transparent),
+    radial-gradient(2px 2px at 68% 88%, rgba(253, 186, 116, 0.65), transparent),
+    radial-gradient(2px 2px at 84% 46%, rgba(249, 115, 22, 0.60), transparent);
+  background-size: 420px 380px, 340px 300px;
+  animation: mt-embers-rise 18s linear infinite;
+}
+
+[data-palette="crimson_desert"][data-theme="light"] {
+  --bg-app:            #F3E8D7;
+  --bg-surface:        rgba(250, 243, 230, 0.88);
+  --bg-surface-2:      rgba(241, 231, 212, 0.86);
+  --bg-surface-3:      rgba(231, 217, 194, 0.86);
+  --bg-sidebar:        rgba(26, 18, 14, 0.94);
+  --bg-sidebar-hover:  rgba(212, 161, 82, 0.16);
+  --bg-sidebar-active: rgba(185, 56, 34, 0.34);
+  --border-subtle:     rgba(156, 114, 58, 0.28);
+  --border-default:    rgba(156, 114, 58, 0.46);
+  --border-strong:     rgba(153, 45, 29, 0.58);
+  --text-primary:      #231914;
+  --text-secondary:    #564336;
+  --text-muted:        #7A6452;
+  --text-sidebar:      #D8C9B4;
+  --text-sidebar-active:#FFF8EC;
+}
+
+[data-palette="crimson_desert"][data-theme="light"] body,
+[data-palette="crimson_desert"][data-theme="light"] .app-shell {
+  background-color: #F3E8D7;
+}
+
+[data-palette="crimson_desert"][data-theme="light"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(246, 238, 224, 0.82) 0%, rgba(242, 232, 214, 0.68) 52%, rgba(235, 220, 198, 0.72) 100%),
+    url('../assets/crimson-desert-bg.jpg') center center / cover no-repeat;
+}
+
+[data-palette="crimson_desert"] .brand-title,
+[data-palette="crimson_desert"] .welcome-banner h1,
+[data-palette="crimson_desert"] .page-header h1,
+[data-palette="crimson_desert"] .topbar-title,
+[data-palette="crimson_desert"] .kpi-value {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[data-palette="crimson_desert"] .sidebar {
+  background: linear-gradient(180deg, rgba(20, 14, 12, 0.92) 0%, rgba(13, 10, 9, 0.88) 100%) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right: 2px solid rgba(212, 161, 82, 0.34);
+  box-shadow: 5px 0 28px rgba(0, 0, 0, 0.52);
+}
+
+/* Carved dark stone slab cards with hammered bronze top rim */
+[data-palette="crimson_desert"] .card,
+[data-palette="crimson_desert"] .kpi-card,
+[data-palette="crimson_desert"] .quick-tile,
+[data-palette="crimson_desert"] .modal-dialog {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 2px solid rgba(212, 161, 82, 0.56);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.44),
+    inset 0 2px 10px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(245, 208, 138, 0.24);
+}
+
+[data-palette="crimson_desert"] .topbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid rgba(212, 161, 82, 0.32);
+}
+
+[data-palette="crimson_desert"] .card:hover,
+[data-palette="crimson_desert"] .kpi-card:hover,
+[data-palette="crimson_desert"] .quick-tile:hover {
+  border-color: rgba(200, 75, 49, 0.72);
+  border-top-color: #E5B567;
+  box-shadow: 0 14px 34px rgba(200, 75, 49, 0.20), inset 0 1px 0 rgba(245, 208, 138, 0.36);
+}
+
+[data-palette="crimson_desert"] .welcome-banner {
+  background:
+    linear-gradient(105deg, rgba(16, 11, 10, 0.88) 0%, rgba(36, 17, 14, 0.60) 44%, rgba(22, 16, 14, 0.18) 76%, rgba(16, 12, 10, 0.36) 100%),
+    url('../assets/crimson-desert-bg.jpg') right 30% / cover no-repeat !important;
+  border: 2px solid rgba(212, 161, 82, 0.54) !important;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.54), inset 0 0 0 1px rgba(212, 161, 82, 0.28) !important;
+}
+
+[data-palette="crimson_desert"] .welcome-banner h1 {
+  color: #FFF6E5;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78), 0 0 20px rgba(200, 75, 49, 0.36);
+}
+
+[data-palette="crimson_desert"] .welcome-banner p {
+  color: #EADAC3;
+}
+
+/* Notched medieval iron-and-crimson battle banner buttons */
+[data-palette="crimson_desert"] .btn-primary {
+  background: linear-gradient(135deg, #7A1A14 0%, #B93822 55%, #D49442 100%);
+  border: 1.5px solid rgba(229, 181, 103, 0.56);
+  color: #FFF9EE;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+  padding-left: 20px;
+  padding-right: 20px;
+  box-shadow: 0 4px 16px rgba(143, 34, 27, 0.44);
+}
+
+[data-palette="crimson_desert"] .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.10);
+  box-shadow: 0 6px 20px rgba(212, 161, 82, 0.48);
+}
+
+[data-palette="crimson_desert"] .brand-icon,
+[data-palette="crimson_desert"] .user-avatar {
+  background: linear-gradient(135deg, #7F1D1D 0%, #B93822 55%, #D4A152 100%);
+  border: 1.5px solid rgba(235, 195, 125, 0.55);
+  box-shadow: 0 2px 16px rgba(200, 75, 49, 0.52);
+}
+
+[data-palette="crimson_desert"] .progress-fill {
+  background: linear-gradient(90deg, #8F221B 0%, #C84B31 54%, #E5B567 100%) !important;
+}
+
+[data-palette="crimson_desert"] .nav-item.active::before {
+  background: linear-gradient(180deg, #E5B567, #C84B31);
+}
+
+[data-palette="crimson_desert"] .nav-badge {
+  background: rgba(212, 161, 82, 0.22);
+  color: #F3D19C;
+  border: 1px solid rgba(212, 161, 82, 0.36);
+}
+
+/* ==========================================================================
+   5. WINTER FROST – Falling Snowflakes, Ice Crystal Glass & Aurora Borealis
+   Live GPU-composited snowfall, frosted crystalline specular rims,
+   Philosopher Nordic display & shimmering aurora top edge
+   ========================================================================== */
+[data-palette="winter_frost"] {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+
+[data-palette="winter_frost"][data-theme="dark"] {
+  --bg-app:            #07121F;
+  --bg-surface:        rgba(10, 23, 39, 0.74);
+  --bg-surface-2:      rgba(16, 34, 56, 0.72);
+  --bg-surface-3:      rgba(24, 49, 77, 0.76);
+  --bg-sidebar:        rgba(7, 17, 30, 0.84);
+  --bg-sidebar-hover:  rgba(125, 211, 252, 0.14);
+  --bg-sidebar-active: rgba(56, 189, 248, 0.24);
+  --border-subtle:     rgba(186, 230, 253, 0.26);
+  --border-default:    rgba(125, 211, 252, 0.42);
+  --border-strong:     rgba(110, 231, 183, 0.62);
+  --text-primary:      #F2FAFF;
+  --text-secondary:    #CDE5F7;
+  --text-muted:        #8EAEC9;
+  --text-sidebar:      #C5DDF2;
+  --text-sidebar-active:#FFFFFF;
+}
+
+[data-palette="winter_frost"][data-theme="dark"] body,
+[data-palette="winter_frost"][data-theme="dark"] .app-shell {
+  background-color: #07121F;
+}
+
+[data-palette="winter_frost"][data-theme="dark"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(6, 15, 28, 0.56) 0%, rgba(10, 24, 42, 0.30) 48%, rgba(8, 22, 36, 0.38) 100%),
+    url('../assets/winter-frost-bg.jpg') center center / cover no-repeat;
+}
+
+/* Gently falling animated snowflakes across the viewport */
+[data-palette="winter_frost"] .app-shell::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2.5px 2.5px at 8% 12%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 26% 38%, rgba(224, 242, 254, 0.72), transparent),
+    radial-gradient(3px 3px at 48% 18%, rgba(255, 255, 255, 0.78), transparent),
+    radial-gradient(2px 2px at 66% 52%, rgba(186, 230, 253, 0.74), transparent),
+    radial-gradient(2.5px 2.5px at 86% 26%, rgba(255, 255, 255, 0.82), transparent),
+    radial-gradient(1.8px 1.8px at 92% 74%, rgba(224, 242, 254, 0.68), transparent);
+  background-size: 360px 320px, 440px 420px, 280px 260px;
+  animation: mt-snowfall 16s linear infinite;
+}
+
+[data-palette="winter_frost"][data-theme="light"] {
+  --bg-app:            #EAF5FD;
+  --bg-surface:        rgba(246, 251, 255, 0.84);
+  --bg-surface-2:      rgba(233, 245, 254, 0.82);
+  --bg-surface-3:      rgba(219, 238, 251, 0.84);
+  --bg-sidebar:        rgba(11, 26, 44, 0.90);
+  --bg-sidebar-hover:  rgba(125, 211, 252, 0.16);
+  --bg-sidebar-active: rgba(56, 189, 248, 0.28);
+  --border-subtle:     rgba(14, 116, 144, 0.22);
+  --border-default:    rgba(2, 132, 199, 0.36);
+  --border-strong:     rgba(16, 185, 129, 0.52);
+  --text-primary:      #0B1E33;
+  --text-secondary:    #315270;
+  --text-muted:        #567794;
+  --text-sidebar:      #C5DCF0;
+  --text-sidebar-active:#FFFFFF;
+}
+
+[data-palette="winter_frost"][data-theme="light"] body,
+[data-palette="winter_frost"][data-theme="light"] .app-shell {
+  background-color: #EAF5FD;
+}
+
+[data-palette="winter_frost"][data-theme="light"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(238, 247, 255, 0.82) 0%, rgba(229, 243, 253, 0.66) 52%, rgba(236, 251, 247, 0.72) 100%),
+    url('../assets/winter-frost-bg.jpg') center center / cover no-repeat;
+}
+
+[data-palette="winter_frost"] .brand-title,
+[data-palette="winter_frost"] .welcome-banner h1,
+[data-palette="winter_frost"] .page-header h1,
+[data-palette="winter_frost"] .topbar-title {
+  font-family: 'Philosopher', Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+[data-palette="winter_frost"] .sidebar {
+  background: rgba(7, 17, 29, 0.82) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-right: 1px solid rgba(186, 230, 253, 0.30);
+}
+
+/* Frosted ice-crystal glass with white frost specular inner rim */
+[data-palette="winter_frost"] .card,
+[data-palette="winter_frost"] .kpi-card,
+[data-palette="winter_frost"] .quick-tile,
+[data-palette="winter_frost"] .topbar,
+[data-palette="winter_frost"] .modal-dialog {
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  box-shadow:
+    0 10px 28px rgba(2, 14, 30, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 0 26px rgba(186, 230, 253, 0.08);
+}
+
+[data-palette="winter_frost"] .card:hover,
+[data-palette="winter_frost"] .kpi-card:hover,
+[data-palette="winter_frost"] .quick-tile:hover {
+  border-color: rgba(110, 231, 183, 0.58);
+  box-shadow: 0 12px 32px rgba(56, 189, 248, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 0.56);
+}
+
+[data-palette="winter_frost"] .welcome-banner {
+  background:
+    linear-gradient(105deg, rgba(6, 17, 31, 0.84) 0%, rgba(11, 31, 52, 0.58) 44%, rgba(10, 28, 46, 0.16) 76%, rgba(8, 22, 38, 0.32) 100%),
+    url('../assets/winter-frost-bg.jpg') right 34% / cover no-repeat !important;
+  border: 1.5px solid rgba(186, 230, 253, 0.52) !important;
+  border-top: 3px solid #6EE7B7 !important;
+  box-shadow: 0 16px 40px rgba(2, 18, 38, 0.48), inset 0 0 24px rgba(167, 243, 208, 0.14) !important;
+}
+
+[data-palette="winter_frost"] .welcome-banner h1 {
+  color: #F0FAFF;
+  text-shadow: 0 2px 14px rgba(2, 18, 36, 0.76), 0 0 24px rgba(125, 211, 252, 0.42);
+}
+
+[data-palette="winter_frost"] .btn-primary {
+  background: linear-gradient(135deg, #0284C7 0%, #38BDF8 54%, #34D399 100%);
+  border: 1px solid rgba(224, 242, 254, 0.62);
+  border-radius: 12px;
+  color: #FFFFFF;
+  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+}
+
+[data-palette="winter_frost"] .brand-icon,
+[data-palette="winter_frost"] .user-avatar {
+  background: linear-gradient(135deg, #0369A1 0%, #38BDF8 55%, #6EE7B7 100%);
+  border: 1px solid rgba(224, 242, 254, 0.65);
+  box-shadow: 0 0 18px rgba(110, 231, 183, 0.44);
+}
+
+[data-palette="winter_frost"] .progress-fill {
+  background: linear-gradient(90deg, #0284C7 0%, #38BDF8 50%, #6EE7B7 100%) !important;
+  animation: mt-aurora-shift 10s ease-in-out infinite;
+}
+
+[data-palette="winter_frost"] .nav-item.active::before {
+  background: linear-gradient(180deg, #BAE6FD, #6EE7B7);
+}
+
+[data-palette="winter_frost"] .nav-badge {
+  background: rgba(125, 211, 252, 0.20);
+  color: #BAE6FD;
+  border: 1px solid rgba(186, 230, 253, 0.40);
+}
+
+/* ==========================================================================
+   6. AVATAR: AIRBENDER – Four Elements Sanctuary & Organic Wind Curves
+   Flowing organic river-stone geometry, Marcellus temple calligraphy,
+   Avatar-State cyan aura & Four Elements crown
+   ========================================================================== */
+[data-palette="avatar_airbender"] {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --radius-xs: 8px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 28px;
+}
+
+[data-palette="avatar_airbender"][data-theme="dark"] {
+  --bg-app:            #081523;
+  --bg-surface:        rgba(10, 24, 40, 0.76);
+  --bg-surface-2:      rgba(15, 34, 54, 0.74);
+  --bg-surface-3:      rgba(22, 46, 72, 0.76);
+  --bg-sidebar:        rgba(8, 19, 32, 0.86);
+  --bg-sidebar-hover:  rgba(56, 189, 248, 0.14);
+  --bg-sidebar-active: rgba(14, 165, 233, 0.26);
+  --border-subtle:     rgba(56, 189, 248, 0.26);
+  --border-default:    rgba(56, 189, 248, 0.42);
+  --border-strong:     rgba(245, 158, 11, 0.62);
+  --text-primary:      #F0F9FF;
+  --text-secondary:    #C7DFEE;
+  --text-muted:        #8AA8C0;
+  --text-sidebar:      #BDD6E8;
+  --text-sidebar-active:#FFFFFF;
+}
+
+[data-palette="avatar_airbender"][data-theme="dark"] body,
+[data-palette="avatar_airbender"][data-theme="dark"] .app-shell {
+  background-color: #081523;
+}
+
+[data-palette="avatar_airbender"][data-theme="dark"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(8, 20, 35, 0.60) 0%, rgba(10, 28, 46, 0.32) 48%, rgba(14, 24, 38, 0.42) 100%),
+    url('../assets/avatar-airbender-bg.jpg') center center / cover no-repeat;
+}
+
+[data-palette="avatar_airbender"][data-theme="light"] {
+  --bg-app:            #EDF5FA;
+  --bg-surface:        rgba(248, 251, 255, 0.86);
+  --bg-surface-2:      rgba(238, 246, 252, 0.84);
+  --bg-surface-3:      rgba(226, 239, 248, 0.84);
+  --bg-sidebar:        rgba(12, 30, 48, 0.90);
+  --bg-sidebar-hover:  rgba(56, 189, 248, 0.16);
+  --bg-sidebar-active: rgba(14, 165, 233, 0.28);
+  --border-subtle:     rgba(14, 116, 144, 0.24);
+  --border-default:    rgba(14, 116, 144, 0.38);
+  --border-strong:     rgba(217, 119, 6, 0.54);
+  --text-primary:      #0F2233;
+  --text-secondary:    #35536B;
+  --text-muted:        #58748B;
+  --text-sidebar:      #C5DCEA;
+  --text-sidebar-active:#FFFFFF;
+}
+
+[data-palette="avatar_airbender"][data-theme="light"] body,
+[data-palette="avatar_airbender"][data-theme="light"] .app-shell {
+  background-color: #EDF5FA;
+}
+
+[data-palette="avatar_airbender"][data-theme="light"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(240, 248, 254, 0.82) 0%, rgba(235, 245, 252, 0.66) 52%, rgba(248, 242, 230, 0.72) 100%),
+    url('../assets/avatar-airbender-bg.jpg') center center / cover no-repeat;
+}
+
+[data-palette="avatar_airbender"] .brand-title,
+[data-palette="avatar_airbender"] .welcome-banner h1,
+[data-palette="avatar_airbender"] .page-header h1,
+[data-palette="avatar_airbender"] .topbar-title {
+  font-family: 'Marcellus', Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+[data-palette="avatar_airbender"] .sidebar {
+  background: rgba(8, 19, 32, 0.84) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+[data-palette="avatar_airbender"] .card,
+[data-palette="avatar_airbender"] .kpi-card,
+[data-palette="avatar_airbender"] .quick-tile,
+[data-palette="avatar_airbender"] .topbar,
+[data-palette="avatar_airbender"] .modal-dialog {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px rgba(3, 14, 28, 0.24), inset 0 1px 0 rgba(125, 211, 252, 0.22);
+}
+
+[data-palette="avatar_airbender"] .card:hover,
+[data-palette="avatar_airbender"] .kpi-card:hover,
+[data-palette="avatar_airbender"] .quick-tile:hover {
+  border-color: rgba(245, 158, 11, 0.54);
+  box-shadow: 0 12px 32px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(251, 191, 36, 0.28);
+}
+
+[data-palette="avatar_airbender"] .welcome-banner {
+  background:
+    linear-gradient(90deg, #0284C7 0%, #22D3EE 34%, #10B981 66%, #F59E0B 100%) top / 100% 3px no-repeat,
+    linear-gradient(105deg, rgba(8, 22, 38, 0.86) 0%, rgba(12, 38, 60, 0.58) 44%, rgba(14, 42, 62, 0.16) 76%, rgba(12, 26, 40, 0.32) 100%),
+    url('../assets/avatar-airbender-bg.jpg') right 32% / cover no-repeat !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.48) !important;
+  box-shadow: 0 16px 40px rgba(3, 18, 36, 0.46), 0 0 24px rgba(56, 189, 248, 0.18) !important;
+}
+
+[data-palette="avatar_airbender"] .welcome-banner h1 {
+  color: #F0FAFF;
+  text-shadow: 0 2px 14px rgba(3, 24, 44, 0.74), 0 0 22px rgba(56, 189, 248, 0.38);
+}
+
+[data-palette="avatar_airbender"] .btn-primary,
+[data-palette="avatar_airbender"] .btn-secondary,
+[data-palette="avatar_airbender"] .nav-item {
+  border-radius: 999px;
+}
+
+[data-palette="avatar_airbender"] .btn-primary {
+  background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 52%, #22D3EE 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.50);
+  color: #FFFFFF;
+  box-shadow: 0 4px 18px rgba(34, 211, 238, 0.36);
+}
+
+[data-palette="avatar_airbender"] .brand-icon,
+[data-palette="avatar_airbender"] .user-avatar {
+  background: linear-gradient(135deg, #0284C7 0%, #22D3EE 52%, #F59E0B 100%);
+  border-radius: 999px;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.48);
+}
+
+[data-palette="avatar_airbender"] .progress-fill {
+  background: linear-gradient(90deg, #0284C7 0%, #22D3EE 36%, #10B981 66%, #F59E0B 100%) !important;
+}
+
+[data-palette="avatar_airbender"] .nav-item.active::before {
+  background: linear-gradient(180deg, #38BDF8, #F59E0B);
+}
+
+[data-palette="avatar_airbender"] .nav-badge {
+  background: rgba(56, 189, 248, 0.20);
+  color: #7DD3FC;
+  border: 1px solid rgba(56, 189, 248, 0.36);
+}
+
+/* ==========================================================================
+   7. GTA – Vice City Poster Typography & Miami Sunset Neon World
+   Bold tall Bebas Neue poster headings, hot-pink & sunset-orange glow,
+   glossy rounded retro-luxury cards & neon pill buttons
+   ========================================================================== */
+[data-palette="gta"] {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+
+[data-palette="gta"][data-theme="dark"] {
+  --bg-app:            #0E0B1A;
+  --bg-surface:        rgba(18, 14, 33, 0.80);
+  --bg-surface-2:      rgba(28, 21, 50, 0.78);
+  --bg-surface-3:      rgba(44, 33, 74, 0.80);
+  --bg-sidebar:        rgba(13, 10, 24, 0.90);
+  --bg-sidebar-hover:  rgba(139, 92, 246, 0.18);
+  --bg-sidebar-active: rgba(236, 72, 153, 0.26);
+  --border-subtle:     rgba(236, 72, 153, 0.22);
+  --border-default:    rgba(168, 85, 247, 0.38);
+  --border-strong:     rgba(249, 115, 22, 0.58);
+  --text-primary:      #F8FAFC;
+  --text-secondary:    #D4D8E8;
+  --text-muted:        #9AA2BD;
+}
+
+[data-palette="gta"][data-theme="dark"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 58% at 18% 22%, rgba(91, 33, 182, 0.54), transparent 62%),
+    radial-gradient(ellipse 56% 52% at 82% 20%, rgba(236, 72, 153, 0.46), transparent 60%),
+    radial-gradient(ellipse 46% 42% at 72% 46%, rgba(249, 115, 22, 0.32), transparent 58%),
+    radial-gradient(ellipse 65% 58% at 42% 85%, rgba(37, 78, 219, 0.48), transparent 64%),
+    #0E0B1A;
+}
+
+[data-palette="gta"][data-theme="light"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 52% at 18% 18%, rgba(124, 58, 237, 0.16), transparent 60%),
+    radial-gradient(ellipse 52% 48% at 82% 18%, rgba(236, 72, 153, 0.18), transparent 58%),
+    radial-gradient(ellipse 46% 42% at 74% 50%, rgba(249, 115, 22, 0.13), transparent 58%),
+    radial-gradient(ellipse 60% 52% at 40% 88%, rgba(37, 99, 235, 0.14), transparent 62%),
+    #F6F2FA;
+}
+
+[data-palette="gta"] .brand-title,
+[data-palette="gta"] .welcome-banner h1,
+[data-palette="gta"] .page-header h1,
+[data-palette="gta"] .topbar-title,
+[data-palette="gta"] .kpi-value {
+  font-family: 'Bebas Neue', 'Rajdhani', sans-serif;
+  letter-spacing: 0.08em;
+}
+
+[data-palette="gta"] .welcome-banner h1 {
+  font-size: 30px;
+  line-height: 1.05;
+  text-shadow: 0 3px 16px rgba(236, 72, 153, 0.48);
+}
+
+[data-palette="gta"] .kpi-value {
+  font-size: 30px;
+}
+
+[data-palette="gta"] .sidebar {
+  background: rgba(13, 10, 24, 0.88) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1.5px solid rgba(236, 72, 153, 0.28);
+}
+
+[data-palette="gta"] .card,
+[data-palette="gta"] .kpi-card,
+[data-palette="gta"] .quick-tile,
+[data-palette="gta"] .topbar,
+[data-palette="gta"] .modal-dialog {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 28px rgba(10, 6, 24, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-palette="gta"] .card:hover,
+[data-palette="gta"] .kpi-card:hover {
+  border-color: rgba(236, 72, 153, 0.56);
+  box-shadow: 0 12px 32px rgba(236, 72, 153, 0.18);
+}
+
+[data-palette="gta"] .welcome-banner {
+  background: linear-gradient(125deg, #2B1866 0%, #6D28D9 38%, #DB2777 74%, #EA6A3B 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow: 0 14px 36px rgba(219, 39, 119, 0.30) !important;
+}
+
+[data-palette="gta"] .btn-primary {
+  background: linear-gradient(135deg, #DB2777 0%, #EC4899 55%, #F97316 100%);
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 4px 18px rgba(236, 72, 153, 0.42);
+}
+
+[data-palette="gta"] .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.09);
+  box-shadow: 0 6px 24px rgba(249, 115, 22, 0.46);
+}
+
+[data-palette="gta"] .brand-icon,
+[data-palette="gta"] .user-avatar {
+  background: linear-gradient(135deg, #7C3AED 0%, #EC4899 60%, #F97316 100%);
+  box-shadow: 0 2px 14px rgba(236, 72, 153, 0.48);
+}
+
+[data-palette="gta"] .progress-fill {
+  background: linear-gradient(90deg, #7C3AED 0%, #EC4899 58%, #F97316 100%) !important;
+}
+
+[data-palette="gta"] .nav-item.active::before {
+  background: linear-gradient(180deg, #EC4899, #F97316);
+}
+
+/* ==========================================================================
+   8. LIQUID GLASS – Apple iOS 26 / visionOS Customizable Optical Glass
+   Concentric squircle radii, capsule controls, dynamic blur/opacity/tint
+   & crisp specular liquid refraction edge highlights
+   ========================================================================== */
+[data-palette="liquid_glass"] {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --lg-blur: 22px;
+  --lg-tint-rgb: 56, 189, 248;
+  --lg-tint2-rgb: 168, 85, 247;
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 28px;
+}
+
+[data-palette="liquid_glass"][data-theme="dark"] {
+  --bg-app:            #070D1D;
+  --bg-surface:        var(--lg-surface, rgba(15, 22, 36, 0.42));
+  --bg-surface-2:      var(--lg-surface-2, rgba(24, 34, 54, 0.50));
+  --bg-surface-3:      var(--lg-surface-3, rgba(36, 49, 74, 0.56));
+  --bg-sidebar:        var(--lg-sidebar, rgba(11, 17, 30, 0.60));
+  --bg-sidebar-hover:  rgba(255, 255, 255, 0.11);
+  --bg-sidebar-active: rgba(var(--lg-tint-rgb), 0.26);
+  --border-subtle:     rgba(255, 255, 255, 0.18);
+  --border-default:    rgba(255, 255, 255, 0.28);
+  --border-strong:     rgba(var(--lg-tint-rgb), 0.58);
+  --text-primary:      #F8FAFC;
+  --text-secondary:    #DAE6F5;
+  --text-muted:        #A3B5CC;
+  --text-sidebar:      #D8E3F2;
+  --text-sidebar-active:#FFFFFF;
+}
+
+[data-palette="liquid_glass"][data-theme="light"] {
+  --bg-app:            #EBF3FC;
+  --bg-surface:        var(--lg-surface, rgba(255, 255, 255, 0.54));
+  --bg-surface-2:      var(--lg-surface-2, rgba(255, 255, 255, 0.66));
+  --bg-surface-3:      var(--lg-surface-3, rgba(241, 246, 253, 0.72));
+  --bg-sidebar:        var(--lg-sidebar, rgba(15, 23, 42, 0.72));
+  --bg-sidebar-hover:  rgba(255, 255, 255, 0.14);
+  --bg-sidebar-active: rgba(var(--lg-tint-rgb), 0.30);
+  --border-subtle:     rgba(255, 255, 255, 0.66);
+  --border-default:    rgba(255, 255, 255, 0.84);
+  --border-strong:     rgba(var(--lg-tint-rgb), 0.60);
+  --text-primary:      #0F172A;
+  --text-secondary:    #334155;
+  --text-muted:        #516278;
+}
+
+[data-palette="liquid_glass"] .app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--lg-backdrop, linear-gradient(145deg, #070D1D 0%, #0F132A 50%, #110E24 100%));
+  background-size: cover;
+}
+
+[data-palette="liquid_glass"] .sidebar {
+  background: var(--lg-sidebar, rgba(11, 17, 30, 0.60)) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(200%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(200%);
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 6px 0 34px rgba(0, 0, 0, 0.22), inset -1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-palette="liquid_glass"] .card,
+[data-palette="liquid_glass"] .kpi-card,
+[data-palette="liquid_glass"] .quick-tile,
+[data-palette="liquid_glass"] .topbar,
+[data-palette="liquid_glass"] .modal-dialog,
+[data-palette="liquid_glass"] .mobile-bottom-nav {
+  backdrop-filter: blur(var(--lg-blur)) saturate(205%);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(205%);
+  box-shadow: 0 12px 36px rgba(2, 8, 23, 0.20), 0 2px 8px rgba(2, 8, 23, 0.10);
+}
+
+[data-palette="liquid_glass"][data-liquid-specular="on"] .card,
+[data-palette="liquid_glass"][data-liquid-specular="on"] .kpi-card,
+[data-palette="liquid_glass"][data-liquid-specular="on"] .quick-tile,
+[data-palette="liquid_glass"][data-liquid-specular="on"] .topbar,
+[data-palette="liquid_glass"][data-liquid-specular="on"] .modal-dialog {
+  box-shadow:
+    0 16px 40px rgba(2, 8, 23, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(var(--lg-tint-rgb), 0.24),
+    inset 1px 0 0 rgba(255, 255, 255, 0.18);
+}
+
+[data-palette="liquid_glass"] .card:hover,
+[data-palette="liquid_glass"] .kpi-card:hover,
+[data-palette="liquid_glass"] .quick-tile:hover {
+  border-color: rgba(var(--lg-tint-rgb), 0.62);
+}
+
+[data-palette="liquid_glass"] .welcome-banner {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--lg-tint-rgb), 0.36) 0%,
+    rgba(var(--lg-tint2-rgb), 0.28) 54%,
+    rgba(255, 255, 255, 0.14) 100%
+  ) !important;
+  backdrop-filter: blur(calc(var(--lg-blur) + 6px)) saturate(215%) !important;
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur) + 6px)) saturate(215%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  box-shadow:
+    0 18px 46px rgba(2, 8, 23, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(var(--lg-tint-rgb), 0.30) !important;
+}
+
+[data-palette="liquid_glass"][data-theme="light"] .welcome-banner h1 { color: #0F172A; }
+[data-palette="liquid_glass"][data-theme="light"] .welcome-banner p  { color: #334155; }
+
+[data-palette="liquid_glass"] .btn-primary,
+[data-palette="liquid_glass"] .btn-secondary,
+[data-palette="liquid_glass"] .nav-item,
+[data-palette="liquid_glass"] .tabs {
+  border-radius: 999px;
+}
+
+[data-palette="liquid_glass"] .btn-primary {
+  background: linear-gradient(135deg, rgba(var(--lg-tint-rgb), 0.94) 0%, rgba(var(--lg-tint2-rgb), 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  color: #FFFFFF;
+  box-shadow: 0 6px 22px rgba(var(--lg-tint-rgb), 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.56);
+}
+
+[data-palette="liquid_glass"] .brand-icon,
+[data-palette="liquid_glass"] .user-avatar {
+  background: linear-gradient(135deg, rgba(var(--lg-tint-rgb), 0.94), rgba(var(--lg-tint2-rgb), 0.90));
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 4px 18px rgba(var(--lg-tint-rgb), 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.58);
+}
+
+[data-palette="liquid_glass"] .progress-fill {
+  background: linear-gradient(90deg, rgba(var(--lg-tint-rgb), 0.95) 0%, rgba(var(--lg-tint2-rgb), 0.92) 100%) !important;
+}
+
+[data-palette="liquid_glass"] .nav-item.active {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+[data-palette="liquid_glass"] .nav-item.active::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(var(--lg-tint-rgb), 1));
+}
