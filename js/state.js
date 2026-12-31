@@ -37,6 +37,7 @@
       liquidBlur: 22,
       liquidOpacity: 42,
       liquidSpecular: true,
+      ambientFx: true,
       aiProvider: 'none',
       aiApiKey: '',
       aiModel: 'gemini-2.5-flash',
@@ -377,6 +378,10 @@
     root.style.setProperty('--bg-sidebar-hover', sidebarHover);
     root.style.setProperty('--bg-sidebar-active', sidebarActive);
     root.style.setProperty('--navy-900', sidebar);
+
+    if (MedTrack.Ambient && typeof MedTrack.Ambient.refresh === 'function') {
+      MedTrack.Ambient.refresh();
+    }
   }
 
   async function saveItem(store, item) {

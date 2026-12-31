@@ -111,6 +111,7 @@
   <script src="js/srs.js"></script>
   <script src="js/seed.js"></script>
   <script src="js/charts.js"></script>
+  <script src="js/ambient.js"></script>
   <script src="js/state.js"></script>
 
   <!-- Feature Views -->
@@ -127,9 +128,16 @@
   <!-- App Shell & Router -->
   <script src="js/app.js"></script>
   <script>
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
+        if (location.protocol === 'https:') {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        } else if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+          // Local MEDTRACK.exe serves directly from RAM — unregister any stale localhost SW so updates appear instantly!
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (r) { r.unregister(); });
+          }).catch(function () {});
+        }
       });
     }
   </script>

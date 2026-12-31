@@ -26,13 +26,6 @@
   100% { transform: translateX(220%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-palette] .app-shell::after,
-  [data-palette] .welcome-banner::after {
-    animation: none !important;
-  }
-}
-
 /* ==========================================================================
    1. HARRY POTTER – Hogwarts Grand Library, Spellbook & Candlelight World
    Ornate serif book typography, four-corner brass filigree frames, velvet
