@@ -723,25 +723,31 @@
 }
 
 /* Harry Potter – Hogwarts Candlelit Castle & Enchanted Gold Theme (Scoped strictly to data-palette="harry_potter") */
+[data-palette="harry_potter"] {
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+}
+
 [data-palette="harry_potter"][data-theme="dark"] {
   --bg-app:          #0A0914;
-  --bg-surface:      rgba(17, 13, 27, 0.80);
-  --bg-surface-2:    rgba(26, 19, 39, 0.78);
-  --bg-surface-3:    rgba(39, 27, 54, 0.78);
-  --bg-sidebar:      rgba(14, 10, 22, 0.88);
+  --bg-surface:      rgba(15, 12, 24, 0.77);
+  --bg-surface-2:    rgba(24, 18, 37, 0.76);
+  --bg-surface-3:    rgba(37, 26, 52, 0.78);
+  --bg-sidebar:      rgba(12, 9, 20, 0.86);
   --bg-sidebar-hover:rgba(212, 175, 55, 0.14);
-  --bg-sidebar-active:rgba(153, 27, 27, 0.32);
-  --border-subtle:   rgba(212, 175, 55, 0.24);
-  --border-default:  rgba(212, 175, 55, 0.40);
-  --border-strong:   rgba(185, 28, 28, 0.58);
+  --bg-sidebar-active:rgba(139, 29, 36, 0.36);
+  --border-subtle:   rgba(212, 175, 55, 0.28);
+  --border-default:  rgba(212, 175, 55, 0.44);
+  --border-strong:   rgba(185, 28, 28, 0.62);
   --text-primary:    #FDF8EE;
-  --text-secondary:  #DACDB6;
-  --text-muted:      #A29481;
-  --text-sidebar:    #D8CCB6;
+  --text-secondary:  #DDD0B8;
+  --text-muted:      #A69783;
+  --text-sidebar:    #DCCFB9;
   --text-sidebar-active: #FFFBEB;
-  --shadow-sm:       0 4px 14px rgba(4, 3, 10, 0.48);
-  --shadow-md:       0 8px 26px rgba(4, 3, 10, 0.58);
-  --shadow-lg:       0 18px 46px rgba(4, 3, 10, 0.70);
+  --shadow-sm:       0 4px 16px rgba(4, 3, 10, 0.50);
+  --shadow-md:       0 10px 28px rgba(4, 3, 10, 0.60);
+  --shadow-lg:       0 18px 46px rgba(4, 3, 10, 0.72);
 }
 
 [data-palette="harry_potter"][data-theme="dark"] body,
@@ -757,21 +763,21 @@
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(135deg, rgba(10, 8, 20, 0.56) 0%, rgba(18, 12, 28, 0.30) 48%, rgba(28, 14, 24, 0.40) 100%),
-    url('../assets/harry-potter-bg.svg') center center / cover no-repeat;
+    linear-gradient(135deg, rgba(9, 8, 19, 0.54) 0%, rgba(16, 12, 26, 0.26) 48%, rgba(24, 14, 24, 0.38) 100%),
+    url('../assets/harry-potter-bg.jpg') center center / cover no-repeat;
 }
 
 [data-palette="harry_potter"][data-theme="light"] {
   --bg-app:          #F6EFE0;
-  --bg-surface:      rgba(252, 247, 236, 0.88);
-  --bg-surface-2:    rgba(245, 236, 219, 0.86);
-  --bg-surface-3:    rgba(235, 222, 198, 0.86);
-  --bg-sidebar:      rgba(24, 15, 26, 0.92);
+  --bg-surface:      rgba(252, 247, 235, 0.87);
+  --bg-surface-2:    rgba(245, 236, 217, 0.85);
+  --bg-surface-3:    rgba(235, 222, 196, 0.85);
+  --bg-sidebar:      rgba(24, 14, 24, 0.92);
   --bg-sidebar-hover:rgba(212, 175, 55, 0.16);
-  --bg-sidebar-active:rgba(153, 27, 27, 0.34);
-  --border-subtle:   rgba(161, 120, 42, 0.26);
-  --border-default:  rgba(161, 120, 42, 0.42);
-  --border-strong:   rgba(153, 27, 27, 0.54);
+  --bg-sidebar-active:rgba(139, 29, 36, 0.38);
+  --border-subtle:   rgba(161, 120, 42, 0.30);
+  --border-default:  rgba(161, 120, 42, 0.46);
+  --border-strong:   rgba(153, 27, 27, 0.58);
   --text-primary:    #241715;
   --text-secondary:  #563F36;
   --text-muted:      #7C6456;
@@ -792,84 +798,103 @@
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(135deg, rgba(248, 240, 224, 0.84) 0%, rgba(244, 233, 212, 0.72) 52%, rgba(238, 222, 196, 0.74) 100%),
-    url('../assets/harry-potter-bg.svg') center center / cover no-repeat;
+    linear-gradient(135deg, rgba(248, 240, 224, 0.82) 0%, rgba(244, 233, 212, 0.68) 52%, rgba(238, 222, 196, 0.72) 100%),
+    url('../assets/harry-potter-bg.jpg') center center / cover no-repeat;
 }
 
 [data-palette="harry_potter"] .sidebar {
-  background: rgba(14, 10, 22, 0.86) !important;
+  background: linear-gradient(180deg, rgba(17, 11, 25, 0.90) 0%, rgba(12, 9, 19, 0.86) 100%) !important;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-right: 1px solid rgba(212, 175, 55, 0.28);
-  box-shadow: 4px 0 24px rgba(4, 3, 12, 0.42);
+  border-right: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow: 4px 0 28px rgba(4, 3, 12, 0.48), inset -1px 0 0 rgba(253, 224, 71, 0.14);
 }
 
 [data-palette="harry_potter"][data-theme="light"] .sidebar {
-  background: rgba(24, 15, 26, 0.92) !important;
+  background: rgba(24, 14, 24, 0.92) !important;
 }
 
+/* Ornate double-gilded wizarding spellbook card framing */
 [data-palette="harry_potter"] .card,
 [data-palette="harry_potter"] .kpi-card,
 [data-palette="harry_potter"] .quick-tile,
-[data-palette="harry_potter"] .topbar,
 [data-palette="harry_potter"] .modal-dialog {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(4, 3, 12, 0.28), inset 0 1px 0 rgba(251, 191, 36, 0.18);
+  box-shadow:
+    0 10px 28px rgba(4, 3, 12, 0.34),
+    inset 0 0 0 3px rgba(15, 11, 24, 0.36),
+    inset 0 0 0 4px rgba(212, 175, 55, 0.18),
+    inset 0 1px 0 rgba(253, 224, 71, 0.28);
+}
+
+[data-palette="harry_potter"] .topbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.32);
+  box-shadow: 0 4px 20px rgba(4, 3, 12, 0.32);
 }
 
 [data-palette="harry_potter"] .card:hover,
 [data-palette="harry_potter"] .kpi-card:hover,
 [data-palette="harry_potter"] .quick-tile:hover {
-  border-color: rgba(212, 175, 55, 0.56);
+  border-color: rgba(253, 224, 71, 0.62);
+  box-shadow:
+    0 12px 32px rgba(212, 175, 55, 0.14),
+    inset 0 0 0 3px rgba(15, 11, 24, 0.36),
+    inset 0 0 0 4px rgba(253, 224, 71, 0.26);
 }
 
 [data-palette="harry_potter"] .welcome-banner {
   background:
-    linear-gradient(105deg, rgba(14, 10, 24, 0.88) 0%, rgba(45, 16, 26, 0.62) 44%, rgba(22, 15, 34, 0.18) 76%, rgba(12, 10, 22, 0.34) 100%),
-    url('../assets/harry-potter-bg.svg') right 38% / cover no-repeat !important;
-  border: 1px solid rgba(212, 175, 55, 0.50) !important;
-  box-shadow: 0 14px 36px rgba(6, 4, 16, 0.52), inset 0 0 0 1px rgba(253, 224, 71, 0.22) !important;
+    linear-gradient(105deg, rgba(13, 10, 23, 0.88) 0%, rgba(44, 15, 26, 0.58) 44%, rgba(20, 14, 32, 0.14) 76%, rgba(12, 9, 22, 0.30) 100%),
+    url('../assets/harry-potter-bg.jpg') right 34% / cover no-repeat !important;
+  border: 1px solid rgba(212, 175, 55, 0.58) !important;
+  box-shadow:
+    0 16px 40px rgba(6, 4, 16, 0.56),
+    inset 0 0 0 4px rgba(14, 10, 24, 0.42),
+    inset 0 0 0 5px rgba(253, 224, 71, 0.28) !important;
 }
 
 [data-palette="harry_potter"] .welcome-banner h1 {
   color: #FEF7DC;
-  text-shadow: 0 2px 14px rgba(8, 5, 18, 0.78), 0 0 18px rgba(245, 158, 11, 0.28);
+  text-shadow: 0 2px 14px rgba(8, 5, 18, 0.82), 0 0 24px rgba(245, 158, 11, 0.42);
 }
 
 [data-palette="harry_potter"] .welcome-banner p {
-  color: #EAE0C8;
-  text-shadow: 0 1px 8px rgba(8, 5, 18, 0.65);
+  color: #EFE4CA;
+  text-shadow: 0 1px 8px rgba(8, 5, 18, 0.70);
 }
 
 [data-palette="harry_potter"] .brand-title,
 [data-palette="harry_potter"] .welcome-banner h1,
 [data-palette="harry_potter"] .page-header h1,
-[data-palette="harry_potter"] .topbar-title {
+[data-palette="harry_potter"] .topbar-title,
+[data-palette="harry_potter"] .card-title {
   font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
   letter-spacing: 0.03em;
 }
 
 [data-palette="harry_potter"] .brand-icon {
-  background: linear-gradient(135deg, #7F1D1D 0%, #B91C1C 48%, #D4AF37 100%);
-  border: 1px solid rgba(253, 224, 71, 0.55);
-  box-shadow: 0 2px 14px rgba(212, 175, 55, 0.45);
+  background: linear-gradient(135deg, #6E141A 0%, #9E1B24 46%, #D4AF37 100%);
+  border: 1px solid rgba(253, 224, 71, 0.62);
+  box-shadow: 0 2px 16px rgba(212, 175, 55, 0.48), inset 0 1px 0 rgba(255, 251, 235, 0.45);
 }
 
 [data-palette="harry_potter"] .btn-primary {
-  background: linear-gradient(135deg, #7F1D1D 0%, #991B1B 52%, #C9972C 100%);
-  border: 1px solid rgba(253, 224, 71, 0.48);
+  background: linear-gradient(135deg, #6E141A 0%, #9E1B24 52%, #C9972C 100%);
+  border: 1px solid rgba(253, 224, 71, 0.56);
   color: #FFFBEB;
-  box-shadow: 0 3px 14px rgba(153, 27, 27, 0.42);
+  box-shadow: 0 4px 16px rgba(153, 27, 27, 0.44), inset 0 1px 0 rgba(254, 243, 199, 0.35);
 }
 
 [data-palette="harry_potter"] .btn-primary:hover:not(:disabled) {
   filter: brightness(1.10);
-  box-shadow: 0 5px 18px rgba(212, 175, 55, 0.46);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.48);
 }
 
 [data-palette="harry_potter"] .progress-fill {
-  background: linear-gradient(90deg, #991B1B 0%, #D4AF37 36%, #047857 68%, #1D4ED8 100%) !important;
+  background: linear-gradient(90deg, #991B1B 0%, #D4AF37 35%, #047857 68%, #1D4ED8 100%) !important;
 }
 
 [data-palette="harry_potter"] .nav-item.active::before {
@@ -877,41 +902,48 @@
 }
 
 [data-palette="harry_potter"] .nav-badge {
-  background: rgba(212, 175, 55, 0.20);
+  background: rgba(212, 175, 55, 0.22);
   color: #FDE68A;
-  border: 1px solid rgba(212, 175, 55, 0.36);
+  border: 1px solid rgba(212, 175, 55, 0.42);
 }
 
 [data-palette="harry_potter"] .user-avatar {
-  background: linear-gradient(135deg, #7F1D1D 0%, #B91C1C 48%, #D4AF37 100%);
-  border: 1px solid rgba(253, 224, 71, 0.55);
+  background: linear-gradient(135deg, #6E141A 0%, #9E1B24 46%, #D4AF37 100%);
+  border: 1px solid rgba(253, 224, 71, 0.60);
 }
 
-/* Cyberpunk – Night City Neon Chrome Theme (Scoped strictly to data-palette="cyberpunk") */
+/* Cyberpunk – Night City Edgerunner HUD Theme (Scoped strictly to data-palette="cyberpunk") */
+[data-palette="cyberpunk"] {
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+}
+
 [data-palette="cyberpunk"][data-theme="dark"] {
-  --bg-app:          #060814;
-  --bg-surface:      rgba(11, 14, 32, 0.78);
-  --bg-surface-2:    rgba(18, 22, 48, 0.76);
-  --bg-surface-3:    rgba(28, 33, 68, 0.78);
-  --bg-sidebar:      rgba(7, 9, 22, 0.88);
-  --bg-sidebar-hover:rgba(34, 211, 238, 0.16);
-  --bg-sidebar-active:rgba(236, 72, 153, 0.24);
-  --border-subtle:   rgba(34, 211, 238, 0.26);
-  --border-default:  rgba(236, 72, 153, 0.42);
-  --border-strong:   rgba(250, 204, 21, 0.65);
-  --text-primary:    #F8FAFC;
-  --text-secondary:  #CBD5E1;
-  --text-muted:      #8FA1C2;
-  --text-sidebar:    #C5D4EC;
-  --text-sidebar-active: #FEF08A;
-  --shadow-sm:       0 4px 16px rgba(0, 0, 0, 0.48);
-  --shadow-md:       0 8px 28px rgba(0, 0, 0, 0.58);
-  --shadow-lg:       0 18px 46px rgba(0, 0, 0, 0.72);
+  --bg-app:          #050711;
+  --bg-surface:      rgba(8, 12, 26, 0.78);
+  --bg-surface-2:    rgba(13, 19, 40, 0.78);
+  --bg-surface-3:    rgba(21, 30, 60, 0.80);
+  --bg-sidebar:      rgba(5, 8, 18, 0.88);
+  --bg-sidebar-hover:rgba(0, 240, 255, 0.14);
+  --bg-sidebar-active:rgba(255, 30, 122, 0.22);
+  --border-subtle:   rgba(0, 240, 255, 0.28);
+  --border-default:  rgba(0, 240, 255, 0.44);
+  --border-strong:   rgba(252, 238, 9, 0.78);
+  --text-primary:    #F2FAFF;
+  --text-secondary:  #C4D7EC;
+  --text-muted:      #85A0BE;
+  --text-sidebar:    #B9D2EA;
+  --text-sidebar-active: #FCEE09;
+  --shadow-sm:       0 4px 16px rgba(0, 0, 0, 0.52);
+  --shadow-md:       0 8px 28px rgba(0, 240, 255, 0.10);
+  --shadow-lg:       0 18px 48px rgba(0, 0, 0, 0.76);
 }
 
 [data-palette="cyberpunk"][data-theme="dark"] body,
 [data-palette="cyberpunk"][data-theme="dark"] .app-shell {
-  background-color: #060814;
+  background-color: #050711;
   background-image: none;
 }
 
@@ -922,29 +954,29 @@
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(135deg, rgba(6, 8, 20, 0.58) 0%, rgba(12, 14, 34, 0.34) 48%, rgba(28, 10, 36, 0.44) 100%),
-    url('../assets/cyberpunk-bg.svg') center center / cover no-repeat;
+    linear-gradient(125deg, rgba(4, 7, 16, 0.62) 0%, rgba(8, 13, 28, 0.30) 48%, rgba(22, 8, 28, 0.36) 100%),
+    url('../assets/cyberpunk-bg.jpg') center center / cover no-repeat;
 }
 
 [data-palette="cyberpunk"][data-theme="light"] {
-  --bg-app:          #F1F5FD;
-  --bg-surface:      rgba(248, 250, 255, 0.86);
-  --bg-surface-2:    rgba(238, 244, 255, 0.84);
-  --bg-surface-3:    rgba(226, 236, 255, 0.84);
-  --bg-sidebar:      rgba(12, 15, 34, 0.92);
-  --bg-sidebar-hover:rgba(34, 211, 238, 0.16);
-  --bg-sidebar-active:rgba(236, 72, 153, 0.28);
-  --border-subtle:   rgba(14, 165, 233, 0.24);
-  --border-default:  rgba(219, 39, 119, 0.36);
-  --border-strong:   rgba(202, 138, 4, 0.55);
-  --text-primary:    #0F172A;
-  --text-secondary:  #334155;
-  --text-muted:      #64748B;
+  --bg-app:          #ECF4FC;
+  --bg-surface:      rgba(246, 250, 255, 0.86);
+  --bg-surface-2:    rgba(235, 244, 254, 0.85);
+  --bg-surface-3:    rgba(222, 236, 252, 0.85);
+  --bg-sidebar:      rgba(8, 11, 24, 0.92);
+  --bg-sidebar-hover:rgba(0, 240, 255, 0.16);
+  --bg-sidebar-active:rgba(255, 30, 122, 0.28);
+  --border-subtle:   rgba(6, 182, 212, 0.32);
+  --border-default:  rgba(236, 72, 153, 0.44);
+  --border-strong:   rgba(202, 138, 4, 0.68);
+  --text-primary:    #090E1E;
+  --text-secondary:  #2B3B54;
+  --text-muted:      #586B86;
 }
 
 [data-palette="cyberpunk"][data-theme="light"] body,
 [data-palette="cyberpunk"][data-theme="light"] .app-shell {
-  background-color: #F1F5FD;
+  background-color: #ECF4FC;
   background-image: none;
 }
 
@@ -955,110 +987,155 @@
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(135deg, rgba(242, 246, 255, 0.86) 0%, rgba(246, 238, 255, 0.78) 52%, rgba(235, 248, 255, 0.80) 100%),
-    url('../assets/cyberpunk-bg.svg') center center / cover no-repeat;
+    linear-gradient(135deg, rgba(240, 246, 255, 0.86) 0%, rgba(245, 238, 255, 0.76) 52%, rgba(232, 248, 255, 0.80) 100%),
+    url('../assets/cyberpunk-bg.jpg') center center / cover no-repeat;
 }
 
 [data-palette="cyberpunk"] .sidebar {
-  background: rgba(7, 9, 22, 0.86) !important;
+  background: linear-gradient(180deg, rgba(6, 9, 22, 0.92) 0%, rgba(10, 10, 26, 0.88) 100%) !important;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-right: 1px solid rgba(34, 211, 238, 0.32);
-  box-shadow: 4px 0 24px rgba(6, 182, 212, 0.16);
+  border-right: 2px solid rgba(0, 240, 255, 0.40);
+  box-shadow: 4px 0 28px rgba(0, 240, 255, 0.14);
 }
 
+/* Signature angular Cyberpunk HUD panels with neon corner edge */
 [data-palette="cyberpunk"] .card,
 [data-palette="cyberpunk"] .kpi-card,
 [data-palette="cyberpunk"] .quick-tile,
-[data-palette="cyberpunk"] .topbar,
 [data-palette="cyberpunk"] .modal-dialog {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(34, 211, 238, 0.22);
+  border-top: 2px solid rgba(0, 240, 255, 0.50);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42), inset 0 0 18px rgba(0, 240, 255, 0.05);
+}
+
+[data-palette="cyberpunk"] .topbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid rgba(252, 238, 9, 0.42);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
 }
 
 [data-palette="cyberpunk"] .card:hover,
 [data-palette="cyberpunk"] .kpi-card:hover,
 [data-palette="cyberpunk"] .quick-tile:hover {
-  border-color: rgba(250, 204, 21, 0.62);
+  border-color: rgba(252, 238, 9, 0.78);
+  border-top-color: #FCEE09;
+  box-shadow: 0 10px 28px rgba(255, 30, 122, 0.18), 0 0 14px rgba(0, 240, 255, 0.16);
 }
 
 [data-palette="cyberpunk"] .welcome-banner {
   background:
-    linear-gradient(105deg, rgba(6, 9, 22, 0.90) 0%, rgba(22, 12, 42, 0.66) 46%, rgba(16, 18, 42, 0.22) 78%, rgba(8, 10, 24, 0.40) 100%),
-    url('../assets/cyberpunk-bg.svg') right 35% / cover no-repeat !important;
-  border: 1px solid rgba(250, 204, 21, 0.52) !important;
-  box-shadow: 0 14px 36px rgba(236, 72, 153, 0.24), inset 0 0 0 1px rgba(34, 211, 238, 0.30) !important;
+    repeating-linear-gradient(0deg, rgba(0, 240, 255, 0.03) 0px, rgba(0, 240, 255, 0.03) 1px, transparent 1px, transparent 4px),
+    linear-gradient(105deg, rgba(5, 8, 20, 0.90) 0%, rgba(16, 12, 34, 0.64) 45%, rgba(14, 18, 38, 0.18) 76%, rgba(8, 10, 24, 0.36) 100%),
+    url('../assets/cyberpunk-bg.jpg') right 38% / cover no-repeat !important;
+  border: 1.5px solid rgba(252, 238, 9, 0.72) !important;
+  border-left: 4px solid #00F0FF !important;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  box-shadow: 0 14px 38px rgba(0, 240, 255, 0.16), 0 0 26px rgba(255, 30, 122, 0.16) !important;
+}
+
+[data-palette="cyberpunk"] .brand-title,
+[data-palette="cyberpunk"] .welcome-banner h1,
+[data-palette="cyberpunk"] .page-header h1,
+[data-palette="cyberpunk"] .topbar-title,
+[data-palette="cyberpunk"] .kpi-value {
+  font-family: 'Orbitron', 'Rajdhani', 'Inter', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 [data-palette="cyberpunk"] .welcome-banner h1 {
-  color: #FEF08A;
-  text-shadow: 0 0 16px rgba(250, 204, 21, 0.36), 0 2px 12px rgba(0, 0, 0, 0.8);
+  color: #FCEE09;
+  text-shadow: 0 0 18px rgba(252, 238, 9, 0.45), 2px 0 0 rgba(255, 30, 122, 0.55), -2px 0 0 rgba(0, 240, 255, 0.45);
 }
 
 [data-palette="cyberpunk"] .welcome-banner p {
-  color: #E0F2FE;
+  color: #D8F5FF;
+  font-family: 'Rajdhani', 'Inter', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.02em;
 }
 
 [data-palette="cyberpunk"] .brand-icon {
-  background: linear-gradient(135deg, #06B6D4 0%, #EC4899 58%, #FACC15 100%);
-  box-shadow: 0 0 16px rgba(236, 72, 153, 0.55);
+  background: linear-gradient(135deg, #00F0FF 0%, #FF1E7A 56%, #FCEE09 100%);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.55);
 }
 
 [data-palette="cyberpunk"] .btn-primary {
-  background: linear-gradient(135deg, #EC4899 0%, #F43F5E 48%, #FACC15 100%);
-  border: 1px solid rgba(254, 240, 138, 0.55);
-  color: #090D1F;
+  background: linear-gradient(135deg, #FCEE09 0%, #FACC15 62%, #FF1E7A 145%);
+  border: 1px solid #FCEE09;
+  color: #060914;
+  font-family: 'Rajdhani', 'Inter', sans-serif;
   font-weight: 700;
-  box-shadow: 0 3px 16px rgba(236, 72, 153, 0.42);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+  box-shadow: 0 0 18px rgba(252, 238, 9, 0.34);
 }
 
 [data-palette="cyberpunk"] .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.08);
-  box-shadow: 0 5px 20px rgba(250, 204, 21, 0.50);
+  background: linear-gradient(135deg, #00F0FF 0%, #38BDF8 100%);
+  border-color: #00F0FF;
+  color: #050814;
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.52);
 }
 
 [data-palette="cyberpunk"] .progress-fill {
-  background: linear-gradient(90deg, #06B6D4 0%, #EC4899 54%, #FACC15 100%) !important;
+  background: linear-gradient(90deg, #00F0FF 0%, #FF1E7A 54%, #FCEE09 100%) !important;
+}
+
+[data-palette="cyberpunk"] .nav-item.active {
+  border-left: 2px solid #FCEE09;
+  background: linear-gradient(90deg, rgba(252, 238, 9, 0.16) 0%, rgba(255, 30, 122, 0.14) 100%);
 }
 
 [data-palette="cyberpunk"] .nav-item.active::before {
-  background: linear-gradient(180deg, #FACC15, #EC4899, #22D3EE);
+  background: linear-gradient(180deg, #FCEE09, #FF1E7A, #00F0FF);
 }
 
 [data-palette="cyberpunk"] .nav-badge {
-  background: rgba(34, 211, 238, 0.18);
-  color: #67E8F9;
-  border: 1px solid rgba(34, 211, 238, 0.38);
+  background: rgba(0, 240, 255, 0.16);
+  color: #00F0FF;
+  border: 1px solid rgba(0, 240, 255, 0.50);
+  font-family: 'Orbitron', monospace;
 }
 
 [data-palette="cyberpunk"] .user-avatar {
-  background: linear-gradient(135deg, #06B6D4 0%, #EC4899 58%, #FACC15 100%);
-  color: #090D1F;
+  background: linear-gradient(135deg, #00F0FF 0%, #FF1E7A 58%, #FCEE09 100%);
+  color: #050814;
 }
 
-/* Assassin's Creed – Golden Citadel & Animus Theme (Scoped strictly to data-palette="assassins_creed") */
+/* Assassin's Creed – Brotherhood & Animus Synchronization Theme (Scoped strictly to data-palette="assassins_creed") */
+[data-palette="assassins_creed"] {
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
 [data-palette="assassins_creed"][data-theme="dark"] {
-  --bg-app:          #0D0A0E;
-  --bg-surface:      rgba(20, 15, 19, 0.80);
-  --bg-surface-2:    rgba(30, 22, 26, 0.78);
-  --bg-surface-3:    rgba(44, 32, 36, 0.78);
-  --bg-sidebar:      rgba(14, 11, 15, 0.88);
+  --bg-app:          #0C0A0D;
+  --bg-surface:      rgba(18, 15, 19, 0.78);
+  --bg-surface-2:    rgba(28, 22, 26, 0.76);
+  --bg-surface-3:    rgba(42, 32, 36, 0.78);
+  --bg-sidebar:      rgba(12, 11, 16, 0.88);
   --bg-sidebar-hover:rgba(56, 189, 248, 0.14);
-  --bg-sidebar-active:rgba(185, 28, 28, 0.30);
-  --border-subtle:   rgba(245, 158, 11, 0.22);
-  --border-default:  rgba(185, 28, 28, 0.40);
-  --border-strong:   rgba(56, 189, 248, 0.52);
+  --bg-sidebar-active:rgba(185, 28, 28, 0.34);
+  --border-subtle:   rgba(217, 165, 92, 0.24);
+  --border-default:  rgba(185, 28, 28, 0.44);
+  --border-strong:   rgba(56, 189, 248, 0.62);
   --text-primary:    #FAF6F0;
-  --text-secondary:  #D7C8BA;
-  --text-muted:      #A08E80;
-  --text-sidebar:    #D6C8BC;
+  --text-secondary:  #DBD0C3;
+  --text-muted:      #A39385;
+  --text-sidebar:    #D9CDC0;
   --text-sidebar-active: #FFFFFF;
 }
 
 [data-palette="assassins_creed"][data-theme="dark"] body,
 [data-palette="assassins_creed"][data-theme="dark"] .app-shell {
-  background-color: #0D0A0E;
+  background-color: #0C0A0D;
   background-image: none;
 }
 
@@ -1069,29 +1146,29 @@
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(135deg, rgba(11, 14, 22, 0.58) 0%, rgba(22, 16, 20, 0.34) 48%, rgba(36, 18, 16, 0.42) 100%),
-    url('../assets/assassins-creed-bg.svg') center center / cover no-repeat;
+    linear-gradient(125deg, rgba(10, 14, 22, 0.60) 0%, rgba(20, 16, 20, 0.28) 48%, rgba(30, 18, 15, 0.34) 100%),
+    url('../assets/assassins-creed-bg.jpg') center center / cover no-repeat;
 }
 
 [data-palette="assassins_creed"][data-theme="light"] {
-  --bg-app:          #F4F2EE;
-  --bg-surface:      rgba(252, 250, 247, 0.88);
-  --bg-surface-2:    rgba(245, 240, 234, 0.86);
-  --bg-surface-3:    rgba(235, 228, 219, 0.86);
-  --bg-sidebar:      rgba(22, 17, 20, 0.92);
+  --bg-app:          #F2F4F7;
+  --bg-surface:      rgba(252, 252, 252, 0.88);
+  --bg-surface-2:    rgba(244, 245, 248, 0.86);
+  --bg-surface-3:    rgba(232, 236, 242, 0.86);
+  --bg-sidebar:      rgba(19, 17, 22, 0.92);
   --bg-sidebar-hover:rgba(56, 189, 248, 0.16);
-  --bg-sidebar-active:rgba(185, 28, 28, 0.32);
-  --border-subtle:   rgba(180, 120, 60, 0.24);
-  --border-default:  rgba(185, 28, 28, 0.34);
-  --border-strong:   rgba(2, 132, 199, 0.48);
-  --text-primary:    #1F1716;
-  --text-secondary:  #52403C;
-  --text-muted:      #78635E;
+  --bg-sidebar-active:rgba(185, 28, 28, 0.36);
+  --border-subtle:   rgba(148, 163, 184, 0.34);
+  --border-default:  rgba(185, 28, 28, 0.38);
+  --border-strong:   rgba(2, 132, 199, 0.56);
+  --text-primary:    #18151A;
+  --text-secondary:  #4A4248;
+  --text-muted:      #71666E;
 }
 
 [data-palette="assassins_creed"][data-theme="light"] body,
 [data-palette="assassins_creed"][data-theme="light"] .app-shell {
-  background-color: #F4F2EE;
+  background-color: #F2F4F7;
   background-image: none;
 }
 
@@ -1102,16 +1179,20 @@
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(135deg, rgba(246, 243, 238, 0.84) 0%, rgba(244, 238, 230, 0.72) 52%, rgba(240, 232, 222, 0.76) 100%),
-    url('../assets/assassins-creed-bg.svg') center center / cover no-repeat;
+    linear-gradient(135deg, rgba(244, 247, 250, 0.86) 0%, rgba(246, 242, 236, 0.74) 52%, rgba(242, 235, 226, 0.76) 100%),
+    url('../assets/assassins-creed-bg.jpg') center center / cover no-repeat;
 }
 
+/* Animus geometric lattice subtly etched onto sidebar */
 [data-palette="assassins_creed"] .sidebar {
-  background: rgba(14, 11, 15, 0.86) !important;
+  background:
+    repeating-linear-gradient(60deg, rgba(56, 189, 248, 0.04) 0px, rgba(56, 189, 248, 0.04) 1px, transparent 1px, transparent 22px),
+    repeating-linear-gradient(-60deg, rgba(56, 189, 248, 0.04) 0px, rgba(56, 189, 248, 0.04) 1px, transparent 1px, transparent 22px),
+    rgba(13, 12, 18, 0.88) !important;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-right: 1px solid rgba(185, 28, 28, 0.34);
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.40);
+  border-right: 1.5px solid rgba(185, 28, 28, 0.44);
+  box-shadow: 4px 0 26px rgba(0, 0, 0, 0.44);
 }
 
 [data-palette="assassins_creed"] .card,
@@ -1121,30 +1202,37 @@
 [data-palette="assassins_creed"] .modal-dialog {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(251, 191, 36, 0.16);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.14);
 }
 
 [data-palette="assassins_creed"] .card:hover,
 [data-palette="assassins_creed"] .kpi-card:hover,
 [data-palette="assassins_creed"] .quick-tile:hover {
-  border-color: rgba(56, 189, 248, 0.48);
+  border-color: rgba(56, 189, 248, 0.60);
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(186, 230, 253, 0.28);
 }
 
 [data-palette="assassins_creed"] .welcome-banner {
   background:
-    linear-gradient(105deg, rgba(13, 15, 24, 0.88) 0%, rgba(44, 18, 20, 0.62) 45%, rgba(28, 20, 22, 0.20) 76%, rgba(15, 11, 14, 0.38) 100%),
-    url('../assets/assassins-creed-bg.svg') right 42% / cover no-repeat !important;
-  border: 1px solid rgba(185, 28, 28, 0.50) !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(56, 189, 248, 0.24) !important;
+    repeating-linear-gradient(60deg, rgba(56, 189, 248, 0.045) 0px, rgba(56, 189, 248, 0.045) 1px, transparent 1px, transparent 26px),
+    linear-gradient(105deg, rgba(11, 14, 24, 0.88) 0%, rgba(44, 17, 20, 0.56) 44%, rgba(28, 20, 22, 0.12) 74%, rgba(14, 11, 14, 0.32) 100%),
+    url('../assets/assassins-creed-bg.jpg') right 26% / cover no-repeat !important;
+  border: 1.5px solid rgba(185, 28, 28, 0.58) !important;
+  border-right: 3px solid rgba(56, 189, 248, 0.58) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(251, 191, 36, 0.22) !important;
 }
 
 [data-palette="assassins_creed"] .welcome-banner h1 {
-  color: #FFF7EB;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+  color: #FFF9F0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.82), 0 0 18px rgba(56, 189, 248, 0.22);
 }
 
 [data-palette="assassins_creed"] .welcome-banner p {
-  color: #EADBC8;
+  color: #EFE2D2;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
 }
 
 [data-palette="assassins_creed"] .brand-title,
@@ -1152,29 +1240,34 @@
 [data-palette="assassins_creed"] .page-header h1,
 [data-palette="assassins_creed"] .topbar-title {
   font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 [data-palette="assassins_creed"] .brand-icon {
   background: linear-gradient(135deg, #991B1B 0%, #DC2626 56%, #F59E0B 100%);
-  border: 1px solid rgba(254, 243, 199, 0.45);
-  box-shadow: 0 2px 14px rgba(220, 38, 38, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 2px 16px rgba(220, 38, 38, 0.52);
 }
 
 [data-palette="assassins_creed"] .btn-primary {
-  background: linear-gradient(135deg, #991B1B 0%, #DC2626 58%, #EA580C 100%);
-  border: 1px solid rgba(251, 191, 36, 0.42);
+  background: linear-gradient(135deg, #991B1B 0%, #C81E1E 54%, #DC2626 100%);
+  border: 1px solid rgba(254, 243, 199, 0.50);
   color: #FFFFFF;
-  box-shadow: 0 3px 14px rgba(185, 28, 28, 0.40);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  box-shadow: 0 4px 16px rgba(185, 28, 28, 0.44);
 }
 
 [data-palette="assassins_creed"] .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.09);
-  box-shadow: 0 5px 18px rgba(56, 189, 248, 0.34);
+  filter: brightness(1.10);
+  box-shadow: 0 5px 20px rgba(56, 189, 248, 0.42);
 }
 
 [data-palette="assassins_creed"] .progress-fill {
-  background: linear-gradient(90deg, #991B1B 0%, #DC2626 48%, #F59E0B 78%, #38BDF8 100%) !important;
+  background: linear-gradient(90deg, #991B1B 0%, #DC2626 42%, #F59E0B 72%, #38BDF8 100%) !important;
+}
+
+[data-palette="assassins_creed"] .nav-item.active {
+  background: linear-gradient(90deg, rgba(185, 28, 28, 0.34) 0%, rgba(56, 189, 248, 0.10) 100%);
 }
 
 [data-palette="assassins_creed"] .nav-item.active::before {
@@ -1182,13 +1275,14 @@
 }
 
 [data-palette="assassins_creed"] .nav-badge {
-  background: rgba(56, 189, 248, 0.16);
+  background: rgba(56, 189, 248, 0.18);
   color: #7DD3FC;
-  border: 1px solid rgba(56, 189, 248, 0.32);
+  border: 1px solid rgba(56, 189, 248, 0.40);
 }
 
 [data-palette="assassins_creed"] .user-avatar {
   background: linear-gradient(135deg, #991B1B 0%, #DC2626 56%, #F59E0B 100%);
+  border: 1px solid rgba(254, 243, 199, 0.50);
 }
 
 /* Liquid Glass – Customizable Apple iOS / visionOS Optical Glass Theme (Scoped strictly to data-palette="liquid_glass") */

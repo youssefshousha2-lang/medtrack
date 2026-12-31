@@ -108,7 +108,9 @@
 
   const listeners = new Set();
 
-  // Live Pomodoro & Stopwatch Study Timer State
+  const TIMER_STORAGE_KEY = 'medtrack_timer_state_v2';
+
+  // Live Pomodoro & Stopwatch Study Timer State (Timestamp-anchored, immune to tab sleep)
   const timer = {
     mode: 'pomodoro',         // 'pomodoro' | 'stopwatch'
     phase: 'focus',           // 'focus' | 'short_break' | 'long_break'
@@ -125,7 +127,84 @@
     subjectId: '',
     activity: 'Pomodoro Focus Session',
     intervalId: null,
+    targetEndAt: 0,           // wall-clock ms when current Pomodoro phase finishes
+    stopwatchOriginAt: 0,     // wall-clock ms anchor for stopwatch
+    lastSyncAt: 0,            // wall-clock ms of last focus delta accounting
+    completing: false,
   };
+
+  function persistTimerState() {
+    try {
+      global.localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify({
+        mode: timer.mode,
+        phase: timer.phase,
+        focusMinutes: timer.focusMinutes,
+        shortBreakMinutes: timer.shortBreakMinutes,
+        longBreakMinutes: timer.longBreakMinutes,
+        remainingSeconds: timer.remainingSeconds,
+        totalPhaseSeconds: timer.totalPhaseSeconds,
+        elapsedFocusSeconds: timer.elapsedFocusSeconds,
+        completedPomodoros: timer.completedPomodoros,
+        soundEnabled: timer.soundEnabled,
+        running: timer.running,
+        seconds: timer.seconds,
+        subjectId: timer.subjectId,
+        activity: timer.activity,
+        targetEndAt: timer.targetEndAt,
+        stopwatchOriginAt: timer.stopwatchOriginAt,
+        lastSyncAt: timer.lastSyncAt,
+      }));
+    } catch (_) {}
+  }
+
+  function restoreTimerState() {
+    try {
+      const raw = global.localStorage.getItem(TIMER_STORAGE_KEY);
+      if (!raw) return;
+      const s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return;
+      timer.mode = s.mode === 'stopwatch' ? 'stopwatch' : 'pomodoro';
+      timer.phase = ['focus', 'short_break', 'long_break'].includes(s.phase) ? s.phase : 'focus';
+      timer.focusMinutes = Math.max(1, Math.min(180, Number(s.focusMinutes) || 25));
+      timer.shortBreakMinutes = Math.max(1, Math.min(60, Number(s.shortBreakMinutes) || 5));
+      timer.longBreakMinutes = Math.max(1, Math.min(60, Number(s.longBreakMinutes) || 15));
+      timer.totalPhaseSeconds = Math.max(60, Number(s.totalPhaseSeconds) || getPhaseDurationSeconds(timer.phase));
+      timer.remainingSeconds = Math.max(0, Math.min(timer.totalPhaseSeconds, Number(s.remainingSeconds ?? timer.totalPhaseSeconds)));
+      timer.elapsedFocusSeconds = Math.max(0, Number(s.elapsedFocusSeconds) || 0);
+      timer.completedPomodoros = Math.max(0, Number(s.completedPomodoros) || 0);
+      timer.soundEnabled = s.soundEnabled !== false;
+      timer.seconds = Math.max(0, Number(s.seconds) || 0);
+      timer.subjectId = String(s.subjectId || '');
+      timer.activity = String(s.activity || 'Pomodoro Focus Session');
+      timer.targetEndAt = Number(s.targetEndAt) || 0;
+      timer.stopwatchOriginAt = Number(s.stopwatchOriginAt) || 0;
+      timer.lastSyncAt = Number(s.lastSyncAt) || Date.now();
+      if (s.running) {
+        if (timer.mode === 'pomodoro' && timer.targetEndAt > Date.now()) {
+          timer.remainingSeconds = Math.max(1, Math.ceil((timer.targetEndAt - Date.now()) / 1000));
+          timer.running = false;
+          startTimer(timer.subjectId);
+        } else if (timer.mode === 'pomodoro' && timer.targetEndAt > 0 && timer.targetEndAt <= Date.now()) {
+          timer.remainingSeconds = 0;
+          timer.running = false;
+          timer.targetEndAt = 0;
+          persistTimerState();
+        } else if (timer.mode === 'stopwatch' && timer.stopwatchOriginAt > 0) {
+          timer.seconds = Math.max(0, Math.floor((Date.now() - timer.stopwatchOriginAt) / 1000));
+          timer.running = false;
+          startTimer(timer.subjectId);
+        }
+      }
+    } catch (_) {}
+  }
+
+  function sendTimerNotification(title, body) {
+    try {
+      if ('Notification' in global && global.Notification.permission === 'granted') {
+        new global.Notification(title, { body, icon: 'assets/icon-192.png', silent: false });
+      }
+    } catch (_) {}
+  }
 
   function hexToRgb(hex) {
     const clean = String(hex || '').replace('#', '').trim();
@@ -383,7 +462,7 @@
     return saveItem('studyLogs', entry);
   }
 
-  // Pomodoro & Stopwatch Timer Controls
+  // Pomodoro & Stopwatch Timer Controls (Wall-Clock Synced – Never Stalls in Background Tabs)
   function getPhaseDurationSeconds(phase) {
     if (phase === 'short_break') return Math.max(1, Number(timer.shortBreakMinutes || 5)) * 60;
     if (phase === 'long_break') return Math.max(1, Number(timer.longBreakMinutes || 15)) * 60;
@@ -399,6 +478,7 @@
         timer.remainingSeconds = timer.totalPhaseSeconds;
       }
     }
+    persistTimerState();
     emit('timer');
   }
 
@@ -412,6 +492,7 @@
     timer.totalPhaseSeconds = getPhaseDurationSeconds('focus');
     timer.remainingSeconds = timer.totalPhaseSeconds;
     timer.elapsedFocusSeconds = 0;
+    persistTimerState();
     emit('timer');
   }
 
@@ -422,65 +503,129 @@
     timer.totalPhaseSeconds = getPhaseDurationSeconds(phase);
     timer.remainingSeconds = timer.totalPhaseSeconds;
     if (phase === 'focus') timer.elapsedFocusSeconds = 0;
+    persistTimerState();
     emit('timer');
   }
 
   async function handlePomodoroComplete() {
-    pauseTimer();
-    playChime();
-    if (timer.phase === 'focus') {
-      const minsLogged = Math.max(1, Math.round(timer.totalPhaseSeconds / 60));
-      timer.completedPomodoros += 1;
-      timer.elapsedFocusSeconds = 0;
-      await logStudySession({
-        minutes: minsLogged,
-        subjectId: timer.subjectId,
-        activity: `${timer.activity || 'Pomodoro Focus'} (${minsLogged}m)`,
-      });
-      const nextPhase = timer.completedPomodoros % 4 === 0 ? 'long_break' : 'short_break';
-      timer.phase = nextPhase;
-      timer.totalPhaseSeconds = getPhaseDurationSeconds(nextPhase);
-      timer.remainingSeconds = timer.totalPhaseSeconds;
-      MedTrack.Utils.toast(`Pomodoro #${timer.completedPomodoros} complete! Logged ${minsLogged}m — time for a ${nextPhase === 'long_break' ? 'Long Break' : 'Short Break'}!`, 'success', 5000);
-    } else {
-      timer.phase = 'focus';
-      timer.totalPhaseSeconds = getPhaseDurationSeconds('focus');
-      timer.remainingSeconds = timer.totalPhaseSeconds;
-      MedTrack.Utils.toast('Break finished! Ready for your next Pomodoro focus block.', 'info', 4500);
+    if (timer.completing) return;
+    timer.completing = true;
+    try {
+      pauseTimer();
+      playChime();
+      if (timer.phase === 'focus') {
+        const minsLogged = Math.max(1, Math.round(timer.totalPhaseSeconds / 60));
+        timer.completedPomodoros += 1;
+        timer.elapsedFocusSeconds = 0;
+        try {
+          await logStudySession({
+            minutes: minsLogged,
+            subjectId: timer.subjectId,
+            activity: `${timer.activity || 'Pomodoro Focus'} (${minsLogged}m)`,
+          });
+        } catch (err) {
+          console.error('Timer auto-log error:', err);
+        }
+        const nextPhase = timer.completedPomodoros % 4 === 0 ? 'long_break' : 'short_break';
+        timer.phase = nextPhase;
+        timer.totalPhaseSeconds = getPhaseDurationSeconds(nextPhase);
+        timer.remainingSeconds = timer.totalPhaseSeconds;
+        const msg = `Pomodoro #${timer.completedPomodoros} complete! Logged ${minsLogged}m — time for a ${nextPhase === 'long_break' ? 'Long Break' : 'Short Break'}!`;
+        MedTrack.Utils.toast(msg, 'success', 5500);
+        sendTimerNotification('MEDTRACK Pomodoro Complete', msg);
+      } else {
+        timer.phase = 'focus';
+        timer.totalPhaseSeconds = getPhaseDurationSeconds('focus');
+        timer.remainingSeconds = timer.totalPhaseSeconds;
+        const msg = 'Break finished! Ready for your next Pomodoro focus block.';
+        MedTrack.Utils.toast(msg, 'info', 4500);
+        sendTimerNotification('MEDTRACK Break Finished', msg);
+      }
+      persistTimerState();
+      emit('timer');
+    } finally {
+      timer.completing = false;
     }
-    emit('timer');
+  }
+
+  function syncTimerClock() {
+    if (!timer.running || timer.completing) return;
+    const now = Date.now();
+    if (timer.mode === 'pomodoro') {
+      if (!timer.targetEndAt) {
+        timer.targetEndAt = now + Math.max(1, timer.remainingSeconds) * 1000;
+      }
+      const nextRem = Math.max(0, Math.ceil((timer.targetEndAt - now) / 1000));
+      if (timer.phase === 'focus' && timer.lastSyncAt > 0) {
+        const elapsedDelta = Math.max(0, Math.floor((now - timer.lastSyncAt) / 1000));
+        if (elapsedDelta > 0) {
+          timer.elapsedFocusSeconds = Math.min(timer.totalPhaseSeconds, timer.elapsedFocusSeconds + elapsedDelta);
+          timer.lastSyncAt += elapsedDelta * 1000;
+        }
+      }
+      if (nextRem !== timer.remainingSeconds) {
+        timer.remainingSeconds = nextRem;
+        persistTimerState();
+        emit('timer');
+      }
+      if (timer.remainingSeconds <= 0) {
+        handlePomodoroComplete();
+      }
+    } else {
+      if (!timer.stopwatchOriginAt) {
+        timer.stopwatchOriginAt = now - timer.seconds * 1000;
+      }
+      const nextSec = Math.max(0, Math.floor((now - timer.stopwatchOriginAt) / 1000));
+      if (nextSec !== timer.seconds) {
+        timer.seconds = nextSec;
+        persistTimerState();
+        emit('timer');
+      }
+    }
   }
 
   function startTimer(subjectId) {
     if (subjectId !== undefined) timer.subjectId = subjectId;
-    if (timer.running) return;
+    if (timer.running) {
+      syncTimerClock();
+      return;
+    }
     if (timer.mode === 'pomodoro' && timer.remainingSeconds <= 0) {
       timer.totalPhaseSeconds = getPhaseDurationSeconds(timer.phase);
       timer.remainingSeconds = timer.totalPhaseSeconds;
     }
+    const now = Date.now();
+    if (timer.mode === 'pomodoro') {
+      timer.targetEndAt = now + timer.remainingSeconds * 1000;
+      timer.lastSyncAt = now;
+    } else {
+      timer.stopwatchOriginAt = now - timer.seconds * 1000;
+    }
     timer.running = true;
-    timer.intervalId = setInterval(() => {
-      if (timer.mode === 'pomodoro') {
-        timer.remainingSeconds = Math.max(0, timer.remainingSeconds - 1);
-        if (timer.phase === 'focus') timer.elapsedFocusSeconds += 1;
-        emit('timer');
-        if (timer.remainingSeconds <= 0) {
-          handlePomodoroComplete();
-        }
-      } else {
-        timer.seconds += 1;
-        emit('timer');
+    if (timer.intervalId) clearInterval(timer.intervalId);
+    // 250ms wall-clock check ensures crisp zero-drift transitions
+    timer.intervalId = setInterval(syncTimerClock, 250);
+    // Gently request notification permission once on user Start click
+    try {
+      if ('Notification' in global && global.Notification.permission === 'default') {
+        global.Notification.requestPermission().catch(() => {});
       }
-    }, 1000);
+    } catch (_) {}
+    persistTimerState();
     emit('timer');
   }
 
   function pauseTimer() {
+    if (timer.running) syncTimerClock();
     timer.running = false;
+    timer.targetEndAt = 0;
+    timer.stopwatchOriginAt = 0;
+    timer.lastSyncAt = 0;
     if (timer.intervalId) {
       clearInterval(timer.intervalId);
       timer.intervalId = null;
     }
+    persistTimerState();
     emit('timer');
   }
 
@@ -495,6 +640,7 @@
       timer.totalPhaseSeconds = getPhaseDurationSeconds(timer.phase);
       timer.remainingSeconds = timer.totalPhaseSeconds;
     }
+    persistTimerState();
     emit('timer');
     if (hadSeconds) {
       await logStudySession({ minutes: mins, subjectId: timer.subjectId, activity });
@@ -511,7 +657,23 @@
       timer.totalPhaseSeconds = getPhaseDurationSeconds(timer.phase);
       timer.remainingSeconds = timer.totalPhaseSeconds;
     }
+    persistTimerState();
     emit('timer');
+  }
+
+  // Immediately re-sync wall clock when returning from another app/tab or waking PC/iPhone
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && timer.running) syncTimerClock();
+    });
+  }
+  if (typeof global !== 'undefined' && global.addEventListener) {
+    global.addEventListener('focus', () => {
+      if (timer.running) syncTimerClock();
+    });
+    global.addEventListener('pageshow', () => {
+      if (timer.running) syncTimerClock();
+    });
   }
 
   // Lookup Helpers
@@ -806,6 +968,9 @@
     pauseTimer,
     stopAndSaveTimer,
     resetTimer,
+    syncTimerClock,
+    restoreTimerState,
+    persistTimerState,
     getSubject,
     getTopic,
     getMetrics,

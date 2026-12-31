@@ -635,7 +635,8 @@
     padding: 5px 8px;
     font-size: 11px;
   }
-  .sync-pill {
+  .sync-pill,
+  #study-timer-pip-btn {
     display: none;
   }
   .topbar-title {

@@ -243,12 +243,259 @@
     });
   }
 
+  // Floating Always-On-Top Picture-in-Picture Pomodoro (Document PiP + Canvas Video PiP fallback for Safari/iPhone)
+  let pipDocWin = null;
+  let pipVideoEl = null;
+  let pipCanvasEl = null;
+  let pipVideoLoopId = null;
+
+  function renderPipCanvasFrame() {
+    if (!pipCanvasEl) return;
+    const ctx = pipCanvasEl.getContext('2d');
+    if (!ctx) return;
+    const state = MedTrack.State;
+    state.syncTimerClock();
+    const t = state.timer;
+    const { formatTimer } = MedTrack.Utils;
+    const w = pipCanvasEl.width;
+    const h = pipCanvasEl.height;
+
+    const cs = getComputedStyle(document.documentElement);
+    const accent = (cs.getPropertyValue('--accent-primary') || '#14B8A6').trim();
+
+    // Rich dark glass backdrop
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#0B1220');
+    grad.addColorStop(1, '#16213A');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle accent top glow bar
+    ctx.fillStyle = t.mode === 'pomodoro' && t.phase !== 'focus' ? '#10B981' : accent;
+    ctx.fillRect(0, 0, w, 6);
+
+    // Progress Ring
+    const cx = 84;
+    const cy = h / 2 + 2;
+    const r = 46;
+    let frac = 1;
+    if (t.mode === 'pomodoro') {
+      frac = t.totalPhaseSeconds > 0 ? (t.remainingSeconds / t.totalPhaseSeconds) : 1;
+    } else {
+      frac = ((t.seconds % 3600) / 3600) || 0.05;
+    }
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+    ctx.lineWidth = 8;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, Math.min(1, frac)));
+    ctx.strokeStyle = t.mode === 'pomodoro' && t.phase !== 'focus' ? '#34D399' : accent;
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // Status inside ring
+    ctx.fillStyle = t.running ? '#34D399' : '#94A3B8';
+    ctx.font = 'bold 13px system-ui, -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(t.running ? 'LIVE' : 'PAUSED', cx, cy);
+
+    // Time & Phase text on right
+    const phaseTitle = t.mode === 'pomodoro'
+      ? (t.phase === 'focus' ? 'POMODORO FOCUS' : (t.phase === 'long_break' ? 'LONG BREAK' : 'SHORT BREAK'))
+      : 'STUDY STOPWATCH';
+    const timeStr = formatTimer(t.mode === 'pomodoro' ? t.remainingSeconds : t.seconds);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 13px system-ui, -apple-system, sans-serif';
+    ctx.fillText(phaseTitle, 152, cy - 34);
+
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = 'bold 52px system-ui, -apple-system, sans-serif';
+    ctx.fillText(timeStr, 150, cy + 6);
+
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = '500 13px system-ui, -apple-system, sans-serif';
+    ctx.fillText(`Completed: ${t.completedPomodoros}  •  MEDTRACK`, 152, cy + 44);
+  }
+
+  function updateFloatingPipUI() {
+    const state = MedTrack.State;
+    const t = state.timer;
+    const { formatTimer } = MedTrack.Utils;
+
+    if (pipDocWin && !pipDocWin.closed) {
+      const doc = pipDocWin.document;
+      const clock = doc.getElementById('pip-clock');
+      const phase = doc.getElementById('pip-phase');
+      const bar = doc.getElementById('pip-bar');
+      const btn = doc.getElementById('pip-toggle');
+      const cnt = doc.getElementById('pip-count');
+      const dot = doc.getElementById('pip-dot');
+      if (clock) clock.textContent = formatTimer(t.mode === 'pomodoro' ? t.remainingSeconds : t.seconds);
+      if (phase) {
+        phase.textContent = t.mode === 'pomodoro'
+          ? (t.phase === 'focus' ? 'Focus Session' : (t.phase === 'long_break' ? 'Long Break' : 'Short Break'))
+          : 'Stopwatch';
+      }
+      if (bar) {
+        let pct = 100;
+        if (t.mode === 'pomodoro') {
+          pct = t.totalPhaseSeconds > 0 ? Math.round((t.remainingSeconds / t.totalPhaseSeconds) * 100) : 100;
+        } else {
+          pct = Math.round(((t.seconds % 3600) / 3600) * 100);
+        }
+        bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      }
+      if (btn) btn.textContent = t.running ? 'Pause' : 'Start';
+      if (cnt) cnt.textContent = `Done: ${t.completedPomodoros}`;
+      if (dot) dot.style.background = t.running ? '#34D399' : '#94A3B8';
+    }
+    if (pipCanvasEl && document.pictureInPictureElement === pipVideoEl) {
+      renderPipCanvasFrame();
+    }
+  }
+
+  async function openFloatingPomodoro() {
+    const state = MedTrack.State;
+    const { toast } = MedTrack.Utils;
+
+    // 1. Modern Chrome / Edge Interactive Document Picture-in-Picture (Always on Top over ALL apps!)
+    if ('documentPictureInPicture' in global && global.documentPictureInPicture && global.documentPictureInPicture.requestWindow) {
+      try {
+        if (pipDocWin && !pipDocWin.closed) {
+          pipDocWin.focus();
+          return;
+        }
+        const win = await global.documentPictureInPicture.requestWindow({ width: 310, height: 174 });
+        pipDocWin = win;
+        const cs = getComputedStyle(document.documentElement);
+        const accent = (cs.getPropertyValue('--accent-primary') || '#14B8A6').trim();
+
+        win.document.title = 'MEDTRACK Pomodoro';
+        win.document.body.style.cssText = 'margin:0;padding:12px 14px;background:linear-gradient(145deg,#0B1120,#151F36);color:#F8FAFC;font-family:Inter,system-ui,-apple-system,sans-serif;user-select:none;overflow:hidden;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;';
+        win.document.body.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:0.04em;color:#CBD5E1;text-transform:uppercase;">
+              <span id="pip-dot" style="width:8px;height:8px;border-radius:99px;background:#34D399;display:inline-block;"></span>
+              <span id="pip-phase">Focus Session</span>
+            </div>
+            <span id="pip-count" style="font-size:11px;font-weight:600;color:#94A3B8;background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:99px;">Done: 0</span>
+          </div>
+          <div style="text-align:center;margin:2px 0;">
+            <div id="pip-clock" style="font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:0.02em;line-height:1.05;color:#FFFFFF;">25:00</div>
+            <div style="height:5px;background:rgba(255,255,255,0.12);border-radius:99px;overflow:hidden;margin-top:8px;">
+              <div id="pip-bar" style="height:100%;width:100%;background:${accent};border-radius:99px;transition:width 240ms linear;"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;justify-content:center;">
+            <button id="pip-toggle" style="flex:1;padding:7px 10px;border:none;border-radius:8px;background:${accent};color:#FFFFFF;font-weight:700;font-size:12.5px;cursor:pointer;">Start</button>
+            <button id="pip-phase-btn" style="padding:7px 10px;border:1px solid rgba(255,255,255,0.18);border-radius:8px;background:rgba(255,255,255,0.08);color:#E2E8F0;font-weight:600;font-size:12px;cursor:pointer;" title="Switch Focus / Break">Break</button>
+            <button id="pip-reset" style="padding:7px 10px;border:1px solid rgba(255,255,255,0.18);border-radius:8px;background:rgba(255,255,255,0.08);color:#E2E8F0;font-weight:600;font-size:12px;cursor:pointer;">Reset</button>
+          </div>
+        `;
+
+        win.document.getElementById('pip-toggle').addEventListener('click', () => {
+          if (state.timer.running) state.pauseTimer();
+          else state.startTimer(state.timer.subjectId);
+          updateFloatingPipUI();
+        });
+        win.document.getElementById('pip-reset').addEventListener('click', () => {
+          state.resetTimer();
+          updateFloatingPipUI();
+        });
+        win.document.getElementById('pip-phase-btn').addEventListener('click', () => {
+          const next = state.timer.phase === 'focus' ? 'short_break' : 'focus';
+          state.switchPomodoroPhase(next);
+          updateFloatingPipUI();
+        });
+
+        // Keep wall clock ticking smoothly inside the always-on-top window even if main tab is minimized
+        const pipTick = win.setInterval(() => {
+          state.syncTimerClock();
+          updateFloatingPipUI();
+        }, 250);
+        win.addEventListener('pagehide', () => {
+          win.clearInterval(pipTick);
+          pipDocWin = null;
+        });
+
+        updateFloatingPipUI();
+        toast('Floating Pomodoro pinned! Stays on top over all apps.', 'success');
+        return;
+      } catch (err) {
+        console.warn('Document PiP fallback:', err);
+      }
+    }
+
+    // 2. Universal Canvas Video Picture-in-Picture Fallback (Safari / iPhone / Firefox / older browsers)
+    try {
+      if (!pipCanvasEl) {
+        pipCanvasEl = document.createElement('canvas');
+        pipCanvasEl.width = 460;
+        pipCanvasEl.height = 170;
+      }
+      renderPipCanvasFrame();
+      if (!pipVideoEl) {
+        pipVideoEl = document.createElement('video');
+        pipVideoEl.muted = true;
+        pipVideoEl.playsInline = true;
+        pipVideoEl.setAttribute('playsinline', '');
+        pipVideoEl.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;right:0;';
+        document.body.appendChild(pipVideoEl);
+      }
+      if (!pipVideoEl.srcObject && pipCanvasEl.captureStream) {
+        pipVideoEl.srcObject = pipCanvasEl.captureStream(2);
+      }
+      await pipVideoEl.play();
+      if (pipVideoLoopId) clearInterval(pipVideoLoopId);
+      pipVideoLoopId = setInterval(() => {
+        state.syncTimerClock();
+        renderPipCanvasFrame();
+      }, 500);
+      pipVideoEl.addEventListener('leavepictureinpicture', () => {
+        if (pipVideoLoopId) { clearInterval(pipVideoLoopId); pipVideoLoopId = null; }
+      }, { once: true });
+
+      if (pipVideoEl.requestPictureInPicture) {
+        await pipVideoEl.requestPictureInPicture();
+        toast('Floating Picture-in-Picture Pomodoro active!', 'success');
+        return;
+      } else if (pipVideoEl.webkitSupportsPresentationMode && pipVideoEl.webkitSetPresentationMode) {
+        pipVideoEl.webkitSetPresentationMode('picture-in-picture');
+        toast('Floating Picture-in-Picture Pomodoro active!', 'success');
+        return;
+      }
+    } catch (err) {
+      console.warn('Video PiP fallback failed:', err);
+    }
+
+    // 3. Final Pop-out Mini Window Fallback
+    const popup = global.open('', 'medtrack_pomodoro_popup', 'width=320,height=190,resizable=yes');
+    if (popup) {
+      pipDocWin = popup;
+      popup.document.title = 'MEDTRACK Pomodoro';
+      popup.document.body.style.cssText = 'margin:0;padding:14px;background:#0B1120;color:#F8FAFC;font-family:system-ui,sans-serif;text-align:center;';
+      popup.document.body.innerHTML = `<div id="pip-phase" style="font-size:12px;color:#94A3B8;margin-bottom:6px;">Focus Session</div><div id="pip-clock" style="font-size:44px;font-weight:800;">25:00</div><div style="margin-top:10px;display:flex;gap:8px;justify-content:center;"><button id="pip-toggle" style="padding:7px 14px;border:none;border-radius:8px;background:#14B8A6;color:#fff;font-weight:700;cursor:pointer;">Start</button><button id="pip-reset" style="padding:7px 14px;border:1px solid #334155;border-radius:8px;background:#1E293B;color:#fff;cursor:pointer;">Reset</button></div>`;
+      popup.document.getElementById('pip-toggle').addEventListener('click', () => {
+        if (state.timer.running) state.pauseTimer(); else state.startTimer(state.timer.subjectId);
+      });
+      popup.document.getElementById('pip-reset').addEventListener('click', () => state.resetTimer());
+      updateFloatingPipUI();
+    } else {
+      toast('Allow pop-ups or Picture-in-Picture to float the Pomodoro timer outside the app.', 'info');
+    }
+  }
+
   function updateTimerPill() {
     const timerBtn = document.getElementById('study-timer-pill');
-    if (!timerBtn) return;
     const t = MedTrack.State.timer;
     const { formatTimer } = MedTrack.Utils;
-    timerBtn.classList.toggle('running', t.running);
     let label = 'Pomodoro';
     if (t.mode === 'pomodoro') {
       const phaseLbl = t.phase === 'focus' ? 'Focus' : (t.phase === 'long_break' ? 'Long Break' : 'Break');
@@ -258,7 +505,19 @@
     } else {
       label = t.seconds > 0 || t.running ? formatTimer(t.seconds) : 'Stopwatch';
     }
-    timerBtn.innerHTML = `<span class="timer-dot"></span><span class="tabular-nums">${label}</span>`;
+    if (timerBtn) {
+      timerBtn.classList.toggle('running', t.running);
+      timerBtn.innerHTML = `<span class="timer-dot"></span><span class="tabular-nums">${label}</span>`;
+    }
+    // Live browser tab / taskbar countdown so you see Pomodoro even outside MEDTRACK
+    if (t.running) {
+      const clockStr = formatTimer(t.mode === 'pomodoro' ? t.remainingSeconds : t.seconds);
+      const shortPhase = t.mode === 'pomodoro' ? (t.phase === 'focus' ? 'Focus' : 'Break') : 'Study';
+      document.title = `${clockStr} • ${shortPhase} – MEDTRACK`;
+    } else if (document.title !== 'MEDTRACK – My Medical Study Hub') {
+      document.title = 'MEDTRACK – My Medical Study Hub';
+    }
+    updateFloatingPipUI();
   }
 
   // Pomodoro & Stopwatch Study Timer Modal
@@ -354,6 +613,14 @@
         <button type="button" class="btn btn-primary" id="tm-start-pause" style="min-width:120px;">${t.running ? 'Pause' : 'Start'}</button>
         <button type="button" class="btn btn-navy" id="tm-save-log">Finish & Log</button>
         <button type="button" class="btn btn-secondary" id="tm-reset">Reset</button>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:6px;align-items:center;">
+        <button type="button" class="btn btn-secondary btn-sm" id="tm-float-pip" style="width:100%;justify-content:center;">
+          ${icon('arrowRight', 14)} Float Outside App (Always-on-Top Mini Timer)
+        </button>
+        <div style="font-size:11px;color:var(--text-muted);text-align:center;">
+          Pins a floating mini Pomodoro over PDFs, slides, YouTube & other apps (also runs live in your browser tab title).
+        </div>
       </div>
     `;
 
@@ -472,6 +739,11 @@
       state.resetTimer();
       syncUI();
     });
+
+    const pipBtn = dlg.querySelector('#tm-float-pip');
+    if (pipBtn) {
+      pipBtn.addEventListener('click', () => openFloatingPomodoro());
+    }
 
     dlg.querySelector('#tm-save-log').addEventListener('click', async () => {
       state.timer.subjectId = dlg.querySelector('#tm-subject').value;
@@ -997,6 +1269,7 @@
     if (snap && snap.stores) {
       await MedTrack.DB.importAll(snap);
       await MedTrack.State.loadAll();
+    MedTrack.State.restoreTimerState();
     } else if (user) {
       await MedTrack.State.saveItem('settings', Object.assign({}, MedTrack.State.data.settings, {
         studentName: user.name,
@@ -1078,6 +1351,7 @@
     }
 
     await MedTrack.State.loadAll();
+    MedTrack.State.restoreTimerState();
 
     // Shell Event Bindings
     const shell = document.getElementById('app-shell');
@@ -1098,6 +1372,8 @@
 
     document.getElementById('color-theme-btn').addEventListener('click', openColorThemeModal);
     document.getElementById('study-timer-pill').addEventListener('click', openStudyTimerModal);
+    const pipTopBtn = document.getElementById('study-timer-pip-btn');
+    if (pipTopBtn) pipTopBtn.addEventListener('click', openFloatingPomodoro);
     document.getElementById('sync-status-pill').addEventListener('click', () => navigate('settings'));
     document.getElementById('sidebar-user-btn').addEventListener('click', () => openAuthModal(() => navigate(currentRoute)));
 
@@ -1137,6 +1413,7 @@
     openModal,
     confirm,
     openStudyTimerModal,
+    openFloatingPomodoro,
     openColorThemeModal,
     openLogStudyModal,
     openAuthModal,

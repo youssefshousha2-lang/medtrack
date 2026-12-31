@@ -1,5 +1,5 @@
 /* MEDTRACK Offline PWA Service Worker (iPhone, Android, iPad & Desktop) */
-const CACHE_NAME = 'medtrack-pwa-v5';
+const CACHE_NAME = 'medtrack-pwa-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -31,9 +31,9 @@ const CORE_ASSETS = [
   './assets/crimson-desert-bg.jpg',
   './assets/avatar-airbender-bg.jpg',
   './assets/winter-frost-bg.jpg',
-  './assets/harry-potter-bg.svg',
-  './assets/cyberpunk-bg.svg',
-  './assets/assassins-creed-bg.svg',
+  './assets/harry-potter-bg.jpg',
+  './assets/cyberpunk-bg.jpg',
+  './assets/assassins-creed-bg.jpg',
   './templates/template_fom_scu.json',
   './bundled-decks/index.json'
 ];
