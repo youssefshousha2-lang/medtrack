@@ -68,7 +68,8 @@
       const commentLen = view.getUint16(ptr + 32, true);
       const localHeaderOff = view.getUint32(ptr + 42, true);
       const name = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
-      entries[name] = { name, method, compSize, uncompSize, localHeaderOff };
+      const normName = name.replace(/\\/g, '/').replace(/^\/+/, '').toLowerCase();
+      entries[normName] = { name: normName, method, compSize, uncompSize, localHeaderOff };
       ptr += 46 + nameLen + extraLen + commentLen;
     }
     return entries;
@@ -157,7 +158,8 @@
   async function extractDocxText(arrayBuffer) {
     const bytes = new Uint8Array(arrayBuffer);
     const entries = findZipCentralEntries(bytes);
-    const docEntry = entries['word/document.xml'];
+    const docEntry = entries['word/document.xml']
+      || Object.keys(entries).map((k) => entries[k]).find((e) => /(?:^|\/)document\.xml$/.test(e.name));
     if (!docEntry) throw new Error('word/document.xml not found — please upload a valid .docx Word document.');
     const xmlStr = await readZipEntryText(bytes, docEntry);
     return extractTextFromWordXml(xmlStr);
