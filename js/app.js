@@ -1159,7 +1159,7 @@
         ${welcomeMode ? `
           <div style="margin-bottom:14px;padding:11px 13px;border-radius:var(--radius-sm);background:var(--accent-primary-soft);border:1px solid var(--accent-primary);font-size:12.5px;line-height:1.5;color:var(--text-primary);">
             <strong>Welcome to MEDTRACK — FOM-SCU 5th Year!</strong><br/>
-            Create your account once so your tasks, 290 MCQs, 105 flashcards &amp; 13 OSCE decks save permanently on this PC — you'll stay logged in automatically every time you open the app.
+            Create your account once so your tasks, 290 MCQs &amp; 13 HTML flashcard decks save permanently on this PC — you'll stay logged in automatically every time you open the app.
           </div>
         ` : ''}
         ${nonDemoProfiles.length ? `
