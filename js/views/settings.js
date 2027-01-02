@@ -85,6 +85,7 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-navy btn-sm" id="st-open-auth">${icon('user', 14)} ${sync.user ? 'Switch / Manage Account' : 'Sign In / Create Account'}</button>
               ${sync.serverAvailable ? `<button class="btn btn-secondary btn-sm" id="st-sync-now">${icon('refresh', 14)} Sync to Disk Now</button>` : ''}
+              ${sync.serverAvailable ? `<button class="btn btn-secondary btn-sm" id="st-check-update">${icon('download', 14)} Check for App Updates</button>` : ''}
               ${sync.user ? `<button class="btn btn-secondary btn-sm" id="st-logout-btn">Sign Out</button>` : ''}
             </div>
 
@@ -196,6 +197,29 @@
         const ok = await MedTrack.Sync.pushToServer();
         MedTrack.Utils.toast(ok ? 'Synced database to local server disk!' : 'Sync failed — check server status.', ok ? 'success' : 'error');
         render(container);
+      });
+    }
+
+    const checkUpdBtn = container.querySelector('#st-check-update');
+    if (checkUpdBtn) {
+      checkUpdBtn.addEventListener('click', async () => {
+        checkUpdBtn.disabled = true;
+        try {
+          const res = await fetch('/api/update/check', { method: 'POST' });
+          const info = await res.json();
+          if (info && info.updateApplied) {
+            MedTrack.Utils.toast(`Updated to v${info.latestVersion}! Reloading...`, 'success');
+            setTimeout(() => window.location.reload(), 1200);
+          } else if (info && info.lastError) {
+            MedTrack.Utils.toast(`Update check offline: ${info.lastError}`, 'info');
+          } else {
+            MedTrack.Utils.toast(`You are on the latest version (v${(info && info.currentVersion) || '10'})!`, 'success');
+          }
+        } catch (_) {
+          MedTrack.Utils.toast('Could not reach update server right now.', 'info');
+        } finally {
+          checkUpdBtn.disabled = false;
+        }
       });
     }
 

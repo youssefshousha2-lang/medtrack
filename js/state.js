@@ -28,9 +28,9 @@
       dailyGoalHours: 3.5,
       weeklyGoalHours: 24,
       theme: 'light',
-      colorPreset: 'teal_navy',
-      customAccent: '#0D9488',
-      customSidebar: '#0F2544',
+      colorPreset: 'editorial_warm',
+      customAccent: '#9796AA',
+      customSidebar: '#ECE5D8',
       liquidBackdrop: 'aurora',
       liquidTint: '#38BDF8',
       liquidTint2: '#A855F7',
@@ -45,7 +45,8 @@
   };
 
   const COLOR_PRESETS = [
-    { id: 'teal_navy',      name: 'Clinical Teal & Navy', accent: '#0D9488', sidebar: '#0F2544', darkSidebar: '#09101D' },
+    { id: 'editorial_warm',   name: 'Editorial Warm',       accent: '#9796AA', sidebar: '#ECE5D8', darkSidebar: '#140F0C', swatch: 'linear-gradient(135deg, #ECE5D8 0%, #F8F4ED 35%, #9796AA 68%, #22150D 100%)' },
+    { id: 'teal_navy',        name: 'Clinical Teal & Navy', accent: '#0D9488', sidebar: '#0F2544', darkSidebar: '#09101D' },
     { id: 'gta',            name: 'GTA',                  accent: '#EC4899', sidebar: '#151026', darkSidebar: '#0E0B1A', swatch: 'linear-gradient(135deg, #254EDB 0%, #7C3AED 36%, #EC4899 70%, #F97316 100%)' },
     { id: 'crimson_desert',   name: 'Crimson Desert',       accent: '#C84B31', sidebar: '#1C1410', darkSidebar: '#120D0A', swatch: 'linear-gradient(135deg, #1F262E 0%, #7F1D1D 38%, #C84B31 72%, #D4A152 100%)' },
     { id: 'avatar_airbender', name: 'Avatar: Airbender',    accent: '#0EA5E9', sidebar: '#0D2235', darkSidebar: '#081523', swatch: 'linear-gradient(135deg, #0284C7 0%, #22D3EE 36%, #10B981 64%, #F59E0B 100%)' },
@@ -296,11 +297,11 @@
   function applyColorPalette(settings, themeOverride) {
     const root = document.documentElement;
     const isDark = (themeOverride || (settings && settings.theme)) === 'dark';
-    const presetId = (settings && settings.colorPreset) || 'teal_navy';
+    const presetId = (settings && settings.colorPreset) || 'editorial_warm';
     root.setAttribute('data-palette', presetId);
 
-    let accent = '#0D9488';
-    let sidebar = isDark ? '#09101D' : '#0F2544';
+    let accent = '#9796AA';
+    let sidebar = isDark ? '#140F0C' : '#ECE5D8';
 
     if (presetId === 'custom') {
       accent = (settings && settings.customAccent) || '#0D9488';
@@ -374,10 +375,17 @@
     root.style.setProperty('--teal-50', `rgba(${r}, ${g}, ${b}, ${isDark ? 0.13 : 0.08})`);
     root.style.setProperty('--teal-100', `rgba(${r}, ${g}, ${b}, ${isDark ? 0.24 : 0.18})`);
 
-    root.style.setProperty('--bg-sidebar', sidebar);
-    root.style.setProperty('--bg-sidebar-hover', sidebarHover);
-    root.style.setProperty('--bg-sidebar-active', sidebarActive);
-    root.style.setProperty('--navy-900', sidebar);
+    if (presetId === 'editorial_warm') {
+      root.style.setProperty('--bg-sidebar', isDark ? '#140F0C' : '#ECE5D8');
+      root.style.setProperty('--bg-sidebar-hover', isDark ? 'rgba(255, 248, 240, 0.07)' : 'rgba(34, 21, 13, 0.06)');
+      root.style.setProperty('--bg-sidebar-active', isDark ? '#8C8BA1' : '#9796AA');
+      root.style.setProperty('--navy-900', isDark ? '#241710' : '#22150D');
+    } else {
+      root.style.setProperty('--bg-sidebar', sidebar);
+      root.style.setProperty('--bg-sidebar-hover', sidebarHover);
+      root.style.setProperty('--bg-sidebar-active', sidebarActive);
+      root.style.setProperty('--navy-900', sidebar);
+    }
 
     if (MedTrack.Ambient && typeof MedTrack.Ambient.refresh === 'function') {
       MedTrack.Ambient.refresh();

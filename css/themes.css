@@ -1502,3 +1502,145 @@
 [data-palette="liquid_glass"] .nav-item.active::before {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(var(--lg-tint-rgb), 1));
 }
+
+/* Harmonize New Editorial Shell Components Across All Special Themes */
+[data-palette]:not([data-palette="editorial_warm"]) .topbar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+[data-palette]:not([data-palette="editorial_warm"]) .topbar-pill-nav {
+  background: var(--bg-surface-2);
+  border-color: var(--border-subtle);
+}
+
+[data-palette]:not([data-palette="editorial_warm"]) .topbar-pill-item.active {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+[data-palette="cyberpunk"] .topbar-pill-item.active {
+  background: #FCEE09;
+  color: #050814;
+}
+
+[data-palette]:not([data-palette="editorial_warm"]) .editorial-tray {
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Preserve Assassin's Creed horizontal Animus scanning sweep on the new Editorial Tray */
+[data-palette="assassins_creed"]:not([data-ambient-fx="off"]) .editorial-tray::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgba(56, 189, 248, 0.16) 50%, transparent 100%);
+  animation: mt-animus-scan 7.5s ease-in-out infinite;
+}
+
+[data-palette="assassins_creed"] .editorial-tray {
+  background:
+    repeating-linear-gradient(60deg, rgba(56, 189, 248, 0.045) 0px, rgba(56, 189, 248, 0.045) 1px, transparent 1px, transparent 24px),
+    linear-gradient(105deg, rgba(11, 14, 24, 0.86) 0%, rgba(44, 17, 20, 0.56) 44%, rgba(28, 20, 22, 0.24) 76%, rgba(14, 11, 14, 0.44) 100%),
+    url('../assets/assassins-creed-bg.jpg') right 26% / cover no-repeat !important;
+  border: 1.5px solid rgba(185, 28, 28, 0.60) !important;
+  border-right: 4px solid #38BDF8 !important;
+}
+
+[data-palette="harry_potter"] .editorial-tray {
+  background:
+    linear-gradient(102deg, rgba(14, 10, 24, 0.88) 0%, rgba(56, 16, 26, 0.58) 44%, rgba(22, 15, 34, 0.24) 76%, rgba(12, 9, 22, 0.40) 100%),
+    url('../assets/harry-potter-bg.jpg') right 32% / cover no-repeat !important;
+  border: 2px solid rgba(212, 175, 55, 0.64) !important;
+}
+
+[data-palette="cyberpunk"] .editorial-tray {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 240, 255, 0.03) 0px, rgba(0, 240, 255, 0.03) 1px, transparent 1px, transparent 4px),
+    linear-gradient(105deg, rgba(5, 8, 20, 0.88) 0%, rgba(16, 12, 34, 0.62) 45%, rgba(14, 18, 38, 0.24) 76%, rgba(8, 10, 24, 0.44) 100%),
+    url('../assets/cyberpunk-bg.jpg') right 38% / cover no-repeat !important;
+  border: 1.5px solid rgba(252, 238, 9, 0.72) !important;
+  border-left: 4px solid #00F0FF !important;
+}
+
+[data-palette="winter_frost"] .editorial-tray {
+  background:
+    linear-gradient(105deg, rgba(6, 17, 31, 0.84) 0%, rgba(11, 31, 52, 0.58) 44%, rgba(10, 28, 46, 0.24) 76%, rgba(8, 22, 38, 0.40) 100%),
+    url('../assets/winter-frost-bg.jpg') right 34% / cover no-repeat !important;
+  border: 1.5px solid rgba(186, 230, 253, 0.52) !important;
+  border-top: 3px solid #6EE7B7 !important;
+}
+
+[data-palette="crimson_desert"] .editorial-tray {
+  background:
+    linear-gradient(105deg, rgba(16, 11, 10, 0.86) 0%, rgba(36, 17, 14, 0.58) 44%, rgba(22, 16, 14, 0.24) 76%, rgba(16, 12, 10, 0.40) 100%),
+    url('../assets/crimson-desert-bg.jpg') right 30% / cover no-repeat !important;
+  border: 2px solid rgba(212, 161, 82, 0.54) !important;
+}
+
+[data-palette="avatar_airbender"] .editorial-tray {
+  background:
+    linear-gradient(90deg, #0284C7 0%, #22D3EE 34%, #10B981 66%, #F59E0B 100%) top / 100% 3px no-repeat,
+    linear-gradient(105deg, rgba(8, 22, 38, 0.84) 0%, rgba(12, 38, 60, 0.56) 44%, rgba(14, 42, 62, 0.22) 76%, rgba(12, 26, 40, 0.38) 100%),
+    url('../assets/avatar-airbender-bg.jpg') right 32% / cover no-repeat !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.48) !important;
+}
+
+[data-palette="gta"] .editorial-tray {
+  background: linear-gradient(125deg, rgba(43, 24, 102, 0.86) 0%, rgba(109, 40, 217, 0.72) 40%, rgba(219, 39, 119, 0.72) 74%, rgba(234, 106, 59, 0.74) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.24) !important;
+}
+
+[data-palette]:not([data-palette="editorial_warm"]) .editorial-tray-title {
+  color: #FFFFFF;
+}
+
+[data-palette]:not([data-palette="editorial_warm"]) .editorial-tray-header p {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+[data-palette]:not([data-palette="editorial_warm"]) .editorial-focus-card {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+}
+
+[data-palette]:not([data-palette="editorial_warm"]) .sidebar-user {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+/* Restore crisp dark-sidebar text for classic dark-sidebar palettes */
+[data-palette="teal_navy"] .sidebar,
+[data-palette="royal_blue"] .sidebar,
+[data-palette="emerald_scrubs"] .sidebar,
+[data-palette="violet_neuro"] .sidebar,
+[data-palette="crimson_cardio"] .sidebar,
+[data-palette="amber_focus"] .sidebar,
+[data-palette="midnight_mono"] .sidebar {
+  --text-sidebar: #CBD5E1;
+  --text-sidebar-active: #FFFFFF;
+}
+
+[data-palette="teal_navy"] .sidebar-welcome-title,
+[data-palette="royal_blue"] .sidebar-welcome-title,
+[data-palette="emerald_scrubs"] .sidebar-welcome-title,
+[data-palette="violet_neuro"] .sidebar-welcome-title,
+[data-palette="crimson_cardio"] .sidebar-welcome-title,
+[data-palette="amber_focus"] .sidebar-welcome-title,
+[data-palette="midnight_mono"] .sidebar-welcome-title,
+[data-palette="teal_navy"] .brand-title,
+[data-palette="royal_blue"] .brand-title,
+[data-palette="emerald_scrubs"] .brand-title,
+[data-palette="violet_neuro"] .brand-title,
+[data-palette="crimson_cardio"] .brand-title,
+[data-palette="amber_focus"] .brand-title,
+[data-palette="midnight_mono"] .brand-title {
+  color: #FFFFFF;
+}
+

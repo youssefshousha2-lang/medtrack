@@ -34,28 +34,78 @@
     const activeSubjects = m.subjectStats.filter((st) => !st.isCompletedOrArchived);
     const completedSubjects = m.subjectStats.filter((st) => st.isCompletedOrArchived);
 
+    const activeBlock = settings.currentRotation || 'Clinical Clerkship';
+    const nextDueTask = m.todayTasks.find((t) => t.status !== 'completed') || m.overdueActiveTasks[0] || null;
+    const nextDueSub = nextDueTask ? state.getSubject(nextDueTask.subjectId) : null;
+
     container.innerHTML = `
-      <!-- Welcome Hero Banner -->
-      <section class="welcome-banner">
-        <div>
-          <h1>${getGreeting()}, ${escapeHtml(settings.studentName || 'Doctor')}</h1>
-          <p>Focus only on today's college lectures & sections first — everything you finish moves cleanly to the bottom.</p>
-          <div class="welcome-meta-row">
-            <span class="welcome-chip">${icon('stethoscope', 14)} ${escapeHtml(settings.clinicalYear || 'Clinical Year')}</span>
-            <span class="welcome-chip teal">${icon('book', 14)} Active Block: ${escapeHtml(settings.currentRotation || 'Clinical Clerkship')}</span>
-            <span class="welcome-chip">${icon('flame', 14)} ${m.studyStreak}-day streak</span>
-            <span class="welcome-chip">${icon('calendar', 14)} ${formatDate(m.today, { weekday: 'long', month: 'short', day: 'numeric' })}</span>
+      <!-- Editorial Recessed Overview Tray (Matches Reference 3-Card Layout with Dark Espresso Center Focus Card) -->
+      <section class="editorial-tray">
+        <div class="editorial-tray-header">
+          <div>
+            <h1 class="editorial-tray-title">My Active Study Focus</h1>
+            <p style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${formatDate(m.today, { weekday: 'long', month: 'long', day: 'numeric' })} • ${escapeHtml(settings.clinicalYear || 'Clinical Year')}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" id="dash-log-study-btn">${icon('clock', 15)} Log Study Hours</button>
+            <button class="btn btn-primary btn-sm" id="dash-add-task-btn">${icon('plus', 15)} New Task</button>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-primary" id="dash-log-study-btn">${icon('clock', 16)} Log Study Hours</button>
-          <button class="btn" style="background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.18);" id="dash-add-task-btn">${icon('plus', 16)} New Task</button>
+
+        <div class="editorial-cards-grid">
+          <!-- Left Alabaster Card: Today's College Lectures -->
+          <div class="editorial-card">
+            <div class="editorial-card-top">
+              <div class="editorial-card-avatar">${icon('checkCircle', 19)}</div>
+              <button type="button" class="editorial-arrow-btn" data-nav="planner" title="Open Study Planner">↗</button>
+            </div>
+            <div>
+              <div class="editorial-card-title">${todayDone}/${m.todayTasks.length} Tasks Today</div>
+              <div class="editorial-card-sub">${nextDueTask ? escapeHtml(nextDueTask.title) : 'All scheduled lectures completed today!'}</div>
+            </div>
+            <div class="editorial-tag-row">
+              <span class="editorial-tag">${todayPct}% Done</span>
+              <span class="editorial-tag soft">${nextDueSub ? escapeHtml(nextDueSub.name) : `${m.overdueActiveTasks.length} Catch Up`}</span>
+            </div>
+          </div>
+
+          <!-- Center Signature Dark Espresso Highlight Card: Active Clinical Block -->
+          <div class="editorial-card editorial-focus-card">
+            <div class="editorial-card-top">
+              <div class="editorial-card-avatar">${icon('stethoscope', 19)}</div>
+              <button type="button" class="editorial-arrow-btn" data-nav="quizzes" title="Open Quiz Center">↗</button>
+            </div>
+            <div>
+              <div class="editorial-card-title">${escapeHtml(activeBlock)}</div>
+              <div class="editorial-card-sub">${m.completedTopics.length} topics mastered • ${m.overallCompletionPct}% overall progress</div>
+            </div>
+            <div class="editorial-tag-row">
+              <span class="editorial-tag">${m.studyStreak}-Day Streak</span>
+              <span class="editorial-tag">${state.data.questions.length} MCQs Ready</span>
+            </div>
+          </div>
+
+          <!-- Right Alabaster Card: Study Hours & Reviews Due -->
+          <div class="editorial-card">
+            <div class="editorial-card-top">
+              <div class="editorial-card-avatar">${icon('layers', 19)}</div>
+              <button type="button" class="editorial-arrow-btn" data-nav="flashcards" title="Open Flashcards">↗</button>
+            </div>
+            <div>
+              <div class="editorial-card-title">${m.dailyStudyHours}h Today • ${m.weeklyStudyHours}h Week</div>
+              <div class="editorial-card-sub">Daily goal ${settings.dailyGoalHours || 3}h (${dailyPct}%) • Spaced repetition active</div>
+            </div>
+            <div class="editorial-tag-row">
+              <span class="editorial-tag">${m.dueFlashcards.length} Cards Due</span>
+              <span class="editorial-tag soft">${m.dueRevisions.length} Revisions Due</span>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- PRIMARY FOCUS: Today's College Lectures & Tasks (Only What's Due Today!) -->
       <section class="grid-dashboard-main" style="margin-bottom:20px;">
-        <div class="card" style="border-top:3px solid var(--accent-primary);">
+        <div class="card">
           <div class="card-header">
             <div>
               <h2 class="card-title">${icon('checkCircle', 17)} Today's Study Tasks</h2>

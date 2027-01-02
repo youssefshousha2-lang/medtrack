@@ -69,6 +69,25 @@
       });
     });
 
+    // Floating Topbar Pill Switcher (Matches Reference Editorial Layout)
+    const pillNav = document.getElementById('topbar-pill-nav');
+    if (pillNav) {
+      const quickTabs = [
+        { id: 'dashboard',  label: 'Overview' },
+        { id: 'planner',    label: 'Planner' },
+        { id: 'flashcards', label: 'Flashcards' },
+        { id: 'quizzes',    label: 'Quizzes' },
+        { id: 'clinical',   label: 'Clinical' },
+        { id: 'notes',      label: 'Notes' },
+      ];
+      pillNav.innerHTML = quickTabs.map((t) => `
+        <button type="button" class="topbar-pill-item ${currentRoute === t.id ? 'active' : ''}" data-pill-route="${t.id}">${t.label}</button>
+      `).join('');
+      pillNav.querySelectorAll('[data-pill-route]').forEach((b) => {
+        b.addEventListener('click', () => navigate(b.getAttribute('data-pill-route')));
+      });
+    }
+
     // Mobile Bottom Nav
     const mobEl = document.getElementById('mobile-bottom-nav');
     if (mobEl) {
@@ -97,17 +116,32 @@
 
     renderNav();
 
-    // Update Sidebar User Card
+    // Update Sidebar Editorial Welcome Greeting
+    const welcomeEl = document.getElementById('sidebar-welcome');
+    if (welcomeEl) {
+      const displayName = (sync.user && sync.user.name) || settings.studentName || 'Doctor';
+      const firstName = displayName.trim().split(/\s+/)[0] || displayName;
+      const todayLabel = MedTrack.Utils.formatDate(MedTrack.Utils.toISODate(), { day: 'numeric', month: 'short', year: 'numeric' });
+      welcomeEl.innerHTML = `
+        <div class="sidebar-welcome-title">Welcome<br/>back, ${escapeHtml(firstName)}</div>
+        <div class="sidebar-welcome-date">Last Update, ${escapeHtml(todayLabel)}</div>
+      `;
+    }
+
+    // Update Sidebar User Card (Signature Dark Espresso Contrast Card)
     const userCard = document.getElementById('sidebar-user-btn');
     if (userCard) {
       const displayName = (sync.user && sync.user.name) || settings.studentName || 'Medical Student';
       const role = (sync.user && sync.user.clinicalYear) || settings.clinicalYear || 'Clinical Year';
       userCard.innerHTML = `
-        <div class="user-avatar">${escapeHtml(getInitials(displayName))}</div>
-        <div class="sidebar-user-info">
-          <div class="sidebar-user-name">${escapeHtml(displayName)}</div>
-          <div class="sidebar-user-role">${escapeHtml(role)}</div>
+        <div class="sidebar-user-top">
+          <div class="user-avatar">${escapeHtml(getInitials(displayName))}</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">${escapeHtml(displayName)}</div>
+            <div class="sidebar-user-role">${escapeHtml(role)}</div>
+          </div>
         </div>
+        <div class="sidebar-user-cta">Manage Account</div>
       `;
     }
 
@@ -1049,8 +1083,8 @@
     });
 
     dlg.querySelector('#ct-reset-default').addEventListener('click', async () => {
-      await saveColors({ colorPreset: 'teal_navy', customAccent: '#0D9488', customSidebar: '#0F2544' });
-      MedTrack.Utils.toast('Restored default Clinical Teal & Navy palette', 'info');
+      await saveColors({ colorPreset: 'editorial_warm', theme: 'light', customAccent: '#9796AA', customSidebar: '#ECE5D8' });
+      MedTrack.Utils.toast('Restored Editorial Warm default theme', 'info');
       dlg.remove();
       openColorThemeModal();
     });
@@ -1418,6 +1452,19 @@
           openAuthModal(() => navigate(currentRoute), { defaultMode: 'register', welcomeMode: true });
         }
       } catch (_) {}
+
+      // Check once in the background if MEDTRACK.exe auto-downloaded a newer OTA update from GitHub Pages
+      setTimeout(async () => {
+        try {
+          const r = await fetch('/api/update/status');
+          if (!r.ok) return;
+          const u = await r.json();
+          if (u && u.updateApplied && u.latestVersion) {
+            MedTrack.Utils.toast(`MEDTRACK auto-updated to v${u.latestVersion}! Refreshing to apply...`, 'success', 4500);
+            setTimeout(() => global.location.reload(), 2200);
+          }
+        } catch (_) {}
+      }, 4500);
     }
   }
 
