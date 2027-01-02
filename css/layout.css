@@ -422,7 +422,8 @@
 /* Global Search Input */
 .global-search-wrap {
   position: relative;
-  width: 260px;
+  width: 175px;
+  flex-shrink: 1;
 }
 
 .global-search-wrap svg {
@@ -665,9 +666,13 @@
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 1380px) {
+@media (max-width: 1480px) {
   .global-search-wrap { width: 145px; }
   .topbar-pill-item { padding: 6px 10px; font-size: 11.5px; }
+}
+
+@media (max-width: 1320px) {
+  .global-search-wrap { display: none; }
 }
 
 @media (max-width: 1280px) {

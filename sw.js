@@ -1,5 +1,5 @@
 /* MEDTRACK Offline PWA Service Worker (iPhone, Android, iPad & Desktop) */
-const CACHE_NAME = 'medtrack-pwa-v11';
+const CACHE_NAME = 'medtrack-pwa-v12';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -1460,9 +1460,12 @@
           const r = await fetch('/api/update/status');
           if (!r.ok) return;
           const u = await r.json();
-          if (u && u.updateApplied && u.latestVersion) {
-            MedTrack.Utils.toast(`MEDTRACK auto-updated to v${u.latestVersion}! Refreshing to apply...`, 'success', 4500);
-            setTimeout(() => global.location.reload(), 2200);
+          const appliedVer = u && u.latestVersion ? String(u.latestVersion) : '';
+          const alreadyReloaded = appliedVer && global.sessionStorage && global.sessionStorage.getItem('medtrack_ota_reloaded') === appliedVer;
+          if (u && u.updateApplied && appliedVer && !alreadyReloaded) {
+            if (global.sessionStorage) global.sessionStorage.setItem('medtrack_ota_reloaded', appliedVer);
+            MedTrack.Utils.toast(`MEDTRACK auto-updated to v${appliedVer}! Refreshing to apply...`, 'success', 3500);
+            setTimeout(() => global.location.reload(), 1800);
           }
         } catch (_) {}
       }, 4500);
