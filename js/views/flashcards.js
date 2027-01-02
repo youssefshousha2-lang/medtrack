@@ -15,7 +15,7 @@
     mode: 'browse', // 'browse' | 'study' | 'html_viewer'
     subjectFilter: 'all',
     topicFilter: 'all',
-    statusFilter: 'all', // 'all' | 'due' | 'flagged' | 'difficult' | 'mastered' | 'with_images' | 'html_decks'
+    statusFilter: 'html_decks', // 'html_decks' | 'all' | 'due' | 'flagged' | 'difficult' | 'mastered' | 'with_images'
     search: '',
     studyQueue: [],
     studyIndex: 0,
@@ -128,6 +128,8 @@
         if (ui.mode === 'browse') {
           const badge = container.querySelector('#fc-html-tab-count');
           if (badge) badge.textContent = String(list.length);
+          const kpiCnt = container.querySelector('#fc-html-kpi-count');
+          if (kpiCnt) kpiCnt.textContent = String(list.length);
           if (ui.statusFilter === 'html_decks') renderHtmlDecksGrid(container);
         }
       });
@@ -569,9 +571,14 @@
       <!-- Summary KPI Strip -->
       <section class="grid-4" style="margin-bottom:18px;">
         <div class="kpi-card">
-          <div class="kpi-top"><span class="kpi-label">Due for Review Today</span><span class="kpi-icon warning">${icon('clock', 18)}</span></div>
-          <div class="kpi-value">${m.dueFlashcards.length}</div>
-          <div class="kpi-meta">Scheduled by SM-2 algorithm</div>
+          <div class="kpi-top"><span class="kpi-label">HTML Visual Decks</span><span class="kpi-icon">${icon('file', 18)}</span></div>
+          <div class="kpi-value" id="fc-html-kpi-count">${ui.htmlDecks.length}</div>
+          <div class="kpi-meta">Interactive OSCE & lecture decks with images</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Custom SRS Cards</span><span class="kpi-icon navy">${icon('layers', 18)}</span></div>
+          <div class="kpi-value">${state.data.flashcards.length}</div>
+          <div class="kpi-meta">${m.dueFlashcards.length} due today • ${imgCardsCount} with images</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top"><span class="kpi-label">Flagged to Revisit</span><span class="kpi-icon warning">${icon('flag', 18)}</span></div>
@@ -579,14 +586,9 @@
           <div class="kpi-meta">Stays pinned until you unflag</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-top"><span class="kpi-label">Difficult Cards</span><span class="kpi-icon danger">${icon('alert', 18)}</span></div>
-          <div class="kpi-value">${m.difficultFlashcards.length}</div>
-          <div class="kpi-meta">${m.masteredFlashcards.length} mastered cards</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top"><span class="kpi-label">Overall Retention Rate</span><span class="kpi-icon">${icon('layers', 18)}</span></div>
-          <div class="kpi-value">${m.flashcardRetentionPct}%</div>
-          <div class="kpi-meta">${state.data.flashcards.length} total • ${imgCardsCount} with images</div>
+          <div class="kpi-top"><span class="kpi-label">Mastered / Retention</span><span class="kpi-icon success">${icon('checkCircle', 18)}</span></div>
+          <div class="kpi-value">${m.masteredFlashcards.length} <span style="font-size:14px;font-weight:500;color:var(--text-muted);">(${m.flashcardRetentionPct}%)</span></div>
+          <div class="kpi-meta">${m.difficultFlashcards.length} difficult cards</div>
         </div>
       </section>
 
