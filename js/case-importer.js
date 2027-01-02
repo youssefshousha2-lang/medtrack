@@ -351,9 +351,12 @@
     let curKey = 'personal';
     for (const line of lines) {
       let matchedHeading = null;
-      if (line.length < 95) {
+      const colonIdx = line.indexOf(':');
+      const hasShortLabel = colonIdx > 0 && colonIdx <= 44;
+      const headingLead = hasShortLabel ? line.slice(0, colonIdx).trim() : line;
+      if (line.length < 95 || hasShortLabel) {
         for (const r of headingRules) {
-          if (r.re.test(line)) {
+          if (r.re.test(headingLead)) {
             matchedHeading = r.key;
             break;
           }
@@ -361,12 +364,14 @@
       }
       if (matchedHeading) {
         curKey = matchedHeading;
-        // Keep content if heading line has inline text after colon (e.g. "Chief Complaint: Chest pain x 2h")
-        const colonIdx = line.indexOf(':');
-        if (colonIdx > 0 && colonIdx < line.length - 3) {
-          buckets[curKey].push(line);
-        } else if (curKey === 'reasoning' || curKey === 'exam' || curKey === 'investigations') {
-          buckets[curKey].push(line);
+        // Keep content when the heading line has inline text after colon (e.g. "Management: IV Furosemide...")
+        if (hasShortLabel && colonIdx < line.length - 2) {
+          const rest = line.slice(colonIdx + 1).trim();
+          if (curKey === 'learning' || curKey === 'cc') {
+            buckets[curKey].push(rest);
+          } else {
+            buckets[curKey].push(line);
+          }
         }
       } else {
         buckets[curKey].push(line);
