@@ -387,9 +387,9 @@
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
-  padding: 7px 15px;
+  padding: 6px 12px;
   border-radius: var(--radius-full);
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -665,11 +665,18 @@
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1380px) {
+  .global-search-wrap { width: 145px; }
+  .topbar-pill-item { padding: 6px 10px; font-size: 11.5px; }
+}
+
 @media (max-width: 1280px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-dashboard-main { grid-template-columns: 1fr; }
-  .global-search-wrap { width: 180px; }
+}
+
+@media (max-width: 1080px) {
   .topbar-pill-nav { display: none; }
   .topbar-title-group { display: flex; }
 }

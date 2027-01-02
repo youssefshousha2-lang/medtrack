@@ -120,7 +120,8 @@
     const welcomeEl = document.getElementById('sidebar-welcome');
     if (welcomeEl) {
       const displayName = (sync.user && sync.user.name) || settings.studentName || 'Doctor';
-      const firstName = displayName.trim().split(/\s+/)[0] || displayName;
+      const rawFirst = displayName.trim().split(/\s+/)[0] || displayName;
+      const firstName = rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1);
       const todayLabel = MedTrack.Utils.formatDate(MedTrack.Utils.toISODate(), { day: 'numeric', month: 'short', year: 'numeric' });
       welcomeEl.innerHTML = `
         <div class="sidebar-welcome-title">Welcome<br/>back, ${escapeHtml(firstName)}</div>
